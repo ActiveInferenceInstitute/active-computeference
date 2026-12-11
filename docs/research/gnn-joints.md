@@ -4,13 +4,16 @@
 
 The two source examples are `models/joints/shared-regime.gnn.md` and `models/joints/selected-two-slice.gnn.md`. They describe the existing three-component/two-regime illustration and the authored thirty-component/one-regime two-slice illustration. Their source-bound child GNNs own the local numerical parameters. The joint GNN itself owns the concrete regime prior, ordered component graph, observations and authored assumptions.
 
-Use the explicit API:
+Run this example from the repository root in the installed environment.
 
 ```python
+from pathlib import Path
+
 from active_computeference.generative.gnn_joint import (
     compile_gnn_composition, compose_gnn_models, validate_gnn_compilation,
 )
 
+project = Path.cwd()
 compiled = compile_gnn_composition("models/joints/shared-regime.gnn.md", root=project)
 validate_gnn_compilation(compiled, "models/joints/shared-regime.gnn.md", root=project)
 result = compose_gnn_models("models/joints/shared-regime.gnn.md", root=project)

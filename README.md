@@ -49,6 +49,8 @@ separately governed lab and original inputs.
 
 ## Documentation
 
+[Documentation index](docs/README.md)
+
 - [First-model tutorial](docs/tutorials/first-model.md) · [Model catalog](models/README.md)
 - [Python, CLI and HTTP API](docs/api/README.md) · [Architecture](docs/architecture.md) · [Compatibility](docs/compatibility.md)
 - [Software 1.0.0 release notes](docs/release-notes-1.0.0.md) · [Citation metadata](CITATION.cff) · [Attribution](NOTICE.md)
