@@ -1,7 +1,8 @@
 # Active Computeference
 
 Active Computeference provides executable Generalized Notation Notation (GNN)
-models, validation and Bayesian inference for models of computing systems.
+models, validation and Bayesian inference across the computer stack, from
+hardware and operating systems to runtimes, networks and distributed services.
 
 ## Software and manuscript
 
@@ -9,7 +10,10 @@ models, validation and Bayesian inference for models of computing systems.
   tools. Get the checksummed source snapshot, wheel or source distribution
   from [Zenodo](https://doi.org/10.5281/zenodo.25071355).
 - **Manuscript 1.0.2** combines the paper and model atlas in one PDF.
-  [Read the PDF](manuscript/active-computeference.pdf) · [Cite this edition](https://doi.org/10.5281/zenodo.25091625) · [Edition details and licensing](manuscript/README.md)
+  [GitHub release](https://github.com/ActiveInferenceInstitute/active-computeference/releases/tag/manuscript-v1.0.2) ·
+  [Zenodo record and citation](https://doi.org/10.5281/zenodo.25091625) ·
+  [Read the PDF in this repository](manuscript/active-computeference.pdf) ·
+  [Edition details and licensing](manuscript/README.md)
 
 The Zenodo archive preserves the exact 1.0.0 software release bytes. The
 GitHub snapshot adds manuscript files and adapts documentation links.
@@ -43,5 +47,8 @@ The curated package includes models, schemas and receipts for the bundled GNN
 parser. Native lab operations and full retained-source verification require the
 separately governed lab and original inputs.
 
-[Release notes](docs/release-notes-1.0.0.md) · [Attribution](NOTICE.md) ·
-[Citation](CITATION.cff)
+## Documentation
+
+- [First-model tutorial](docs/tutorials/first-model.md) · [Model catalog](models/README.md)
+- [Python, CLI and HTTP API](docs/api/README.md) · [Architecture](docs/architecture.md) · [Compatibility](docs/compatibility.md)
+- [Software 1.0.0 release notes](docs/release-notes-1.0.0.md) · [Software citation](CITATION.cff) · [Attribution](NOTICE.md)

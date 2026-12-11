@@ -4,7 +4,11 @@
 by [Daniel Ari Friedman](https://orcid.org/0000-0001-6232-9096). This revision
 combines the reading guide, paper and model atlas into one PDF with internal
 navigation. Version 1.0.2 was published on December 11, 2026. The PDF has 151
-pages. [PDF](active-computeference.pdf) · [Version DOI](https://doi.org/10.5281/zenodo.25091625) · [SHA-256 checksum](SHA256SUMS) · [Release manifest](release.json)
+pages.
+
+[GitHub release](https://github.com/ActiveInferenceInstitute/active-computeference/releases/tag/manuscript-v1.0.2) ·
+[Zenodo record and citation](https://doi.org/10.5281/zenodo.25091625) ·
+[PDF in this repository](active-computeference.pdf) · [SHA-256 checksum](SHA256SUMS) · [Release manifest](release.json)
 
 [Manuscript 1.0.1](https://doi.org/10.5281/zenodo.25090719) preserves the previous single-PDF edition.
 

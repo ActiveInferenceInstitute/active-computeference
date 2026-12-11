@@ -1,4 +1,4 @@
-# Active Computeference 1.0.0
+# Active Computeference software 1.0.0
 
 - Package metadata, the import, `computeference --version`, and OpenAPI report
   the same version. The curated source and installed wheel carry the same
@@ -27,7 +27,12 @@ verification depend on the dedicated lab and its governed inputs.
 
 Use [CITATION.cff](../CITATION.cff) and the software release record to cite
 the version and record the date, filename, and SHA-256 of the artifact used.
-Cite the linked manuscript edition when referencing its results. Native
-evidence in that edition describes its original virtual source and boot.
+Cite the manuscript edition you use. Native evidence describes the source and
+virtual-machine boot recorded for each result. The current manuscript 1.0.2
+combines the paper and model atlas in one PDF. The original 1.0.0 manuscript
+and atlas remain available as separate files.
+
 [Software release record](https://doi.org/10.5281/zenodo.25071355) ·
-[Manuscript and model atlas record](https://doi.org/10.5281/zenodo.25071359)
+[Manuscript 1.0.2 on Zenodo](https://doi.org/10.5281/zenodo.25091625) ·
+[Manuscript 1.0.2 GitHub release](https://github.com/ActiveInferenceInstitute/active-computeference/releases/tag/manuscript-v1.0.2) ·
+[Original 1.0.0 manuscript and atlas](https://doi.org/10.5281/zenodo.25071359)
