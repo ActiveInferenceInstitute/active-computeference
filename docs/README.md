@@ -34,6 +34,7 @@
 - [Software 1.0.0 release notes](release-notes-1.0.0.md), [manuscript 1.0.2 and
   model atlas](../manuscript/README.md), and [citations](../README.md#citation)
   identify the published artifacts.
+- [Manuscript 1.0.2 release verification](release-verification-1.0.2.md) records the audited commit and PDF checksum.
 - [Verification scope](compatibility.md#verification-and-release-identity)
   explains the release checks. The public source supports model and schema
   validation and pure analytic inference. Empirical execution needs an
