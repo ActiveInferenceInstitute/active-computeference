@@ -10,30 +10,30 @@ A computing-stack diagram is a domain map. A generative graph is a probability l
 
 The current selector contains fifteen scalar and fifteen contextual Beta–Bernoulli models with sixty declared rates. Their generative law is
 
-\[
+$$
 p(\theta,y_{\mathcal O}\mid c)=\prod_k\operatorname{Beta}(\theta_k;a_k,b_k)
 \prod_{i\in\mathcal O}\operatorname{Bernoulli}(y_i;\theta_{c_i}).
-\]
+$$
 
 A scalar query has one parameter and no statistical context axis. A context directory name does not supply an axis. The sidecar's declared ordering and compiled numerical values determine contextual membership. Null observations remain missing, not zero; event one can mean success, a cache hit, an allowed weak outcome or an error according to the selected contract.
 
 ## Connect models with a declared joint law
 
-The finite shared-regime composition is a new, explicitly authored model. It introduces a categorical variable \(z\) with declared prior \(\pi_z\). For each regime, every component selects a real, admitted GNN model:
+The finite shared-regime composition is a new, explicitly authored model. It introduces a categorical variable $z$ with declared prior $\pi_z$. For each regime, every component selects a real, admitted GNN model:
 
-\[
+$$
 p(z,x_1,D_1,\ldots,x_m,D_m)
 =\pi_z\prod_{i=1}^{m}p_i(x_i,D_i\mid z).
-\]
+$$
 
-Conditional independence of the component datasets given \(z\) is an assumption of this authored composition. Shared experimental units, duplicated observations or a common measurement failure can violate it. The software does not infer independence from different profile IDs or eliminate pseudoreplication automatically.
+Conditional independence of the component datasets given $z$ is an assumption of this authored composition. Shared experimental units, duplicated observations or a common measurement failure can violate it. The software does not infer independence from different profile IDs or eliminate pseudoreplication automatically.
 
 Each existing analytic family evaluates its component likelihood. Exact finite hypothesis recombination then gives
 
-\[
+$$
 \log w_z=\log\pi_z+\sum_i\log p_i(D_i\mid z),\qquad
 p(z\mid D)=\exp(\log w_z-\operatorname{logsumexp}_{z'}\log w_{z'}).
-\]
+$$
 
 Conditioning on evidence from one component can therefore change the shared regime weights and another component's mixture prediction. This is a functioning probabilistic connection. It is neither a descriptive ontology edge nor a claim of exact inference for every physical layer.
 
