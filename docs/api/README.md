@@ -1,35 +1,11 @@
 # Typed Python, CLI and loopback HTTP API
 
-<!-- intake:BEGIN typed-cli sha256=ff2544fcf30190cd60e961cb13a7096c041941020a21d6a3eb59d86f93097357 -->
-**Typed CLI.** The installed `computeference` CLI exposes `profiles`, `run-suite`, `validate`, `infer`, `call`, `inspect`, `cancel`, `lab`, `serve` and `report`. Cohort operations go through `computeference call` with the typed operations `prepare-native-cohort`, `run-cohort-layer`, `run-native-composition`, `retain-source-coverage` and `assess-cohort`; use `computeference call --help` for the installed revision. From the Wave 3 release (`cfe97211`), `computeference cohort` adds the typed runner subcommands `plan`, `combine-coverage`, `plan-retention`, `bind-coverage`, `classify-export` (`campaigns/cohort_runner.py`, source `7d13460c700c`). They supersede the ad-hoc scratch runner, retention and combiner scripts formerly invoked from scratch directories (`strict-native-cohort.py`, `run-fresh-cohort.py`, `retain-current-cohort-coverage.py`, `combine-coverage-audit.py`); do not cite those scripts as procedures. `docs/qualification.md` documents the subcommands and the distinct exit codes 0/1/3/4/5/6/7/124.
-<!-- intake:END typed-cli -->
-
-<!-- intake:BEGIN cohort-runner sha256=93dbc03572fd7af94be6bafdcf418c82d13a99df46a56789f61ed11063ea6a5f -->
-**Typed cohort runner (`computeference cohort`).** Status at the Wave 3 release (`cfe97211`): no cohort has been launched with this runner, and the preregistered S06 v2 cohort has not run. `physical_qualified=false`: physical hardware is untested, and dedicated-VM evidence does not qualify it. Source `campaigns/cohort_runner.py` `7d13460c700c1a7433899f60e02fd4519e16bfc4e18c92f289fd8f6aa1b5d70a`; `cli.py` `aa1825babcfc` delegates `computeference cohort ...` to it. Every root comes from the JSON configuration or a flag; the runner has no hard-coded scratch paths.
-
-| Command | Purpose | Exits |
-|---|---|---|
-| `computeference cohort plan --config CONFIG.json` | Validate the strict configuration and print the deterministic phase plan, limits and exit table. Dispatches nothing. | 0, 1 |
-| `computeference cohort combine-coverage --root ROOT --source-sha256 SHA --output NEW_DIR RECEIPT.json...` | Independently combine 1 to 64 coverage receipts in deterministic path and module order into a new directory (`coverage-remerge-audit.v2`), with statement, branch and combined headroom against the 90% gate and source attestation before and after. | 0, 1 |
-| `computeference cohort plan-retention --audit coverage-audit.json` | Plan retention of the selected raw SQLite inputs; refuses before transfer when an input exceeds 32 MiB (audit read bound 64 MiB). | 0, 1, 4 |
-| `computeference cohort bind-coverage --store STORE --record-id UUID --audit coverage-audit.json` | Read the `SourceCoverage` record back from the Store, require its body digest to match, and check source, outcome, percentage, 1 to 64 inputs and the retained raw SQLite SHA set against the audit. | 0, 1 |
-| `computeference cohort classify-export SHARD...` | Classify portable export shards against the 268,435,456 B (256 MiB) per-shard cap. A larger shard is `size_refused` without being read; the cap is never widened. | 0, 1, 4 |
-
-| Exit | Name | Meaning |
-|---|---|---|
-| `0` | `ACCEPTED` | accepted: every typed phase passed, a digest-verified CoverageRecord passed and custody was accepted |
-| `1` | `INVALID` | invalid input, configuration or refused precondition (JSON `status: invalid`) |
-| `3` | `SCIENTIFIC_NOT_ACCEPTED` | scientific result not accepted (a phase not passed, or no passing bound CoverageRecord) |
-| `4` | `CUSTODY_NOT_ACCEPTED` | custody not accepted (portable export `size_refused` without verified CAS, or `status: refused`) |
-| `5` | `RETRY_EXHAUSTED` | bounded retries exhausted |
-| `6` | `AMBIGUOUS_INTENT` | an open one-time dispatch intent makes the attempt ambiguous; later phases are blocked |
-| `7` | `CLEANUP_UNVERIFIED` | owned process-group cleanup could not be verified |
-| `124` | `TIMED_OUT` | a reviewed phase timeout expired |
-
-The subcommands return only 0, 1 or 4. Codes 3, 5, 6, 7 and 124 are terminal results of a cohort execution, chosen in the precedence 6 > 7 > 5 > 124 > 3 > 4 > 0. Exit 2 is never reused, and exit 0 alone never implies acceptance: inspect each typed phase outcome, dispatch, cleanup and custody status. A passed phase whose chunk process exited 2 with a size-refused shard is accepted only when its raw CAS capture is verified.
-
-**Lima 2.3.0 listing.** `limactl list --json` and `--format yaml` fail on the `active-computeference` instance because a re-encoded provisioning-script line exceeds Go's 64 KiB scanner token limit. List the instance read-only with `limactl list active-computeference --format '{{json .}}'`.
-<!-- intake:END cohort-runner -->
+The public software provides a Python client, a typed CLI and a loopback
+HTTP API. Use `computeference --help` for the installed command list and
+`computeference call --help` for typed requests. The cohort command offers
+planning, coverage and retained-evidence helpers. Empirical operations
+require an admitted dedicated VM and the matching lab configuration.
+[Compatibility and execution scope](../compatibility.md)
 
 `active_computeference.operations.REGISTRY` is the source of operation names, strict argument schemas, empirical-execution classification and explicit execution budgets. [operations.json](operations.json) is a documentation snapshot with its generating source hash; the live `/v1/operations` endpoint is authoritative for the running process. A process can hold older imported code, so record its actual source identity.
 
@@ -66,14 +42,9 @@ uv run computeference infer models/examples/beta_bernoulli.gnn.md \
   --data data/example-observations.json --backend rxinfer
 ```
 
-An unavailable RxInfer returns unavailable; it does not select analytic or NumPyro automatically. The CLI also accepts the exact typed request shape:
-
-```sh
-uv run computeference call run-native-composition \
-  --request data/native-request-composition.json
-```
-
-This launches an actual bounded native experiment in the lab and retains a new run. It does not inspect an old result. To inspect a retained job, call `inspect` with its durable `run_id`. An inner `operation_run_id` is an experiment identifier and must not replace the durable job ID.
+An unavailable RxInfer returns unavailable; it does not select analytic or NumPyro automatically. A `run-native-composition` request executes a new bounded native experiment
+and retains a run. Prepare the typed request in the admitted lab with the
+registered argument schema. To inspect a retained job, call `inspect` with its durable `run_id`. An inner `operation_run_id` is an experiment identifier and must not replace the durable job ID.
 
 ## HTTP
 
@@ -106,9 +77,11 @@ Unicode scalar text remain supported, including escaped supplementary characters
 JSON files and HTTP bodies have a 4 MiB byte limit; file inputs must be regular
 files, with links and FIFOs refused before parsing. Empty/default HTTP bodies
 and existing non-JSON route behavior keep the framework's normal handling.
-Refresh the registry snapshot and all
-exported contracts with `python scripts/export_schemas.py`, then use
-`python scripts/export_schemas.py --check` as a read-only drift gate. A successful transport response does not imply scientific qualification. Keep the operation's structured outcome, controller return code, output truncation, source stability, target identity and cleanup separately. Outcomes include completed, failed, timed-out, unavailable, unsupported and inconclusive.
+The curated snapshot includes the operation inventory and exported contracts.
+Regenerate them from the full development checkout.
+[Operation inventory](operations.json) · [Schema guide](../../schemas/AGENTS.md)
+
+A successful transport response does not imply scientific qualification. Keep the operation's structured outcome, controller return code, output truncation, source stability, target identity and cleanup separately. Outcomes include completed, failed, timed-out, unavailable, unsupported and inconclusive.
 
 ## Operation families
 
@@ -140,19 +113,11 @@ A completed sampling process with zero retained samples supplies no attribution 
 
 ## Host software checks
 
-The full development checkout includes a host validation script:
-
-```sh
-python scripts/validate_software.py --output /absolute/new/software-check --test-timeout 900
-python scripts/validate_software.py --gates-only --output /absolute/new/source-contract-check
-```
-
-Use the locked project interpreter from the selected checkout. This helper
-checks exported schemas, retained source integrity and the explicit host test
-selection. Empirical, native, coverage and scientific gates have separate
-requirements. Choose new output paths outside source and Git administration. The curated
-snapshot includes the exported schemas. The validation script, selection
-protocol and full run receipts belong to the complete development checkout.
+The software release includes a curated source archive and checked
+distributions. Full host validation uses the locked interpreter, test
+selection and validation tools in the development checkout. Empirical,
+native, coverage and scientific gates have separate requirements.
+[Released artifact verification](../compatibility.md#verification-and-release-identity)
 
 Store readers also accept an optional `maximum_bytes` budget for retained
 artifacts and selected run/record hydration. Artifact budgets are strict integer

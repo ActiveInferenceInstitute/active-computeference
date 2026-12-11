@@ -8,10 +8,10 @@ This tutorial separates source admission, new empirical execution and inspection
 uv sync --locked
 uv run computeference profiles
 uv run computeference validate models/examples/hmm.gnn.md
-uv run computeference lab doctor
 ```
 
-The first two model/profile commands validate local source and inventory. The doctor reports actual lab admission. Neither grants scientific qualification. Do not infer usable KVM from a nested-virtualization configuration flag.
+The profile and validation commands inspect local inventory and model
+source. They report the source checks performed.
 
 Read the GNN document and adjacent `.stack.yaml`. The GNN supplies variables, dimensions, topology and admitted numerical parameters. The sidecar binds its digest and supplies contracts. To change a transition matrix, edit the GNN model and create the corresponding explicit source binding; do not override the matrix in metadata. Keep normative and empirical models as separate files.
 
@@ -52,7 +52,12 @@ authorize actuation or establish native calibration.
 
 ## 2. Execute a bounded numerical query in the lab
 
+In the governed lab checkout, check guest admission before dispatch.
+The doctor reports the named Lima instance and whether it is running.
+Verify guest admission and usable KVM capabilities separately.
+
 ```sh
+uv run computeference lab doctor
 uv run computeference infer models/examples/beta_bernoulli.gnn.md \
   --data data/example-observations.json --backend rxinfer
 ```
