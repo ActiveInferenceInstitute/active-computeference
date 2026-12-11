@@ -1,0 +1,99 @@
+# AII sidecar — InstituteOS metadata. Schema: aii_platform.aii_sidecar
+meta:
+  sidecar_version: 1.2.1
+  updated: '2026-12-11'
+repo:
+  name: active-computeference
+  slug: active-computeference
+  full_name: ActiveInferenceInstitute/active-computeference
+  description: Executable GNN models, validation and Bayesian inference for models
+    of computing systems, with a companion manuscript and model atlas.
+institute:
+  category: research-software
+  maturity: released
+  steward: Active Inference Institute
+ecosystem:
+  relations:
+  - repo: ActiveInferenceInstitute/InstituteOS
+    relation: referenced-by
+    note: Federated via the InstituteOS .aii manifest.
+  - repo: ActiveInferenceInstitute/Generalized_Notation_Notation
+    relation: depends-on
+    note: Vendors the GNN v6.0.0 runtime; provenance/upstream_gnn_v6.json records
+      the commit.
+  links:
+    github: https://github.com/ActiveInferenceInstitute/active-computeference
+    software: https://doi.org/10.5281/zenodo.25071355
+    manuscript: https://doi.org/10.5281/zenodo.25091625
+artifacts:
+- path: README.md
+  kind: doc
+  description: Repository overview and release pointers.
+- path: CITATION.cff
+  kind: citation
+  description: Citation metadata for the software release.
+- path: LICENSE.md
+  kind: doc
+  description: Material-scoped licensing summary.
+- path: LICENSE-MIT
+  kind: doc
+  description: MIT license for first-party software and executable models.
+- path: LICENSE-CC-BY-4.0
+  kind: doc
+  description: CC BY 4.0 license for documentation and manuscript text.
+- path: NOTICE.md
+  kind: doc
+  description: Attribution and retained third-party sources.
+- path: pyproject.toml
+  kind: code
+  description: Python package configuration (distribution active-computeference).
+- path: src/active_computeference
+  kind: code
+  description: Executable models, inference tooling and vendored GNN runtime.
+- path: schemas
+  kind: data
+  description: Typed schema inputs for the executable contract.
+- path: models
+  kind: data
+  description: Model definitions used by the executable examples.
+- path: backends
+  kind: code
+  description: Backend adapters for the executable models.
+- path: docs
+  kind: doc
+  description: Documentation tree, including release notes and tutorials.
+- path: manuscript
+  kind: publication
+  description: Manuscript PDF, release record and rendering notices.
+- path: provenance
+  kind: data
+  description: Upstream GNN provenance and license template.
+provenance:
+  license: MIT
+  citation:
+    doi: 10.5281/zenodo.25071355
+    text: Friedman, D. A. Active Computeference - Bayesian Generative Models of the
+      Computer Stack (Software 1.0.0).
+  current_release: 1.0.0
+  releases_manifest: manuscript/release.json
+instituteos:
+  tags:
+  - gnn
+  - active-inference
+  - bayesian-inference
+  - computer-stack
+  - executable-models
+  - python
+capabilities:
+- python-package
+- gnn
+- bayesian-inference
+- publication
+- documentation
+docs:
+- README.md
+- AGENTS.md
+- docs/README.md
+- docs/AGENTS.md
+- docs/INTEGRATION.md
+schema: aii-sidecar/v1
