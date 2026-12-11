@@ -8,14 +8,14 @@ establish native qualification.
 
 For each vector on each posterior axis, the canonical weights satisfy
 
-\[
+$$
   w_i\in(-\infty,0]\cup\{\bot\},\quad
   \max_{i:w_i\ne\bot}w_i=0,\qquad
   p_i=\begin{cases}
   0,&w_i=\bot,\\
   \exp(w_i)/\sum_{j:w_j\ne\bot}\exp(w_j),&w_i\ne\bot.
   \end{cases}
-\]
+$$
 
 Here the softmax is a mathematical real-valued law. Finite log weights are
 float64 approximations checked against independent exact-rational/Decimal
