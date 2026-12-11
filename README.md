@@ -51,4 +51,40 @@ separately governed lab and original inputs.
 
 - [First-model tutorial](docs/tutorials/first-model.md) · [Model catalog](models/README.md)
 - [Python, CLI and HTTP API](docs/api/README.md) · [Architecture](docs/architecture.md) · [Compatibility](docs/compatibility.md)
-- [Software 1.0.0 release notes](docs/release-notes-1.0.0.md) · [Software citation](CITATION.cff) · [Attribution](NOTICE.md)
+- [Software 1.0.0 release notes](docs/release-notes-1.0.0.md) · [Citation metadata](CITATION.cff) · [Attribution](NOTICE.md)
+
+## Citation
+
+### Manuscript 1.0.2
+
+[Zenodo DOI 10.5281/zenodo.25091625](https://doi.org/10.5281/zenodo.25091625)
+
+```bibtex
+@misc{friedman_2026_25091625,
+  author    = {Friedman, Daniel Ari},
+  title     = {{Active Computeference: Bayesian Generative Models of the Computer Stack}},
+  month     = dec,
+  year      = 2026,
+  publisher = {Zenodo},
+  version   = {1.0.2},
+  doi       = {10.5281/zenodo.25091625},
+  url       = {https://doi.org/10.5281/zenodo.25091625}
+}
+```
+
+### Software 1.0.0
+
+[Zenodo DOI 10.5281/zenodo.25071355](https://doi.org/10.5281/zenodo.25071355)
+
+```bibtex
+@software{friedman_2026_25071355,
+  author    = {Friedman, Daniel Ari},
+  title     = {{Active Computeference: Bayesian Generative Models of the Computer Stack (Software)}},
+  month     = dec,
+  year      = 2026,
+  publisher = {Zenodo},
+  version   = {1.0.0},
+  doi       = {10.5281/zenodo.25071355},
+  url       = {https://doi.org/10.5281/zenodo.25071355}
+}
+```
