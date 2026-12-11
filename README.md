@@ -20,8 +20,9 @@ GitHub snapshot adds manuscript files and adapts documentation links.
 
 ## Install and validate
 
-Install from a released wheel after verifying its SHA-256. Use the installed
-CLI from outside the source tree.
+Use Python 3.13 or later. Check the released wheel against the
+[published SHA-256 checksums](https://zenodo.org/records/25071355/files/SHA256SUMS?download=1) before installing.
+Use the installed CLI from outside the source tree.
 
 ```sh
 python -m pip install ./active_computeference-1.0.0-py3-none-any.whl
@@ -29,7 +30,7 @@ computeference --version
 computeference --help
 ```
 
-From the source snapshot, validate a bundled model with the CLI. Use the
+Validate a bundled model with the CLI from your working directory. Use the
 Python inference interface for pure analytic computation.
 
 ```sh
@@ -48,6 +49,8 @@ parser. Native lab operations and full retained-source verification require the
 separately governed lab and original inputs.
 
 ## Documentation
+
+[Documentation index](docs/README.md)
 
 - [First-model tutorial](docs/tutorials/first-model.md) · [Model catalog](models/README.md)
 - [Python, CLI and HTTP API](docs/api/README.md) · [Architecture](docs/architecture.md) · [Compatibility](docs/compatibility.md)

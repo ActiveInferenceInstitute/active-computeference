@@ -18,7 +18,7 @@ The software record lists the curated source snapshot
 `active-computeference-1.0.0-curated-source.tar.gz`, the wheel
 `active_computeference-1.0.0-py3-none-any.whl` and the source distribution
 `active_computeference-1.0.0.tar.gz`. Verify their hashes against the
-separate release manifest.
+[published `SHA256SUMS`](https://zenodo.org/records/25071355/files/SHA256SUMS?download=1).
 
 Install a checksummed wheel or build the source distribution in an isolated
 Python environment. The curated package supports portable model and schema

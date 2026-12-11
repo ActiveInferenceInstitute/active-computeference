@@ -31,13 +31,13 @@ curated run as full retained-source verification.
 | `src/active_computeference/` | Package source: operations registry and CLI, execution/store, JSON codec, inference, campaigns, performance, stack harness, reporting |
 | `src/active_computeference/native/` | Native semantics: RV32I, OS runtime, hardware calibration, network/request/service/retry trials |
 | `src/active_computeference/notation/` | GNN loader and pinned-parser adapter |
-| `src/active_computeference/_vendor/upstream_gnn_v6/` | Vendored upstream GNN parser v6.0.0, unmodified |
+| `src/active_computeference/_vendor/upstream_gnn_v6/` | Vendored GNN parser v6.0.0 subset with import namespace changes |
 | `models/` | Executable GNN documents and `.stack.yaml` sidecars: `examples/`, `layers/`, `queries/`, `compositions/`, `joints/` |
 | `profiles/` | Admission, qualification and capability profiles |
 | `schemas/` | JSON Schemas for contracts, evidence records and operations |
 | `data/` | Observation fixtures |
 | `docs/` | Architecture, compatibility, API, research notes, tutorials, release notes |
-| `manuscript/` | Manuscript source and rendered PDF |
+| `manuscript/` | Published manuscript PDF, release metadata and rendering notices |
 | `provenance/` | Upstream parser pin, hashes and licence template |
 | `backends/` | Optional backend notes and their agent guidance |
 
@@ -104,6 +104,7 @@ commit under review and quote them, not a summary.
 
 ## Documentation
 
+- [Documentation index](docs/README.md)
 - Architecture and evidence planes: [`docs/architecture.md`](docs/architecture.md)
 - Compatibility and admission: [`docs/compatibility.md`](docs/compatibility.md)
 - Operation inventory: [`docs/api/README.md`](docs/api/README.md)
