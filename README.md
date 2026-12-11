@@ -30,7 +30,7 @@ computeference --version
 computeference --help
 ```
 
-From the source snapshot, validate a bundled model with the CLI. Use the
+Validate a bundled model with the CLI from your working directory. Use the
 Python inference interface for pure analytic computation.
 
 ```sh
