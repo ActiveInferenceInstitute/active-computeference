@@ -13,7 +13,8 @@ hardware and operating systems to runtimes, networks and distributed services.
   [GitHub release](https://github.com/ActiveInferenceInstitute/active-computeference/releases/tag/manuscript-v1.0.2) ·
   [Zenodo record and citation](https://doi.org/10.5281/zenodo.25091625) ·
   [Read the PDF in this repository](manuscript/active-computeference.pdf) ·
-  [Edition details and licensing](manuscript/README.md)
+  [Edition details and licensing](manuscript/README.md) ·
+  [Release verification](docs/release-verification-1.0.2.md)
 
 The Zenodo archive preserves the exact 1.0.0 software release bytes. The
 GitHub snapshot adds manuscript files and adapts documentation links.
