@@ -1,5 +1,8 @@
 cff-version: 1.2.0
-message: "Cite this version and identify the exact checksummed artifact used."
+message: >-
+  Cite the preferred manuscript when referring to the paper. When using the
+  software, cite software 1.0.0 using the top-level metadata and identify the
+  checksummed artifact used.
 title: "Active Computeference: Bayesian Generative Models of the Computer Stack (Software)"
 type: software
 version: 1.0.0
@@ -11,3 +14,18 @@ authors:
     given-names: Daniel Ari
     orcid: "https://orcid.org/0000-0001-6232-9096"
     affiliation: Active Inference Institute
+preferred-citation:
+  type: generic
+  status: preprint
+  title: "Active Computeference: Bayesian Generative Models of the Computer Stack"
+  authors:
+    - family-names: Friedman
+      given-names: Daniel Ari
+      orcid: "https://orcid.org/0000-0001-6232-9096"
+  publisher:
+    name: Zenodo
+  year: 2026
+  date-published: "2026-12-11"
+  version: "1.0.2"
+  doi: "10.5281/zenodo.25091625"
+  url: "https://zenodo.org/records/25091625"
