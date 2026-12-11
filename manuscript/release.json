@@ -1,0 +1,27 @@
+{
+  "manuscript": {
+    "version": "1.0.1",
+    "publication_date": "2026-12-11",
+    "doi": "10.5281/zenodo.25090719",
+    "file": "active-computeference.pdf",
+    "pages": 151,
+    "bytes": 2180417,
+    "sha256": "9d4558761117e206ae4583d527cbcabbac4eb9dfd3052b7c5342f2a0dc865228"
+  },
+  "software": {
+    "version": "1.0.0",
+    "publication_date": "2026-12-10",
+    "doi": "10.5281/zenodo.25071355",
+    "source_archive": "active-computeference-1.0.0-curated-source.tar.gz",
+    "source_archive_sha256": "3aa0829b08261037b96d6c1ebc532d4da72ebea4c0257a35e33dc40a2279e8b2",
+    "documentation_overlays": [
+      "LICENSE.md",
+      "README.md",
+      "docs/api/README.md",
+      "docs/architecture.md",
+      "docs/research/generative-models.md",
+      "docs/research/model-validation.md",
+      "docs/tutorials/first-model.md"
+    ]
+  }
+}

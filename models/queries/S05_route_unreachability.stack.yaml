@@ -1,0 +1,63 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S05_route_unreachability.gnn.md
+  gnn_sha256: 021bd3ed81db7329d00d3f74e8dba8da4df54c27049596639f26b1b76780566f
+  family: beta_bernoulli
+  layer_id: S05
+  model_id: S05_route_unreachability
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'S05 Internet; forwarding; routing: estimate route unreachability only
+    from independently supplied, context-bound binary observations. Uniform prior
+    is an explicit research assumption.'
+  native_contract: IPv6 RFC8200; BGP4 RFC4271 plus relevant updates; IPv4 and ICMP/ARP/NDP
+    need separate profiles
+  sources:
+  - https://www.rfc-editor.org/rfc/rfc8200.html
+  - https://www.rfc-editor.org/rfc/rfc4271.html
+  - https://github.com/RIPE-NCC/ripe-atlas-tools
+  - https://mawi.wide.ad.jp/mawi/
+  contracts:
+  - binary_observation_route_unreachability
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: address family/topology, routes and policy revisions, namespace,
+      destination, hop/deadline and injection rules
+    trial: one fully classified reachability/forwarding probe under a named routing
+      context
+    event_one: the declared destination is unreachable under the explicit error/deadline
+      rule
+    event_zero: the declared destination is reached according to the selected check
+    retained_observable: probe/route context and classified reachability outcome
+    discarded_native_state: complete router state, convergence dynamics and physical
+      link timing
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_software.csv
+    inventory_sha256: b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - Unavailable monitoring and absent classification are missing. A local routing-table
+    read alone cannot label destination reachability.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - route_unreachability
+  - uniform-prior-assumption
+  - unfitted

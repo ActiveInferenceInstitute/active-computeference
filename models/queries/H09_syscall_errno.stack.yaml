@@ -1,0 +1,61 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H09_syscall_errno.gnn.md
+  gnn_sha256: b450a3c1e1e5b254bd5f0dd53142e76e714e0e18c87a0bf0e352ad85799b6b24
+  family: beta_bernoulli
+  layer_id: H09
+  model_id: H09_syscall_errno
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'H09 System calls and process interfaces: estimate syscall errno only
+    from independently supplied, context-bound binary observations. Uniform prior
+    is an explicit research assumption.'
+  native_contract: POSIX source-level interfaces plus Linux-specific syscall ABI and
+    selected kernel behavior
+  sources:
+  - https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap01.html
+  - https://github.com/linux-test-project/ltp
+  - https://github.com/google/syzkaller
+  contracts:
+  - binary_observation_syscall_errno
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: syscall ABI/libc/kernel/architecture, argument and resource
+      state, credentials and normal versus negative-test context
+    trial: one completed invocation of a named source/ABI syscall contract
+    event_one: the invocation returns its documented failure indicator with a selected
+      errno
+    event_zero: the invocation returns its declared success result
+    retained_observable: invocation identity, return value and errno only when the
+      return contract says errno is meaningful
+    discarded_native_state: complete task/kernel state and latency
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_hardware.csv
+    inventory_sha256: a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - Expected negative-test errno values are not automatically bugs. Stale errno after
+    success must never be counted as an error.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - syscall_errno
+  - uniform-prior-assumption
+  - unfitted

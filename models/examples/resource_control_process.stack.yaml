@@ -1,0 +1,21 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: resource_control_process.gnn.md
+  gnn_sha256: 9b4618d20708deace7fd34401f08fef98ba7088443423bba1c662feea59681a2
+  family: discrete_pomdp
+  role: normative
+  status: synthetic_reference
+  executable: true
+  description: Separately retained stochastic process for numerical closed-loop experiments;
+    no empirical calibration.
+  calibration:
+    status: not_calibrated
+    source: Constructed mathematical fixture
+  contracts:
+  - native_action_tensor_orientation
+  - positive_native_preferences
+  - proposal_only_actions
+  limitations:
+  - Not fitted to real hardware or production resource measurements.
+  - This model does not authorize action execution.
+  model_id: resource-control-process

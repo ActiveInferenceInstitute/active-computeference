@@ -1,0 +1,60 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S04_frame_loss.gnn.md
+  gnn_sha256: ccc6d760a05543ed4d109b3852f20dde03e0ac68697fe450a53787dd077475ff
+  family: beta_bernoulli
+  layer_id: S04
+  model_id: S04_frame_loss
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'S04 Network physical and link: estimate frame loss only from independently
+    supplied, context-bound binary observations. Uniform prior is an explicit research
+    assumption.'
+  native_contract: IEEE 802.3-2022 Ethernet; chosen Wi-Fi edition/amendments require
+    additional normative audit
+  sources:
+  - https://standards.ieee.org/ieee/802.3/10422/
+  - https://www.nsnam.org/docs/models/html/wifi.html
+  contracts:
+  - binary_observation_frame_loss
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: link/virtual-link identity, frame IDs and payload digests, send/receive
+      observation points, clock/deadline and injection context
+    trial: one uniquely identified frame transmission with independent receive accounting
+    event_one: no matching accepted frame arrives within a prespecified observation
+      deadline
+    event_zero: the exact matching frame is received within that deadline
+    retained_observable: transmission identity and matched receipt/loss classification
+    discarded_native_state: PHY symbols, electrical effects, complete queue state
+      and unmeasured retransmissions
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_software.csv
+    inventory_sha256: b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - Duplicate/reordered/corrupt frames and monitoring loss remain separately recorded;
+    virtual link evidence cannot qualify a physical PHY.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - frame_loss
+  - uniform-prior-assumption
+  - unfitted

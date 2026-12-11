@@ -1,0 +1,15 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: contextual_beta_bernoulli.gnn.md
+  gnn_sha256: 39ee864918cd30f63ff05193da0252296ec0e6b8241d351c7dfe89c5bd4d3cfa
+  family: contextual_beta_bernoulli
+  role: empirical
+  executable: true
+  status: mathematical_example_without_observations
+  interface:
+    contexts:
+    - first_context
+    - second_context
+  limitations:
+  - No measured observations, empirical calibration, or scientific qualification.
+  - Separate conditional parameters do not establish independent workload samples.

@@ -1,0 +1,104 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S08_dns_cache_hit.gnn.md
+  gnn_sha256: 0456de650f5cff1e24135e210870c8a0c53ed7b5c631e11358f344b81effb2b9
+  family: contextual_beta_bernoulli
+  layer_id: S08
+  model_id: S08_dns_cache_hit_population_v2
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'Executable v2 population refinement of ../S08_dns_cache_hit.gnn.md
+    (SHA-256 fe7152eea35d69aa0a53b3c152384f91319d781fde921bd0377d70d5b588c1b1). Original
+    documents and historical native observations remain unchanged; no historical batch
+    gains this new prespecification. Normative models remain separate.
+
+
+    One trial: one completed independently counted native resolver A/IN query with
+    the exact controlled answer, positive native answer TTL, and origin monotonic
+    age strictly below its retained TTL.
+
+    Event y=1: the admitted fresh resolver answer causes zero upstream queries.
+
+    Event y=0: the admitted fresh resolver answer causes exactly one upstream query.
+
+
+    Ordered contexts are warm (same unique name primed immediately beforehand) and
+    cold (fresh unique name), each with at least 128 actual measured queries per group.
+    Priming is excluded. Native dig TTL and independently retained origin response
+    bytes, TTL and send timestamps determine freshness. Ambiguous retry counts, missing
+    TTL or expired freshness are missing. Explicit expiry/retry/NTP experiments remain
+    separate.
+
+
+    Uniform independent Beta(1,1) priors are explicit research assumptions, not empirical
+    fits or proof of independence. Context labels are declared in the hash-bound sidecar,
+    and each event carries its exact typed model_context. Per-context minima and calibration
+    thresholds are unchanged; actual stimulus counts increase instead of copying observations.
+    Missing, censored, unsupported and unknown observations remain explicit. Native
+    conformance, calibration and compositions are separately adjudicated. Discrepancies
+    require explicit review before regression adoption. No equation text executes.'
+  native_contract: DNS RFC1035 plus update set; NTPv4 RFC5905 plus chosen security/profile
+  sources:
+  - https://www.rfc-editor.org/rfc/rfc1035.html
+  - https://www.rfc-editor.org/rfc/rfc5905.html
+  - https://github.com/RIPE-NCC/ripe-atlas-tools
+  contracts:
+  - binary_observation_dns_cache_hit
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: Ordered contexts are warm (same unique name primed immediately
+      beforehand) and cold (fresh unique name), each with at least 128 actual measured
+      queries per group. Priming is excluded. Native dig TTL and independently retained
+      origin response bytes, TTL and send timestamps determine freshness. Ambiguous
+      retry counts, missing TTL or expired freshness are missing. Explicit expiry/retry/NTP
+      experiments remain separate.
+    trial: one completed independently counted native resolver A/IN query with the
+      exact controlled answer, positive native answer TTL, and origin monotonic age
+      strictly below its retained TTL
+    event_one: the admitted fresh resolver answer causes zero upstream queries
+    event_zero: the admitted fresh resolver answer causes exactly one upstream query
+    retained_observable: query identity, freshness check and native cache-hit/miss
+      evidence
+    discarded_native_state: full cache contents, unrelated DNS traffic and trust assumptions
+      outside the selected resolver
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_software.csv
+    inventory_sha256: b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - A hit is a positive service event, not an error. Fast latency alone cannot establish
+    a hit; stale or invalid answers remain separate correctness discrepancies.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - dns_cache_hit
+  - uniform-prior-assumption
+  - unfitted
+  interface:
+    contexts:
+    - warm
+    - cold
+  adapter:
+    semantic_adapter: native_network_population_v2
+    comparison_relationship:
+      kind: explicit_population_refinement
+      original_gnn: ../S08_dns_cache_hit.gnn.md
+      original_sha256: fe7152eea35d69aa0a53b3c152384f91319d781fde921bd0377d70d5b588c1b1
+      historical_rebinding: false

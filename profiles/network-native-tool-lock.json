@@ -1,0 +1,103 @@
+{
+  "bootstrap_receipts": {
+    "output/reports/phase4-network/bootstrap/oci-image-receipt.json": "5602604ac317d5ac4b86a6d2518c8c45a7964009c557464910093779972e7055",
+    "output/reports/phase4-network/bootstrap/receipt.json": "cbea1a08bef83858267fd6572050d9ae79dda464adcfe5d121666726587ebc7a",
+    "output/reports/phase4-network/bootstrap/ubuntu-dependencies-receipt.json": "74492277a4e4c4ccb924a03a7b58179f414dedb0808b9174f3146cf0a46ca49e"
+  },
+  "downloads": {
+    "k6-v1.8.2-linux-arm64.tar.gz": {
+      "bytes": 30171004,
+      "expected_sha256": "8b4e55024ffc8ed7ed4caabca054dfb5bafe16e7ee4235de57d01bf58d69e0d7",
+      "sha256": "8b4e55024ffc8ed7ed4caabca054dfb5bafe16e7ee4235de57d01bf58d69e0d7",
+      "url": "https://github.com/grafana/k6/releases/download/v1.8.2/k6-v1.8.2-linux-arm64.tar.gz"
+    },
+    "packetdrill-2a8b4d80459e157d5bb7a99fe620c83e5ce036bb.tar.gz": {
+      "bytes": 267527,
+      "expected_sha256": null,
+      "sha256": "d104a86ddff5d3b6c20c0780f04c2cb65b4275690b9ff350e89931e613d3bd62",
+      "url": "https://codeload.github.com/google/packetdrill/tar.gz/2a8b4d80459e157d5bb7a99fe620c83e5ce036bb"
+    },
+    "ycsb-rocksdb-binding-0.17.0.tar.gz": {
+      "bytes": 15626398,
+      "expected_sha256": null,
+      "sha256": "6a86ab15b540830a4367491acc4f601ac6fcaece86699026f7e350eb67f1f59e",
+      "url": "https://github.com/brianfrankcooper/YCSB/releases/download/0.17.0/ycsb-rocksdb-binding-0.17.0.tar.gz"
+    }
+  },
+  "k6": {
+    "path": "/home/friedman.guest/.local/share/computeference/network-v4-tools/k6/k6-v1.8.2-linux-arm64/k6",
+    "sha256": "a45e8914d1eea66fa0453e4e1b7889ff34172e6daaa47e4f1bf258da6cf9d6e8"
+  },
+  "limitations": [
+    "Initial packetdrill/YCSB discovery downloads retained their measured source hashes; future provisioning must enforce these exact content hashes before executing them.",
+    "These artifact pins supplement the separate immutable Ubuntu package/native runtime lock; they do not claim dynamic-library closure by themselves.",
+    "Bootstrap command failures and AppArmor failures remain retained and are not rewritten as successful runs."
+  ],
+  "oci": {
+    "busybox_sha256": "52151e7f322f926b64049cdaa1410dc3ea6485525e0624b05813791c219ae933",
+    "busybox_source_package": "Ubuntu busybox-static1:1.36.1-6ubuntu3.1 arm64",
+    "bytes": 1013760,
+    "configuration_sha256": "4688a63bdf398a07bae2be343301452b6fbdcec9b5a3b4f98bfe0f084214fdf2",
+    "layer_uncompressed_sha256": "e6d883471b726cce970b004a4819b3a4d7b6d32473aea854bec44ae8e371711f",
+    "manifest_sha256": "7f5840c739a62b373d3bc41db4d2f5127fda150d8fb610351b0f9b125a8089e6",
+    "oci_tar": "/home/friedman.guest/.local/share/computeference/network-v4-tools/computeference-busybox-v1.oci.tar",
+    "oci_tar_sha256": "772cb9c73927b877ad6ae9670747d52376eb1c70317ef9437f6bf18e77b9f4b3",
+    "tag": "gnn.local/computeference-busybox:v1"
+  },
+  "packetdrill": {
+    "binary_sha256": "aa8a2f57f841d3624e978e7ccc76e7c508b173eb0ccdf35b3f4dd72c3b74050f",
+    "deployment": "root-owned fixed action only",
+    "license_identifier": "GPL-2.0",
+    "license_url": "https://github.com/google/packetdrill/blob/2a8b4d80459e157d5bb7a99fe620c83e5ce036bb/LICENSE",
+    "source_commit": "2a8b4d80459e157d5bb7a99fe620c83e5ce036bb"
+  },
+  "python_tool_environment": {
+    "grpcio": "1.84.0",
+    "installation": "uv pip sync --require-hashes; separate from Python3.15 core/native environment",
+    "python": "3.13",
+    "requirements_lock": "provenance/network-tools-requirements.lock",
+    "requirements_lock_sha256": "1f764540fc63db7127c70a6a13f56f0e02b11f34a872e42ed2d1faa9c9295354",
+    "schemathesis": "4.32.0"
+  },
+  "schema_version": "active-computeference.network-native-tool-lock.v1",
+  "scope": "dedicated Ubuntu24.04 ARM64 VM only; private user-local tool environment and fixed root installed packetdrill/OCI asset",
+  "status": "admitted artifact identities; qualification and system snapshot obligations remain separate",
+  "ubuntu_dependencies": [
+    {
+      "bytes": 740250,
+      "sha256": "3e78faef624171c0e6a04005c5b999fdfa5c2e56da385ade9c9d71966655eae6",
+      "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/b/bison/bison_3.8.2+dfsg-1ubuntu0.24.04.1_arm64.deb"
+    },
+    {
+      "bytes": 290818,
+      "sha256": "133560b3f2ced14e47ebf29b2058d15133a1addbfa9c0f2311d09bf31a290dd6",
+      "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/f/flex/flex_2.6.4-8.2build1_arm64.deb"
+    },
+    {
+      "bytes": 9618,
+      "sha256": "37132b780fa256302ace0c1c8d15f6f20c7901767af70da1f38cc2eed0e1fab5",
+      "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/f/flex/libfl2_2.6.4-8.2build1_arm64.deb"
+    },
+    {
+      "bytes": 6286,
+      "sha256": "168fa966d447f64960de814f1ae2ba1606e237c36f89745d1dab982a5a74f79e",
+      "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/f/flex/libfl-dev_2.6.4-8.2build1_arm64.deb"
+    },
+    {
+      "bytes": 7590556,
+      "sha256": "25d28bb731be8e7e79d558ca4b72dbb95186f03a1b886d3966a8bfcd1f9fc5f1",
+      "url": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/r/rocksdb/librocksdb-dev_8.9.1-2_arm64.deb"
+    },
+    {
+      "bytes": 370132,
+      "sha256": "b1d8d34f179ff358280c50f74dbf99b6dc9240d5021968e7f42ea3b94fd0ef21",
+      "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/d/dnsmasq/dnsmasq-base_2.91-0ubuntu0.24.04.2_arm64.deb"
+    }
+  ],
+  "ycsb": {
+    "license_identifier": "Apache-2.0",
+    "license_url": "https://github.com/brianfrankcooper/YCSB/blob/0.17.0/LICENSE.txt",
+    "usage": "official CoreWorkload supplies real stimuli; complete trace replay executes native RocksDB8.9, bundled old JNI is not executed",
+    "version": "0.17.0"
+  }
+}

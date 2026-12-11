@@ -1,0 +1,71 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H12_lost_acknowledged_write.gnn.md
+  gnn_sha256: b61c2eccef6a5a26027e1afbf9f99c94e8b59a764e10c76357172c54ee4520e2
+  family: beta_bernoulli
+  layer_id: H12
+  model_id: H12_lost_acknowledged_write_v5
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'H12 Filesystem namespace and persistence: estimate lost acknowledged
+    write only from independently supplied, context-bound binary observations. Uniform
+    prior is an explicit research assumption.'
+  native_contract: POSIX plus filesystem-specific persistence/recovery contract and
+    mount options
+  sources:
+  - https://github.com/kdave/xfstests
+  - https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai
+  - https://www.usenix.org/conference/osdi18/presentation/mohan
+  contracts:
+  - binary_observation_lost_acknowledged_write
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  - no_cross_context_pooling
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: disposable volume, filesystem/mount/device profile, acknowledged
+      write identity, flush/directory obligations and injected crash boundary
+    trial: one completed crash/recovery experiment after the complete write/file-fsync/rename/directory-fsync
+      acknowledgement chain; early-ACK fault controls remain separate
+    event_one: recovery loses bytes that the selected acknowledgement/persistence
+      contract requires to survive
+    event_zero: the independently recovered bytes satisfy that obligation
+    retained_observable: acknowledgement, failure epoch, required byte digest and
+      independently checked recovery outcome
+    discarded_native_state: unrelated namespace/cache state and guarantees outside
+      the selected failure model
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+    contexts:
+    - durably_acknowledged_crash_recovery
+    minimum_observed_per_group_per_context: 4
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_hardware.csv
+    inventory_sha256: a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - No destructive experiment is authorized by this query. A fast fsync or normal
+    reopen cannot label power-loss durability; missing recovery evidence stays explicit.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  - This new query cannot retroactively admit observations or fits from historical
+    source/model contracts.
+  tags:
+  - layer-query
+  - lost_acknowledged_write
+  - uniform-prior-assumption
+  - unfitted
+  interface:
+    query_context: durably_acknowledged_crash_recovery

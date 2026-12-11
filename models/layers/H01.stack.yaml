@@ -1,0 +1,35 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H01.gnn.md
+  gnn_sha256: ff350e64769b04cff949b21b3618f282dca9de86ff95460590aa3c06420d9d84
+  family: semantic_projection
+  layer_id: H01
+  role: normative
+  status: projection_only
+  executable: false
+  interface: Instruction bytes; fetch; architectural step; traps; memory requests/responses
+  state: PC; integer/FP/vector registers; CSRs; privilege; exception state
+  native_contract: Selected ISA base and exact extension set; bit-vector semantics;
+    defined/unspecified behavior
+  adapter: Proposed GNN-to-Sail trace/state adapter; RISCV-DV stimuli; independent
+    ISS comparison
+  calibration:
+    status: unavailable
+    requirement: Instruction/state/exception fixtures plus measured hardware outcomes
+      for selected instructions
+  validation_gate: Decode/encode and state-transition agreement; illegal-instruction
+    and alignment cases; extension coverage
+  sources:
+  - https://docs.riscv.org/
+  - https://github.com/riscv/sail-riscv
+  - https://github.com/chipsalliance/riscv-dv
+  limitations:
+  - Functional instruction agreement does not establish cycle accuracy; no universal
+    RISC-V configuration
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

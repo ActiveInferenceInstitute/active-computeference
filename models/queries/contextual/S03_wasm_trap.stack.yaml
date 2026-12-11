@@ -1,0 +1,76 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S03_wasm_trap.gnn.md
+  gnn_sha256: dea106d4a65153ef558a982b00707abe2f32e22f759ceb1467277eca110cd236
+  family: contextual_beta_bernoulli
+  layer_id: S03
+  model_id: S03_wasm_trap_v5
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'S03 Portable execution; WebAssembly: estimate wasm trap only from
+    independently supplied, context-bound binary observations. Uniform prior is an
+    explicit research assumption.'
+  native_contract: WebAssembly Core semantics plus separately chosen host/WASI contracts
+  sources:
+  - https://webassembly.github.io/spec/core/
+  contracts:
+  - binary_observation_wasm_trap
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  - no_cross_context_pooling
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: Core/engine/host profile, module digest and validation, function/arguments,
+      memory limits and host-call contract
+    trial: one admitted valid Core i32 module call in one separately named operation/divisor
+      context, with exact arguments/module identity and independently verified native
+      value or defined trap
+    event_one: the call traps in the selected native trap class
+    event_zero: the call completes successfully without that trap
+    retained_observable: call identity and validated native trap/completion result
+    discarded_native_state: complete stack/store state, engine optimization and unrelated
+      host behavior
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+    contexts:
+    - i32_add
+    - i32_mul
+    - i32_xor
+    - i32_div_u_nonzero
+    - i32_div_u_zero
+    minimum_observed_per_group_per_context: 128
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_software.csv
+    inventory_sha256: b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9
+  coverage:
+    notation: native_gnn
+    inference: executable_contextual_beta_bernoulli_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - Validation rejection is not an executed-call trap. Host I/O failures and missing
+    execution evidence require separate classification.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  - This new query cannot retroactively admit observations or fits from historical
+    source/model contracts.
+  tags:
+  - layer-query
+  - wasm_trap
+  - uniform-prior-assumption
+  - unfitted
+  interface:
+    contexts:
+    - i32_add
+    - i32_mul
+    - i32_xor
+    - i32_div_u_nonzero
+    - i32_div_u_zero

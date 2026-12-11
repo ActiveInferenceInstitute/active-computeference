@@ -1,0 +1,19 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: beta_bernoulli.gnn.md
+  gnn_sha256: 75517b29492f407a66d2e7c382f2d8d7ceeedebf4eabf3c8ceee7313feeb6682
+  family: beta_bernoulli
+  role: normative
+  status: synthetic_reference
+  executable: true
+  calibration:
+    status: not_calibrated
+    source: Constructed mathematical fixture; not measured target evidence
+  contracts:
+  - family_shape
+  - finite_parameters
+  - independent_data_input
+  limitations:
+  - Executable mathematical reference only; does not implement a computing-stack layer.
+  - The empirical candidate is distinct from the normative model; discrepancies require
+    review.

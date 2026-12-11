@@ -1,0 +1,12 @@
+domain: computing_stack_research
+display_name: Active Computeference
+source_policy: primary_standards_and_scholarship
+execution_target: dedicated_virtual_machine
+physical_hardware_qualification: false
+validation_gates:
+  - native_gnn_binding
+  - independent_layer_conformance
+  - reference_calibration
+  - target_bound_empirical_calibration
+  - separate_composition_evidence
+  - first_party_coverage_90_percent

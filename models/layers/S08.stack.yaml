@@ -1,0 +1,33 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S08.gnn.md
+  gnn_sha256: 9cebf358d85fc01e2c2596c123937e51a5c2384cbf16e1607baebd3c242c36ac
+  family: semantic_projection
+  layer_id: S08
+  role: normative
+  status: projection_only
+  executable: false
+  interface: DNS queries/responses; cache lookup; time synchronization messages
+  state: TTL caches; resolver state; clock offset/drift; stratum
+  native_contract: DNS RFC1035 plus update set; NTPv4 RFC5905 plus chosen security/profile
+  adapter: Explicit naming dependency and uncertain clock mapping; preserve monotonic
+    and wall clocks separately
+  calibration:
+    status: unavailable
+    requirement: Cache hit latency; resolver retry; offset uncertainty; drift
+  validation_gate: Wire/cache expiry checks; clock-offset bounds; timestamp ordering
+    uncertainty
+  sources:
+  - https://www.rfc-editor.org/rfc/rfc1035.html
+  - https://www.rfc-editor.org/rfc/rfc5905.html
+  - https://github.com/RIPE-NCC/ripe-atlas-tools
+  limitations:
+  - DNSSEC/DoH/DoT, leap handling and authenticated time require added specifications;
+    timestamps are not causal proof
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

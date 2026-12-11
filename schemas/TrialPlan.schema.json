@@ -1,0 +1,210 @@
+{
+  "$defs": {
+    "DriftRule": {
+      "additionalProperties": false,
+      "properties": {
+        "family_wise_alpha": {
+          "exclusiveMaximum": 1,
+          "exclusiveMinimum": 0,
+          "title": "Family Wise Alpha",
+          "type": "number"
+        },
+        "minimum_observed_per_group": {
+          "description": "Minimum independently for every group and, for contextual GNN queries, every declared context; samples in another context never compensate",
+          "maximum": 4096,
+          "minimum": 1,
+          "title": "Minimum Observed Per Group",
+          "type": "integer"
+        },
+        "maximum_excluded_fraction": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Maximum Excluded Fraction",
+          "type": "number"
+        },
+        "maximum_age_seconds": {
+          "exclusiveMinimum": 0,
+          "title": "Maximum Age Seconds",
+          "type": "number"
+        },
+        "action_on_drift": {
+          "const": "mark_stale_refit_required",
+          "default": "mark_stale_refit_required",
+          "title": "Action On Drift",
+          "type": "string"
+        }
+      },
+      "required": [
+        "family_wise_alpha",
+        "minimum_observed_per_group",
+        "maximum_excluded_fraction",
+        "maximum_age_seconds"
+      ],
+      "title": "DriftRule",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "active-computeference.trial-calibration.v1",
+      "default": "active-computeference.trial-calibration.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "plan_id": {
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "admitted_at": {
+      "title": "Admitted At",
+      "type": "string"
+    },
+    "model_semantic_sha256": {
+      "title": "Model Semantic Sha256",
+      "type": "string"
+    },
+    "mapping_sha256": {
+      "title": "Mapping Sha256",
+      "type": "string"
+    },
+    "target_id": {
+      "title": "Target Id",
+      "type": "string"
+    },
+    "target_kind": {
+      "enum": [
+        "virtual",
+        "emulated"
+      ],
+      "title": "Target Kind",
+      "type": "string"
+    },
+    "boot_id": {
+      "title": "Boot Id",
+      "type": "string"
+    },
+    "workload_id": {
+      "title": "Workload Id",
+      "type": "string"
+    },
+    "workload_configuration_sha256": {
+      "title": "Workload Configuration Sha256",
+      "type": "string"
+    },
+    "collector_id": {
+      "title": "Collector Id",
+      "type": "string"
+    },
+    "collector_source_sha256": {
+      "title": "Collector Source Sha256",
+      "type": "string"
+    },
+    "fit_groups": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Fit Groups",
+      "type": "array"
+    },
+    "validation_groups": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Validation Groups",
+      "type": "array"
+    },
+    "test_groups": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Test Groups",
+      "type": "array"
+    },
+    "minimum_observed_per_group": {
+      "description": "Minimum independently for every group and every GNN-declared context; samples in another context never compensate",
+      "maximum": 4096,
+      "minimum": 1,
+      "title": "Minimum Observed Per Group",
+      "type": "integer"
+    },
+    "maximum_excluded_fraction": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Maximum Excluded Fraction",
+      "type": "number"
+    },
+    "predictive_interval_mass": {
+      "exclusiveMaximum": 1,
+      "exclusiveMinimum": 0,
+      "title": "Predictive Interval Mass",
+      "type": "number"
+    },
+    "thresholds": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "maxProperties": 6,
+      "minProperties": 1,
+      "title": "Thresholds",
+      "type": "object"
+    },
+    "measurement_role": {
+      "title": "Measurement Role",
+      "type": "string"
+    },
+    "oracle_role": {
+      "title": "Oracle Role",
+      "type": "string"
+    },
+    "independence_assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Independence Assumptions",
+      "type": "array"
+    },
+    "observation_overhead": {
+      "title": "Observation Overhead",
+      "type": "string"
+    },
+    "drift": {
+      "$ref": "#/$defs/DriftRule"
+    }
+  },
+  "required": [
+    "plan_id",
+    "admitted_at",
+    "model_semantic_sha256",
+    "mapping_sha256",
+    "target_id",
+    "target_kind",
+    "boot_id",
+    "workload_id",
+    "workload_configuration_sha256",
+    "collector_id",
+    "collector_source_sha256",
+    "fit_groups",
+    "validation_groups",
+    "test_groups",
+    "minimum_observed_per_group",
+    "maximum_excluded_fraction",
+    "predictive_interval_mass",
+    "thresholds",
+    "measurement_role",
+    "oracle_role",
+    "independence_assumptions",
+    "observation_overhead",
+    "drift"
+  ],
+  "title": "TrialPlan",
+  "type": "object"
+}

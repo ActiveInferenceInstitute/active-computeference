@@ -1,0 +1,485 @@
+{
+  "schema_version": "active-computeference.qualification-design.v1",
+  "scope": "Selected virtual/emulated native workloads; workload-conditioned descriptive rate prediction, never physical or production incidence",
+  "metrics": {
+    "group_rate_max_error": 0.15,
+    "brier_score": 0.28,
+    "excluded_fraction": 0.0
+  },
+  "metric_rationale": {
+    "group_rate_max_error": "At most15 percentage points error in each prespecified validation or held-out workload group. This is a bounded descriptive-query tolerance, not a guarantee on an unknown production event probability.",
+    "brier_score": "At most0.28 mean squared binary prediction error; the0.25 irreducible score of a balanced Bernoulli query plus a bounded finite-group margin. Exact group-rate error must pass independently.",
+    "excluded_fraction": "Every selected native trial must be observed and attributable; missing, censored or unmodeled events cannot be silently dropped to obtain qualification."
+  },
+  "minimum_observed_per_group": {
+    "H01": 50,
+    "H02": 24,
+    "H03": 16,
+    "H04": 16,
+    "H05": 16,
+    "H06": 64,
+    "H07": 64,
+    "H08": 16,
+    "H09": 128,
+    "H10": 32,
+    "H11": 128,
+    "H12": 4,
+    "H13": 128,
+    "H14": 128,
+    "S01": 48,
+    "S02": 8,
+    "S03": 128,
+    "S04": 64,
+    "S05": 24,
+    "S06": 4,
+    "S07": 128,
+    "S08": 128,
+    "S09": 128,
+    "S10": 128,
+    "S11": 128,
+    "S12": 128,
+    "S13": 8,
+    "S14": 128,
+    "S15": 16,
+    "S16": 6
+  },
+  "prospective_minimum_observed_per_group": {
+    "S06": 48
+  },
+  "uncertainty": "Retain posterior and count-predictive intervals and all scoring metrics; few control-plane/crash experiments and within-group dependence limit uncertainty interpretation. Accuracy qualification covers only the declared group-level prediction tolerance.",
+  "reference_metric": "native_reference_failure_fraction",
+  "reference_threshold": 0.0,
+  "backend_routes": [
+    "analytic",
+    "rxinfer",
+    "numpyro"
+  ],
+  "backend_reference": "Independent exact conjugate moments; sampling comparisons use retained MCSE and convergence diagnostics, never exact-equality claims.",
+  "drift": {
+    "family_wise_alpha": 0.01,
+    "maximum_age_seconds": 604800.0
+  },
+  "regression_adoption": "Discrepancy recording and investigation never automatically adopt an empirical regression test.",
+  "backend_configuration": {
+    "analytic": {},
+    "rxinfer": {},
+    "numpyro": {
+      "warmup": 1500,
+      "samples": 4000,
+      "chains": 4,
+      "target_accept": 0.95,
+      "max_tree_depth": 10
+    }
+  },
+  "s06_topology_recalibration": {
+    "schema_version": "active-computeference.s06-topology-design.v1",
+    "partitions": {
+      "fit": [
+        "qual-s06-topo-fit-01",
+        "qual-s06-topo-fit-02",
+        "qual-s06-topo-fit-03",
+        "qual-s06-topo-fit-04",
+        "qual-s06-topo-fit-05",
+        "qual-s06-topo-fit-06"
+      ],
+      "validation": [
+        "qual-s06-topo-validation-01",
+        "qual-s06-topo-validation-02",
+        "qual-s06-topo-validation-03",
+        "qual-s06-topo-validation-04",
+        "qual-s06-topo-validation-05",
+        "qual-s06-topo-validation-06"
+      ],
+      "test": [
+        "qual-s06-topo-heldout-01",
+        "qual-s06-topo-heldout-02",
+        "qual-s06-topo-heldout-03",
+        "qual-s06-topo-heldout-04",
+        "qual-s06-topo-heldout-05",
+        "qual-s06-topo-heldout-06"
+      ]
+    },
+    "topologies_per_partition": 6,
+    "connections_per_topology": 48,
+    "experimental_unit": "One newly created namespace pair and veth link per scored group.",
+    "dependence_scope": "Connections share a topology, loss/reordering mechanism, and VM. Separately recreated topologies share one boot and implementation.",
+    "scoring_scope": "Every prespecified group remains in the existing quantitative gate. Original 24-connection groups and outcomes remain historical."
+  },
+  "s06_topology_recalibration_precision": {
+    "schema_version": "active-computeference.s06-topology-precision-design.v1",
+    "scoring_protocol": "s06_topology_recalibration",
+    "partitions": {
+      "fit": [
+        "qual-s06-v1p-fit-01",
+        "qual-s06-v1p-fit-02",
+        "qual-s06-v1p-fit-03",
+        "qual-s06-v1p-fit-04",
+        "qual-s06-v1p-fit-05",
+        "qual-s06-v1p-fit-06"
+      ],
+      "validation": [
+        "qual-s06-v1p-validation-01",
+        "qual-s06-v1p-validation-02",
+        "qual-s06-v1p-validation-03",
+        "qual-s06-v1p-validation-04",
+        "qual-s06-v1p-validation-05",
+        "qual-s06-v1p-validation-06"
+      ],
+      "test": [
+        "qual-s06-v1p-heldout-01",
+        "qual-s06-v1p-heldout-02",
+        "qual-s06-v1p-heldout-03",
+        "qual-s06-v1p-heldout-04",
+        "qual-s06-v1p-heldout-05",
+        "qual-s06-v1p-heldout-06"
+      ]
+    },
+    "seeds": {
+      "qual-s06-v1p-fit-01": 330001,
+      "qual-s06-v1p-fit-02": 330002,
+      "qual-s06-v1p-fit-03": 330003,
+      "qual-s06-v1p-fit-04": 330004,
+      "qual-s06-v1p-fit-05": 330005,
+      "qual-s06-v1p-fit-06": 330006,
+      "qual-s06-v1p-validation-01": 330101,
+      "qual-s06-v1p-validation-02": 330102,
+      "qual-s06-v1p-validation-03": 330103,
+      "qual-s06-v1p-validation-04": 330104,
+      "qual-s06-v1p-validation-05": 330105,
+      "qual-s06-v1p-validation-06": 330106,
+      "qual-s06-v1p-heldout-01": 330201,
+      "qual-s06-v1p-heldout-02": 330202,
+      "qual-s06-v1p-heldout-03": 330203,
+      "qual-s06-v1p-heldout-04": 330204,
+      "qual-s06-v1p-heldout-05": 330205,
+      "qual-s06-v1p-heldout-06": 330206
+    },
+    "topologies_per_partition": 6,
+    "connections_per_topology": 96,
+    "connections_at_each_loss_setting": 48,
+    "loss_settings_percent": [
+      1.5,
+      4.5
+    ],
+    "block_order": "Odd topology ordinals run 1.5% then 4.5%; even ordinals reverse this order.",
+    "experimental_unit": "One newly created namespace pair and veth link per scored group. All phases share one VM and boot.",
+    "seed_scope": "The seed identifies a prespecified workload group. Linux netem randomness is uncontrolled.",
+    "scoring_scope": "Same scalar GNN, Beta–Bernoulli fit and v1 decision thresholds. Fit uses fit groups only. The held-out partition opens only after all three routes pass validation. Every prespecified group and connection must be observed.",
+    "sizing_basis": {
+      "historical_fit_validation_stratum_counts": [
+        [
+          351,
+          576
+        ],
+        [
+          438,
+          576
+        ]
+      ],
+      "historical_pooled_icc_upper_bound": 0.0053,
+      "icc_sensitivity_points": [
+        0.0,
+        0.0053,
+        0.01,
+        0.02,
+        0.05
+      ],
+      "probability_v1_max_rate_gate_rejects_calibrated_six_group_phase_at_48_connections": [
+        0.1934,
+        0.2489,
+        0.2976,
+        0.3957,
+        0.6216
+      ],
+      "probability_v1_max_rate_gate_rejects_calibrated_six_group_phase_at_96_connections": [
+        0.0171,
+        0.0446,
+        0.0795,
+        0.1748,
+        0.4712
+      ],
+      "calculation": "Exact convolution of two independent conditional Beta–binomial loss-block counts per topology, with the binomial limit at zero ICC. Integrated over the calibrated six-topology fit count and scored against the fixed v1 posterior mean and maximum rate error 0.15. Sample sizing uses only historical fit and validation stratum rates and the uncertainty sensitivity grid.",
+      "interpretation": "Design-stage sensitivity values for the maximum-rate criterion only. They are not empirical results, an error guarantee, or a claim of block or topology independence on the guest."
+    },
+    "reuse_policy": "Prior 48-connection groups and unsuccessful outcomes retain their original protocol and source. The 96-connection partitions are frozen before collection; groups and observations cannot be replaced, omitted or reused."
+  },
+  "s06_hierarchical_v2": {
+    "schema_version": "active-computeference.s06-hierarchical-protocol.v2",
+    "protocol_id": "S06-stratified-beta-binomial-v2",
+    "protocol_version": "2.0.0",
+    "historical_protocol_key": "s06_topology_recalibration",
+    "historical_protocol_preserved": true,
+    "historical_cohorts_role": "Cohorts 754b1289-3514-4c05-a124-5daf7fa83cba and 8ff9ffb7-60ee-4025-84a4-f29c3b5ac488 (source 649640da78d6) are historical evidence of between-topology variability under the fixed v1 forecast and threshold; they bound the prospective rho grid and never tune this rule.",
+    "unit_of_replication": "one fresh namespace pair and veth topology (fresh UUIDv4 topology_id) inside one VM boot, carrying two consecutive blocks of fresh client connections, one per loss stratum",
+    "estimand": "per loss stratum, the population probability that a fresh client connection reports cumulative tcpi_total_retrans > 0 at receipt, averaged over fresh topologies on one qualified boot; block order is balanced so the estimand averages over block position",
+    "outcome": "y = 1 when client cumulative tcpi_total_retrans exceeds the no-retransmission reference (0)",
+    "binding_fields": [
+      "boot_id",
+      "topology_id",
+      "group",
+      "seed",
+      "loss_stratum",
+      "block_order",
+      "block_position"
+    ],
+    "loss_strata_percent": [
+      1.5,
+      4.5
+    ],
+    "loss_strata_fraction": [
+      0.015,
+      0.045
+    ],
+    "allocation": {
+      "topologies_per_partition": 24,
+      "connections_per_stratum": 24,
+      "connections_per_topology": 48,
+      "block_order_rule": "odd group ordinal 1.5->4.5, even group ordinal 4.5->1.5",
+      "block_orders_per_partition": {
+        "1.5->4.5": 12,
+        "4.5->1.5": 12
+      },
+      "total_connections": 3456,
+      "boot_scope": "all three partitions on one boot; a boot change makes the protocol inconclusive",
+      "sizing_basis": "chosen before any v2 observation from design-stage operating characteristics under the historical pooled stratum rates: 24 topologies per partition keep the exact familywise bound below 0.05 over the rho grid and give materially higher power than 12 against +/-0.10 stratum shifts at about 16 s per topology on one VM"
+    },
+    "partitions": {
+      "fit": [
+        "qual-s06-v2-fit-01",
+        "qual-s06-v2-fit-02",
+        "qual-s06-v2-fit-03",
+        "qual-s06-v2-fit-04",
+        "qual-s06-v2-fit-05",
+        "qual-s06-v2-fit-06",
+        "qual-s06-v2-fit-07",
+        "qual-s06-v2-fit-08",
+        "qual-s06-v2-fit-09",
+        "qual-s06-v2-fit-10",
+        "qual-s06-v2-fit-11",
+        "qual-s06-v2-fit-12",
+        "qual-s06-v2-fit-13",
+        "qual-s06-v2-fit-14",
+        "qual-s06-v2-fit-15",
+        "qual-s06-v2-fit-16",
+        "qual-s06-v2-fit-17",
+        "qual-s06-v2-fit-18",
+        "qual-s06-v2-fit-19",
+        "qual-s06-v2-fit-20",
+        "qual-s06-v2-fit-21",
+        "qual-s06-v2-fit-22",
+        "qual-s06-v2-fit-23",
+        "qual-s06-v2-fit-24"
+      ],
+      "validation": [
+        "qual-s06-v2-validation-01",
+        "qual-s06-v2-validation-02",
+        "qual-s06-v2-validation-03",
+        "qual-s06-v2-validation-04",
+        "qual-s06-v2-validation-05",
+        "qual-s06-v2-validation-06",
+        "qual-s06-v2-validation-07",
+        "qual-s06-v2-validation-08",
+        "qual-s06-v2-validation-09",
+        "qual-s06-v2-validation-10",
+        "qual-s06-v2-validation-11",
+        "qual-s06-v2-validation-12",
+        "qual-s06-v2-validation-13",
+        "qual-s06-v2-validation-14",
+        "qual-s06-v2-validation-15",
+        "qual-s06-v2-validation-16",
+        "qual-s06-v2-validation-17",
+        "qual-s06-v2-validation-18",
+        "qual-s06-v2-validation-19",
+        "qual-s06-v2-validation-20",
+        "qual-s06-v2-validation-21",
+        "qual-s06-v2-validation-22",
+        "qual-s06-v2-validation-23",
+        "qual-s06-v2-validation-24"
+      ],
+      "heldout": [
+        "qual-s06-v2-heldout-01",
+        "qual-s06-v2-heldout-02",
+        "qual-s06-v2-heldout-03",
+        "qual-s06-v2-heldout-04",
+        "qual-s06-v2-heldout-05",
+        "qual-s06-v2-heldout-06",
+        "qual-s06-v2-heldout-07",
+        "qual-s06-v2-heldout-08",
+        "qual-s06-v2-heldout-09",
+        "qual-s06-v2-heldout-10",
+        "qual-s06-v2-heldout-11",
+        "qual-s06-v2-heldout-12",
+        "qual-s06-v2-heldout-13",
+        "qual-s06-v2-heldout-14",
+        "qual-s06-v2-heldout-15",
+        "qual-s06-v2-heldout-16",
+        "qual-s06-v2-heldout-17",
+        "qual-s06-v2-heldout-18",
+        "qual-s06-v2-heldout-19",
+        "qual-s06-v2-heldout-20",
+        "qual-s06-v2-heldout-21",
+        "qual-s06-v2-heldout-22",
+        "qual-s06-v2-heldout-23",
+        "qual-s06-v2-heldout-24"
+      ]
+    },
+    "seeds": {
+      "qual-s06-v2-fit-01": 320001,
+      "qual-s06-v2-fit-02": 320002,
+      "qual-s06-v2-fit-03": 320003,
+      "qual-s06-v2-fit-04": 320004,
+      "qual-s06-v2-fit-05": 320005,
+      "qual-s06-v2-fit-06": 320006,
+      "qual-s06-v2-fit-07": 320007,
+      "qual-s06-v2-fit-08": 320008,
+      "qual-s06-v2-fit-09": 320009,
+      "qual-s06-v2-fit-10": 320010,
+      "qual-s06-v2-fit-11": 320011,
+      "qual-s06-v2-fit-12": 320012,
+      "qual-s06-v2-fit-13": 320013,
+      "qual-s06-v2-fit-14": 320014,
+      "qual-s06-v2-fit-15": 320015,
+      "qual-s06-v2-fit-16": 320016,
+      "qual-s06-v2-fit-17": 320017,
+      "qual-s06-v2-fit-18": 320018,
+      "qual-s06-v2-fit-19": 320019,
+      "qual-s06-v2-fit-20": 320020,
+      "qual-s06-v2-fit-21": 320021,
+      "qual-s06-v2-fit-22": 320022,
+      "qual-s06-v2-fit-23": 320023,
+      "qual-s06-v2-fit-24": 320024,
+      "qual-s06-v2-validation-01": 320101,
+      "qual-s06-v2-validation-02": 320102,
+      "qual-s06-v2-validation-03": 320103,
+      "qual-s06-v2-validation-04": 320104,
+      "qual-s06-v2-validation-05": 320105,
+      "qual-s06-v2-validation-06": 320106,
+      "qual-s06-v2-validation-07": 320107,
+      "qual-s06-v2-validation-08": 320108,
+      "qual-s06-v2-validation-09": 320109,
+      "qual-s06-v2-validation-10": 320110,
+      "qual-s06-v2-validation-11": 320111,
+      "qual-s06-v2-validation-12": 320112,
+      "qual-s06-v2-validation-13": 320113,
+      "qual-s06-v2-validation-14": 320114,
+      "qual-s06-v2-validation-15": 320115,
+      "qual-s06-v2-validation-16": 320116,
+      "qual-s06-v2-validation-17": 320117,
+      "qual-s06-v2-validation-18": 320118,
+      "qual-s06-v2-validation-19": 320119,
+      "qual-s06-v2-validation-20": 320120,
+      "qual-s06-v2-validation-21": 320121,
+      "qual-s06-v2-validation-22": 320122,
+      "qual-s06-v2-validation-23": 320123,
+      "qual-s06-v2-validation-24": 320124,
+      "qual-s06-v2-heldout-01": 320201,
+      "qual-s06-v2-heldout-02": 320202,
+      "qual-s06-v2-heldout-03": 320203,
+      "qual-s06-v2-heldout-04": 320204,
+      "qual-s06-v2-heldout-05": 320205,
+      "qual-s06-v2-heldout-06": 320206,
+      "qual-s06-v2-heldout-07": 320207,
+      "qual-s06-v2-heldout-08": 320208,
+      "qual-s06-v2-heldout-09": 320209,
+      "qual-s06-v2-heldout-10": 320210,
+      "qual-s06-v2-heldout-11": 320211,
+      "qual-s06-v2-heldout-12": 320212,
+      "qual-s06-v2-heldout-13": 320213,
+      "qual-s06-v2-heldout-14": 320214,
+      "qual-s06-v2-heldout-15": 320215,
+      "qual-s06-v2-heldout-16": 320216,
+      "qual-s06-v2-heldout-17": 320217,
+      "qual-s06-v2-heldout-18": 320218,
+      "qual-s06-v2-heldout-19": 320219,
+      "qual-s06-v2-heldout-20": 320220,
+      "qual-s06-v2-heldout-21": 320221,
+      "qual-s06-v2-heldout-22": 320222,
+      "qual-s06-v2-heldout-23": 320223,
+      "qual-s06-v2-heldout-24": 320224
+    },
+    "seed_disjointness": {
+      "historical_v1_range": [
+        310000,
+        310999
+      ],
+      "v2_range": [
+        320001,
+        320224
+      ],
+      "partitions_pairwise_disjoint": true
+    },
+    "transport_workload": {
+      "payload_bytes": 40960,
+      "delay_ms": 14,
+      "reorder_percent": 25,
+      "reorder_correlation_percent": 50
+    },
+    "model": {
+      "family": "stratified_beta_binomial",
+      "prior_per_stratum": {
+        "family": "beta",
+        "alpha": 1.0,
+        "beta": 1.0
+      },
+      "design_rho": 0.05,
+      "design_rho_basis": "top of the preregistered grid {0, 0.005, 0.01, 0.02, 0.03, 0.05}; historical pooled one-sided 95% upper bound was below 0.01",
+      "design_effect": 2.1500000000000004,
+      "fit_posterior": "Beta(1 + Y_s / DE, 1 + (N_s - Y_s) / DE) per stratum, frozen and digested after fit",
+      "predictive": "posterior mixture over mu_s (Gauss-Legendre quadrature, 201 nodes on the central 1 - 2e-12 posterior mass, renormalized) of BetaBinomial(n, mu_s, design_rho); stratum totals convolve independent topology cells for each mu_s"
+    },
+    "acceptance": {
+      "familywise_alpha": 0.05,
+      "cell_test": {
+        "unit": "(topology, stratum) count of 24",
+        "alpha_total": 0.025,
+        "alpha_each": 0.0005208333333333333,
+        "p_value": "two-sided equal-tail posterior predictive"
+      },
+      "stratum_test": {
+        "unit": "stratum total over all topologies in the partition",
+        "alpha_total": 0.025,
+        "alpha_each": 0.0125,
+        "p_value": "two-sided equal-tail posterior predictive"
+      },
+      "decision": "passed only if backend parity passed, the phase is complete and no cell or stratum test rejects; any rejection is failed; any gap is inconclusive",
+      "non_gating_descriptives": [
+        "brier_score",
+        "log_loss",
+        "stratum_rate_error",
+        "block_order_contrast"
+      ]
+    },
+    "backend_parity": {
+      "routes": [
+        "analytic",
+        "rxinfer",
+        "numpyro"
+      ],
+      "exact_routes": [
+        "analytic",
+        "rxinfer"
+      ],
+      "sampling_routes": [
+        "numpyro"
+      ],
+      "compared_moments": [
+        "mean",
+        "variance"
+      ],
+      "absolute_ceiling": 1e-09,
+      "sampling_mcse_multiple": 5.0,
+      "reference_route": "analytic",
+      "missing_route": "inconclusive; never substituted"
+    },
+    "missing_data_policy": "No imputation, replacement or silent exclusion. A non-admitted observation, missing or extra topology, unequal or reordered block, duplicate topology_id, boot change, seed mismatch or missing backend route makes the phase inconclusive. An inconclusive or failed validation consumes the single validation check and keeps the held-out partition sealed; rerunning requires a new preregistered protocol version with fresh group names and seeds.",
+    "sequencing": [
+      "preregister",
+      "fit",
+      "freeze_fit_digest",
+      "validate_once",
+      "authorize_holdout",
+      "score_holdout_once"
+    ],
+    "operating_characteristics": "design_verification/s06_operating_characteristics.json"
+  }
+}

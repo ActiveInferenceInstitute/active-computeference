@@ -1,0 +1,61 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H14_policy_false_accept.gnn.md
+  gnn_sha256: e7367be621baf8c4a8859042b95db3823ffd855dd18ed4ced13df1d7cd5e20fa
+  family: beta_bernoulli
+  layer_id: H14
+  model_id: H14_policy_false_accept
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'H14 Kernel assurance and security boundary: estimate policy false
+    accept only from independently supplied, context-bound binary observations. Uniform
+    prior is an explicit research assumption.'
+  native_contract: Selected kernel security policy with explicit trusted computing
+    base and proof assumptions
+  sources:
+  - https://sel4.org/Research/pdfs/comprehensive-formal-verification-os-microkernel.pdf
+  - https://docs.sel4.systems/projects/sel4/frequently-asked-questions
+  contracts:
+  - binary_observation_policy_false_accept
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: policy revision, subject/object/authority state, trusted computing
+      base, independent oracle and attempted operation
+    trial: one request independently classified as unauthorized by a selected policy
+      oracle
+    event_one: the target grants the unauthorized request
+    event_zero: the target refuses the unauthorized request
+    retained_observable: negative authorization trial identity, oracle decision and
+      actual grant/refusal
+    discarded_native_state: complete authority state, proof assumptions and unrelated
+      principals
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_hardware.csv
+    inventory_sha256: a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - Even one false acceptance remains a security discrepancy; a low estimated rate
+    never authorizes access or establishes policy correctness.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - policy_false_accept
+  - uniform-prior-assumption
+  - unfitted

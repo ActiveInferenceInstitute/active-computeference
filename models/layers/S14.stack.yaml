@@ -1,0 +1,36 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S14.gnn.md
+  gnn_sha256: dcee6e404f987b31298e906de2e62d6396a13213b0810f20a069abb6f7cad388
+  family: semantic_projection
+  layer_id: S14
+  role: normative
+  status: projection_only
+  executable: false
+  interface: Spans; metrics; logs; context propagation; export batches
+  state: Trace/span IDs; sampling state; clock mappings; collector queues; dropped
+    records
+  native_contract: W3C Trace Context; OpenTelemetry signal and semantic-convention
+    contracts
+  adapter: Canonical event envelope preserving source clock, sampling probability,
+    units and loss indicators
+  calibration:
+    status: unavailable
+    requirement: Instrumentation overhead; missingness; export delay; cardinality;
+      timestamp uncertainty
+  validation_gate: Propagation and schema conformance; known-event accounting; compare
+    instrumentation on/off
+  sources:
+  - https://www.w3.org/TR/trace-context/
+  - https://opentelemetry.io/docs/specs/otel/
+  - https://github.com/alibaba/clusterdata/tree/master/cluster-trace-microservices-v2021
+  limitations:
+  - Traces are partial observations; common trace ID not proof of causality; telemetry
+    can leak personal data; metric aggregation discards state
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

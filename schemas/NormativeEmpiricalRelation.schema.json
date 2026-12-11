@@ -1,0 +1,53 @@
+{
+  "additionalProperties": false,
+  "description": "A scoped comparison agreement; it never equates observation and specification.",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "normative_empirical_comparison",
+      "default": "normative_empirical_comparison",
+      "title": "Kind",
+      "type": "string"
+    },
+    "normative_model_sha256": {
+      "title": "Normative Model Sha256",
+      "type": "string"
+    },
+    "empirical_model_sha256": {
+      "title": "Empirical Model Sha256",
+      "type": "string"
+    },
+    "observation_contract": {
+      "minLength": 1,
+      "title": "Observation Contract",
+      "type": "string"
+    },
+    "comparison_method": {
+      "minLength": 1,
+      "title": "Comparison Method",
+      "type": "string"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "normative_model_sha256",
+    "empirical_model_sha256",
+    "observation_contract",
+    "comparison_method",
+    "limitations"
+  ],
+  "title": "NormativeEmpiricalRelation",
+  "type": "object"
+}

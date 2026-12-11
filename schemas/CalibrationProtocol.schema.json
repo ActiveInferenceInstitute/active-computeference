@@ -1,0 +1,105 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "protocol_id": {
+      "title": "Protocol Id",
+      "type": "string"
+    },
+    "target": {
+      "title": "Target",
+      "type": "string"
+    },
+    "target_kind": {
+      "enum": [
+        "physical",
+        "virtual",
+        "emulated",
+        "reference"
+      ],
+      "title": "Target Kind",
+      "type": "string"
+    },
+    "model_digest": {
+      "title": "Model Digest",
+      "type": "string"
+    },
+    "fit_groups": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Fit Groups",
+      "type": "array"
+    },
+    "validation_groups": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Validation Groups",
+      "type": "array"
+    },
+    "test_groups": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Test Groups",
+      "type": "array"
+    },
+    "metrics": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Metrics",
+      "type": "array"
+    },
+    "thresholds": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Thresholds",
+      "type": "object"
+    },
+    "observation_contract": {
+      "title": "Observation Contract",
+      "type": "string"
+    },
+    "overhead_method": {
+      "title": "Overhead Method",
+      "type": "string"
+    },
+    "missingness_method": {
+      "title": "Missingness Method",
+      "type": "string"
+    },
+    "drift_triggers": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Drift Triggers",
+      "type": "array"
+    }
+  },
+  "required": [
+    "protocol_id",
+    "target",
+    "target_kind",
+    "model_digest",
+    "fit_groups",
+    "validation_groups",
+    "test_groups",
+    "metrics",
+    "thresholds",
+    "observation_contract",
+    "overhead_method",
+    "missingness_method",
+    "drift_triggers"
+  ],
+  "title": "CalibrationProtocol",
+  "type": "object"
+}

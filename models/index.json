@@ -1,0 +1,637 @@
+{
+  "schema_version": "1.0",
+  "layers": [
+    {
+      "layer_id": "H01",
+      "title": "ISA and assembly",
+      "model": "layers/H01.gnn.md",
+      "sidecar": "layers/H01.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "H02",
+      "title": "Alternative ISA profiles",
+      "model": "layers/H02.gnn.md",
+      "sidecar": "layers/H02.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "H03",
+      "title": "Microarchitecture and performance",
+      "model": "layers/H03.gnn.md",
+      "sidecar": "layers/H03.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "H04",
+      "title": "Caches coherence and shared-memory ordering",
+      "model": "layers/H04.gnn.md",
+      "sidecar": "layers/H04.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "H05",
+      "title": "Firmware boot and discovery",
+      "model": "layers/H05.gnn.md",
+      "sidecar": "layers/H05.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "H06",
+      "title": "Devices buses and virtual I/O",
+      "model": "layers/H06.gnn.md",
+      "sidecar": "layers/H06.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "H07",
+      "title": "Interrupts DMA and IOMMU",
+      "model": "layers/H07.gnn.md",
+      "sidecar": "layers/H07.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "H08",
+      "title": "Functional machine integration and replay",
+      "model": "layers/H08.gnn.md",
+      "sidecar": "layers/H08.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "H09",
+      "title": "System calls and process interfaces",
+      "model": "layers/H09.gnn.md",
+      "sidecar": "layers/H09.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "H10",
+      "title": "Scheduling synchronization and time",
+      "model": "layers/H10.gnn.md",
+      "sidecar": "layers/H10.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "H11",
+      "title": "Virtual memory and protection",
+      "model": "layers/H11.gnn.md",
+      "sidecar": "layers/H11.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "H12",
+      "title": "Filesystem namespace and persistence",
+      "model": "layers/H12.gnn.md",
+      "sidecar": "layers/H12.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "H13",
+      "title": "Block storage and NVMe",
+      "model": "layers/H13.gnn.md",
+      "sidecar": "layers/H13.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "H14",
+      "title": "Kernel assurance and security boundary",
+      "model": "layers/H14.gnn.md",
+      "sidecar": "layers/H14.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "S01",
+      "title": "Compiler and language semantics",
+      "model": "layers/S01.gnn.md",
+      "sidecar": "layers/S01.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "S02",
+      "title": "Managed runtime; GC; JIT",
+      "model": "layers/S02.gnn.md",
+      "sidecar": "layers/S02.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "S03",
+      "title": "Portable execution; WebAssembly",
+      "model": "layers/S03.gnn.md",
+      "sidecar": "layers/S03.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "S04",
+      "title": "Network physical and link",
+      "model": "layers/S04.gnn.md",
+      "sidecar": "layers/S04.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "S05",
+      "title": "Internet; forwarding; routing",
+      "model": "layers/S05.gnn.md",
+      "sidecar": "layers/S05.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "S06",
+      "title": "TCP and UDP transport",
+      "model": "layers/S06.gnn.md",
+      "sidecar": "layers/S06.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "S07",
+      "title": "QUIC transport",
+      "model": "layers/S07.gnn.md",
+      "sidecar": "layers/S07.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "S08",
+      "title": "Naming and time services",
+      "model": "layers/S08.gnn.md",
+      "sidecar": "layers/S08.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "S09",
+      "title": "TLS and identity/security",
+      "model": "layers/S09.gnn.md",
+      "sidecar": "layers/S09.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "S10",
+      "title": "HTTP and service APIs",
+      "model": "layers/S10.gnn.md",
+      "sidecar": "layers/S10.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "S11",
+      "title": "Relational databases; query execution",
+      "model": "layers/S11.gnn.md",
+      "sidecar": "layers/S11.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "S12",
+      "title": "Key-value storage and caches",
+      "model": "layers/S12.gnn.md",
+      "sidecar": "layers/S12.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "S13",
+      "title": "Consensus and distributed consistency",
+      "model": "layers/S13.gnn.md",
+      "sidecar": "layers/S13.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "S14",
+      "title": "Observability and measurement",
+      "model": "layers/S14.gnn.md",
+      "sidecar": "layers/S14.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "S15",
+      "title": "Virtual machines and hypervisors",
+      "model": "layers/S15.gnn.md",
+      "sidecar": "layers/S15.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    },
+    {
+      "layer_id": "S16",
+      "title": "Containers and orchestration",
+      "model": "layers/S16.gnn.md",
+      "sidecar": "layers/S16.stack.yaml",
+      "status": "projection_only",
+      "executable": false
+    }
+  ],
+  "queries": [
+    {
+      "layer_id": "H01",
+      "observable": "trap_frequency",
+      "model": "queries/H01_trap_frequency.gnn.md",
+      "sidecar": "queries/H01_trap_frequency.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "the native architectural attempt reports a precise trap in the declared class",
+      "zero_means": "the attempt retires without that trap"
+    },
+    {
+      "layer_id": "H02",
+      "observable": "isa_mismatch",
+      "model": "queries/H02_isa_mismatch.gnn.md",
+      "sidecar": "queries/H02_isa_mismatch.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "declared architectural values or exception outcomes disagree",
+      "zero_means": "the declared architectural comparison agrees exactly"
+    },
+    {
+      "layer_id": "H03",
+      "observable": "retirement_stall",
+      "model": "queries/H03_retirement_stall.gnn.md",
+      "sidecar": "queries/H03_retirement_stall.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "the selected retirement counter records zero retired instructions in that window",
+      "zero_means": "at least one instruction retires in that window"
+    },
+    {
+      "layer_id": "H04",
+      "observable": "weak_allowed_outcome",
+      "model": "queries/H04_weak_allowed_outcome.gnn.md",
+      "sidecar": "queries/H04_weak_allowed_outcome.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "the prespecified weak but model-allowed outcome predicate is observed",
+      "zero_means": "another classified model-allowed outcome is observed"
+    },
+    {
+      "layer_id": "H05",
+      "observable": "boot_handoff_failure",
+      "model": "queries/H05_boot_handoff_failure.gnn.md",
+      "sidecar": "queries/H05_boot_handoff_failure.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "the named firmware-to-next-stage handoff violates the independently checked contract",
+      "zero_means": "the selected handoff satisfies the declared checks"
+    },
+    {
+      "layer_id": "H06",
+      "observable": "descriptor_error",
+      "model": "queries/H06_descriptor_error.gnn.md",
+      "sidecar": "queries/H06_descriptor_error.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "completion reports the selected device error or violates its declared descriptor identity/length mapping",
+      "zero_means": "completion has the expected identity/length and success status"
+    },
+    {
+      "layer_id": "H07",
+      "observable": "dma_permission_fault",
+      "model": "queries/H07_dma_permission_fault.gnn.md",
+      "sidecar": "queries/H07_dma_permission_fault.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "an independently attributed DMA translation or permission fault occurs",
+      "zero_means": "the permitted DMA completes without that fault"
+    },
+    {
+      "layer_id": "H08",
+      "observable": "replay_mismatch",
+      "model": "queries/H08_replay_mismatch.gnn.md",
+      "sidecar": "queries/H08_replay_mismatch.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "the replayed trace/state observable differs from its recorded counterpart",
+      "zero_means": "the declared observable comparison matches exactly"
+    },
+    {
+      "layer_id": "H09",
+      "observable": "syscall_errno",
+      "model": "queries/H09_syscall_errno.gnn.md",
+      "sidecar": "queries/H09_syscall_errno.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "the invocation returns its documented failure indicator with a selected errno",
+      "zero_means": "the invocation returns its declared success result"
+    },
+    {
+      "layer_id": "H10",
+      "observable": "deadline_exceedance",
+      "model": "queries/H10_deadline_exceedance.gnn.md",
+      "sidecar": "queries/H10_deadline_exceedance.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "the validated interval exceeds that deadline",
+      "zero_means": "the validated interval is at or below that deadline"
+    },
+    {
+      "layer_id": "H11",
+      "observable": "page_fault",
+      "model": "queries/H11_page_fault.gnn.md",
+      "sidecar": "queries/H11_page_fault.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "the access incurs at least one independently attributed fault in the selected class",
+      "zero_means": "the access completes without that fault"
+    },
+    {
+      "layer_id": "H12",
+      "observable": "lost_acknowledged_write",
+      "model": "queries/H12_lost_acknowledged_write.gnn.md",
+      "sidecar": "queries/H12_lost_acknowledged_write.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "recovery loses bytes that the selected acknowledgement/persistence contract requires to survive",
+      "zero_means": "the independently recovered bytes satisfy that obligation"
+    },
+    {
+      "layer_id": "H13",
+      "observable": "command_error",
+      "model": "queries/H13_command_error.gnn.md",
+      "sidecar": "queries/H13_command_error.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "the selected command completion reports a named error status",
+      "zero_means": "the matching command completion reports success"
+    },
+    {
+      "layer_id": "H14",
+      "observable": "policy_false_accept",
+      "model": "queries/H14_policy_false_accept.gnn.md",
+      "sidecar": "queries/H14_policy_false_accept.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "the target grants the unauthorized request",
+      "zero_means": "the target refuses the unauthorized request"
+    },
+    {
+      "layer_id": "S01",
+      "observable": "compiler_divergence",
+      "model": "queries/S01_compiler_divergence.gnn.md",
+      "sidecar": "queries/S01_compiler_divergence.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "the selected program observables disagree with the independent reference",
+      "zero_means": "the declared observables agree"
+    },
+    {
+      "layer_id": "S02",
+      "observable": "gc_deadline_exceedance",
+      "model": "queries/S02_gc_deadline_exceedance.gnn.md",
+      "sidecar": "queries/S02_gc_deadline_exceedance.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "the measured pause exceeds its prespecified deadline",
+      "zero_means": "the measured pause is at or below that deadline"
+    },
+    {
+      "layer_id": "S03",
+      "observable": "wasm_trap",
+      "model": "queries/S03_wasm_trap.gnn.md",
+      "sidecar": "queries/S03_wasm_trap.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "the call traps in the selected native trap class",
+      "zero_means": "the call completes successfully without that trap"
+    },
+    {
+      "layer_id": "S04",
+      "observable": "frame_loss",
+      "model": "queries/S04_frame_loss.gnn.md",
+      "sidecar": "queries/S04_frame_loss.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "no matching accepted frame arrives within a prespecified observation deadline",
+      "zero_means": "the exact matching frame is received within that deadline"
+    },
+    {
+      "layer_id": "S05",
+      "observable": "route_unreachability",
+      "model": "queries/S05_route_unreachability.gnn.md",
+      "sidecar": "queries/S05_route_unreachability.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "the declared destination is unreachable under the explicit error/deadline rule",
+      "zero_means": "the declared destination is reached according to the selected check"
+    },
+    {
+      "layer_id": "S06",
+      "observable": "retransmission",
+      "model": "queries/S06_retransmission.gnn.md",
+      "sidecar": "queries/S06_retransmission.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "at least one retransmission is attributed to that transfer",
+      "zero_means": "the completed transfer has confirmed zero retransmissions"
+    },
+    {
+      "layer_id": "S07",
+      "observable": "quic_stream_failure",
+      "model": "queries/S07_quic_stream_failure.gnn.md",
+      "sidecar": "queries/S07_quic_stream_failure.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "the stream ends in a selected reset/error or a prespecified stream deadline failure",
+      "zero_means": "the selected stream transfers the expected exact bytes successfully"
+    },
+    {
+      "layer_id": "S08",
+      "observable": "dns_cache_hit",
+      "model": "queries/S08_dns_cache_hit.gnn.md",
+      "sidecar": "queries/S08_dns_cache_hit.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "the selected resolver serves a valid answer from the declared cache under its TTL/negative-cache policy",
+      "zero_means": "the selected resolver performs the verified upstream lookup classified as a miss"
+    },
+    {
+      "layer_id": "S09",
+      "observable": "invalid_credential_accept",
+      "model": "queries/S09_invalid_credential_accept.gnn.md",
+      "sidecar": "queries/S09_invalid_credential_accept.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "the protected operation succeeds despite the invalid credential",
+      "zero_means": "the target refuses authentication/authorization as declared"
+    },
+    {
+      "layer_id": "S10",
+      "observable": "api_error",
+      "model": "queries/S10_api_error.gnn.md",
+      "sidecar": "queries/S10_api_error.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "the response has the selected error result or violates the independently checked response contract",
+      "zero_means": "the request satisfies its specified successful response contract"
+    },
+    {
+      "layer_id": "S11",
+      "observable": "transaction_abort",
+      "model": "queries/S11_transaction_abort.gnn.md",
+      "sidecar": "queries/S11_transaction_abort.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "the engine reports a selected abort class for that attempt",
+      "zero_means": "the engine reports a verified commit for that attempt"
+    },
+    {
+      "layer_id": "S12",
+      "observable": "cache_hit",
+      "model": "queries/S12_cache_hit.gnn.md",
+      "sidecar": "queries/S12_cache_hit.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "a valid versioned value is served by the selected cache tier",
+      "zero_means": "an independently observed backing lookup is classified as a cache miss"
+    },
+    {
+      "layer_id": "S13",
+      "observable": "leader_failover_failure",
+      "model": "queries/S13_leader_failover_failure.gnn.md",
+      "sidecar": "queries/S13_leader_failover_failure.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "the cluster fails the prespecified leadership/progress contract within its declared recovery deadline",
+      "zero_means": "the selected cluster regains verified leadership and quorum progress within that deadline"
+    },
+    {
+      "layer_id": "S14",
+      "observable": "known_span_missing",
+      "model": "queries/S14_known_span_missing.gnn.md",
+      "sidecar": "queries/S14_known_span_missing.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "the expected span is absent from the independently observed export after the declared drain/deadline",
+      "zero_means": "the expected span is exported exactly once with its declared identity"
+    },
+    {
+      "layer_id": "S15",
+      "observable": "vm_exit_failure",
+      "model": "queries/S15_vm_exit_failure.gnn.md",
+      "sidecar": "queries/S15_vm_exit_failure.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "the operation produces a classified unexpected exit, failed handling or guest/VMM failure",
+      "zero_means": "the operation yields the expected handled outcome and verified guest result"
+    },
+    {
+      "layer_id": "S16",
+      "observable": "reconciliation_failure",
+      "model": "queries/S16_reconciliation_failure.gnn.md",
+      "sidecar": "queries/S16_reconciliation_failure.stack.yaml",
+      "capability": "beta_bernoulli_rate_inference",
+      "status": "unfitted_research_query",
+      "executable": true,
+      "calibrated": false,
+      "qualified": false,
+      "one_means": "the controller fails to reach the prescribed state within its declared deadline/stability rule",
+      "zero_means": "the controller reaches and maintains that prescribed state for the declared observation window"
+    }
+  ]
+}

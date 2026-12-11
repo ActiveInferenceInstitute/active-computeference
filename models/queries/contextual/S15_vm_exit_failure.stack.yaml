@@ -1,0 +1,83 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S15_vm_exit_failure.gnn.md
+  gnn_sha256: 8ee89da854399958bc038aa6bcb9365ef1d991d535876bf247a3f125e39770e7
+  family: beta_bernoulli
+  layer_id: S15
+  model_id: S15_vm_exit_failure_population_v2
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: One trial is one actually admitted KVM guest operation, not an admission
+    probe or TCG migration. A lossless uint96 tuple retains actual guest uint32 recurrence
+    state,actual QEMU exitcode (32-bit two's-complement representation),and actual
+    handled-completion UART marker count. The independently computed state recurrence, exit code 0, and
+    exactly one completion marker define the reference tuple. Complete mismatches
+    give 1, exact equality gives 0. Missing state/transport/admission or censored UART
+    remains missing. TCG results never replace KVM. 16 fresh actual KVM operations
+    per phase are required.
+  native_contract: Linux KVM API with capability negotiation plus selected architecture/device
+    standards
+  sources:
+  - https://www.kernel.org/doc/html/latest/virt/kvm/api.html
+  - https://github.com/kvm-unit-tests/kvm-unit-tests
+  - https://github.com/Azure/AzurePublicDataset
+  contracts:
+  - binary_observation_vm_exit_failure
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: The independently computed state recurrence, exit code 0, and exactly
+      one completion marker define the reference tuple. Complete mismatches give 1, exact
+      equality gives 0. Missing state/transport/admission or censored UART remains
+      missing. TCG results never replace KVM. 16 fresh actual KVM operations per phase
+      are required.
+    trial: One trial is one actually admitted KVM guest operation, not an admission
+      probe or TCG migration. A lossless uint96 tuple retains actual guest uint32
+      recurrence state,actual QEMU exitcode (32-bit two's-complement representation),and
+      actual handled-completion UART marker count.
+    event_one: the operation produces a classified unexpected exit, failed handling
+      or guest/VMM failure
+    event_zero: the operation yields the expected handled outcome and verified guest
+      result
+    retained_observable: lossless actual guest-state/exit-status/completion-count
+      tuple with actual KVM admission and native UART/transport custody
+    discarded_native_state: full hypervisor state, migration behavior, isolation proofs
+      and physical timing
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_software.csv
+    inventory_sha256: b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - Opening /dev/kvm or querying its API is insufficient; an actual admitted guest
+    operation must execute. Unavailable nested virtualization remains missing.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  - Each declared context is independently fitted and evaluated at the original minimum
+    and thresholds; no pooled posterior or synthetic duplicate trial.
+  tags:
+  - layer-query
+  - vm_exit_failure
+  - uniform-prior-assumption
+  - unfitted
+  adapter:
+    semantic_adapter: native_hardware_population_v2
+    comparison_relationship:
+      kind: explicit_population_refinement
+      original_gnn: ../S15_vm_exit_failure.gnn.md
+      original_sha256: a9563190966f9a558cfa89f1b7ff844bab2641cdc0ee86a94966cb2f7d4e9916
+      historical_rebinding: false

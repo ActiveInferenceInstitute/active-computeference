@@ -1,0 +1,103 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S06_retransmission.gnn.md
+  gnn_sha256: a6ac6821a5047bc6772b6179a52237e99dfee913e431de6857fec0e6b3233a7d
+  family: beta_bernoulli
+  layer_id: S06
+  model_id: S06_retransmission_population_v2
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'Executable v2 population refinement of ../S06_retransmission.gnn.md
+    (SHA-256 3ddfa4b96b8f141f9aa8d2f1df25f436cf0672cb533c48539b50b52f28046e60). Original
+    documents and historical native observations remain unchanged; no historical batch
+    gains this new prespecification. Normative models remain separate.
+
+
+    One trial: one completed fresh native client TCP connection, from just before
+    connect through exact payload send, SHUT_WR and response read EOF to the TCP_INFO
+    receipt.
+
+    Event y=1: the client-direction cumulative tcpi_total_retrans counter is nonzero
+    at the receipt instant.
+
+    Event y=0: the completed exact-byte connection has a confirmed zero client-direction
+    cumulative retransmission counter.
+
+
+    The admitted scope includes SYN, payload and any FIN retransmission before the
+    receipt; it is explicitly not payload-only or reverse-direction attribution. Fresh
+    socket endpoint identities and monotonic start/receipt brackets are retained.
+    Packetdrill timer/reordering cases remain separate. Connections share one named
+    netem topology per group.
+
+
+    Uniform independent Beta(1,1) priors are explicit research assumptions, not empirical
+    fits or proof of independence. Context labels are declared in the hash-bound sidecar,
+    and each event carries its exact typed model_context. Per-context minima and calibration
+    thresholds are unchanged; actual stimulus counts increase instead of copying observations.
+    Missing, censored, unsupported and unknown observations remain explicit. Native
+    conformance, calibration and compositions are separately adjudicated. Discrepancies
+    require explicit review before regression adoption. No equation text executes.'
+  native_contract: TCP RFC9293; UDP RFC768 with IP-version-dependent requirements
+  sources:
+  - https://www.rfc-editor.org/rfc/rfc9293.html
+  - https://www.rfc-editor.org/rfc/rfc768.html
+  - https://github.com/google/packetdrill
+  - https://www.nsnam.org/docs/models/html/tcp.html
+  - https://mawi.wide.ad.jp/mawi/
+  contracts:
+  - binary_observation_retransmission
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: The admitted scope includes SYN, payload and any FIN retransmission
+      before the receipt; it is explicitly not payload-only or reverse-direction attribution.
+      Fresh socket endpoint identities and monotonic start/receipt brackets are retained.
+      Packetdrill timer/reordering cases remain separate. Connections share one named
+      netem topology per group.
+    trial: one completed fresh native client TCP connection, from just before connect
+      through exact payload send, SHUT_WR and response read EOF to the TCP_INFO receipt
+    event_one: the client-direction cumulative tcpi_total_retrans counter is nonzero
+      at the receipt instant
+    event_zero: the completed exact-byte connection has a confirmed zero client-direction
+      cumulative retransmission counter
+    retained_observable: transfer identity, completion and attributed retransmission
+      occurrence
+    discarded_native_state: congestion-control internal state, exact RTT path and
+      unrelated flows
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_software.csv
+    inventory_sha256: b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - Application retries are not TCP retransmissions. Missing packet/counter evidence
+    must not be counted as zero retransmissions.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - retransmission
+  - uniform-prior-assumption
+  - unfitted
+  adapter:
+    semantic_adapter: native_network_population_v2
+    comparison_relationship:
+      kind: explicit_population_refinement
+      original_gnn: ../S06_retransmission.gnn.md
+      original_sha256: 3ddfa4b96b8f141f9aa8d2f1df25f436cf0672cb533c48539b50b52f28046e60
+      historical_rebinding: false

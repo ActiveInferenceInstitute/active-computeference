@@ -1,0 +1,68 @@
+{
+  "schema_version": "active-computeference.finite-regime-composition.v1",
+  "composition_id": "scheduler-gc-database",
+  "scope": "Explicit synthetic mathematical illustration of shared-regime dependence across three source-mapped event-rate controls; no native observations or causal identification.",
+  "assumptions": [
+    "The static low/high regime is an authored model variable with an explicit equal prior, not an inferred physical fault identity.",
+    "Conditional on the shared regime, the three event-rate parameters and their observation blocks are modeled independently.",
+    "The numeric binary sequences are mathematical inputs, not native observations or evidence of any historical campaign.",
+    "Each component describes one synthetic fixed workload population; active selected queries and their context axes are unchanged."
+  ],
+  "regimes": [
+    {
+      "regime_id": "low",
+      "prior": 0.5
+    },
+    {
+      "regime_id": "high",
+      "prior": 0.5
+    }
+  ],
+  "components": [
+    {
+      "component_id": "scheduler",
+      "profile_id": "H10",
+      "observable_id": "scheduler_deadline",
+      "units": "dimensionless",
+      "model_refs": {
+        "low": "models/compositions/scheduler_low.gnn.md",
+        "high": "models/compositions/scheduler_high.gnn.md"
+      },
+      "observations": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "component_id": "gc",
+      "profile_id": "S02",
+      "observable_id": "gc_deadline",
+      "units": "dimensionless",
+      "model_refs": {
+        "low": "models/compositions/gc_low.gnn.md",
+        "high": "models/compositions/gc_high.gnn.md"
+      },
+      "observations": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "component_id": "database",
+      "profile_id": "S11",
+      "observable_id": "transaction_abort",
+      "units": "dimensionless",
+      "model_refs": {
+        "low": "models/compositions/database_low.gnn.md",
+        "high": "models/compositions/database_high.gnn.md"
+      },
+      "observations": [
+        0,
+        1,
+        1
+      ]
+    }
+  ]
+}

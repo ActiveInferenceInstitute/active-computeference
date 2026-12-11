@@ -1,0 +1,66 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S16_reconciliation_failure.gnn.md
+  gnn_sha256: 10eaca706312dcbbe7effebd425100fcf00680d0001b947a584154caf26d3ba6
+  family: beta_bernoulli
+  layer_id: S16
+  model_id: S16_reconciliation_failure
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'S16 Containers and orchestration: estimate reconciliation failure
+    only from independently supplied, context-bound binary observations. Uniform prior
+    is an explicit research assumption.'
+  native_contract: OCI Runtime Specification and selected Kubernetes API/resource
+    versions; Linux isolation mechanisms separately
+  sources:
+  - https://github.com/opencontainers/runtime-spec
+  - https://kubernetes.io/docs/reference/using-api/api-concepts/
+  - https://github.com/kubernetes/perf-tests
+  - https://github.com/google/cluster-data
+  - https://github.com/Azure/AzurePublicDataset
+  contracts:
+  - binary_observation_reconciliation_failure
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: orchestrator/controller revisions, disposable cluster/node membership,
+      workload/spec digest, namespace/quotas, fault and deadline
+    trial: one admitted desired-state change with independent observed-state checking
+    event_one: the controller fails to reach the prescribed state within its declared
+      deadline/stability rule
+    event_zero: the controller reaches and maintains that prescribed state for the
+      declared observation window
+    retained_observable: desired/observed generation identities and independently
+      checked reconciliation result
+    discarded_native_state: complete control-plane/scheduler state, arbitrary production
+      deployments and physical resource isolation
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_software.csv
+    inventory_sha256: b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - Client version discovery or API acceptance is not reconciliation. Missing watch
+    events and unknown readiness stay explicit; the query does not authorize cluster
+    mutation.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - reconciliation_failure
+  - uniform-prior-assumption
+  - unfitted

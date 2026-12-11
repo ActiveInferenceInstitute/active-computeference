@@ -1,0 +1,158 @@
+{
+  "$defs": {
+    "ComponentSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "component_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+          "title": "Component Id",
+          "type": "string"
+        },
+        "profile_id": {
+          "anyOf": [
+            {
+              "pattern": "^(H(0[1-9]|1[0-4])|S(0[1-9]|1[0-6]))$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile Id"
+        },
+        "mathematical_control": {
+          "anyOf": [
+            {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mathematical Control"
+        },
+        "observable_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+          "title": "Observable Id",
+          "type": "string"
+        },
+        "units": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Units",
+          "type": "string"
+        },
+        "model_refs": {
+          "maxProperties": 8,
+          "minProperties": 1,
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_.-]{0,63}$": {
+              "type": "string"
+            }
+          },
+          "title": "Model Refs",
+          "type": "object"
+        },
+        "observations": {
+          "items": {},
+          "maxItems": 4096,
+          "title": "Observations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "component_id",
+        "observable_id",
+        "units",
+        "model_refs",
+        "observations"
+      ],
+      "title": "ComponentSpec",
+      "type": "object"
+    },
+    "RegimeSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "regime_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+          "title": "Regime Id",
+          "type": "string"
+        },
+        "prior": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Prior",
+          "type": "number"
+        }
+      },
+      "required": [
+        "regime_id",
+        "prior"
+      ],
+      "title": "RegimeSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "active-computeference.finite-regime-composition.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "composition_id": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+      "title": "Composition Id",
+      "type": "string"
+    },
+    "scope": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "title": "Scope",
+      "type": "string"
+    },
+    "assumptions": {
+      "items": {
+        "maxLength": 4096,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "regimes": {
+      "items": {
+        "$ref": "#/$defs/RegimeSpec"
+      },
+      "maxItems": 8,
+      "minItems": 1,
+      "title": "Regimes",
+      "type": "array"
+    },
+    "components": {
+      "items": {
+        "$ref": "#/$defs/ComponentSpec"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Components",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "composition_id",
+    "scope",
+    "assumptions",
+    "regimes",
+    "components"
+  ],
+  "title": "CompositionSpec",
+  "type": "object"
+}

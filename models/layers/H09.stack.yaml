@@ -1,0 +1,34 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H09.gnn.md
+  gnn_sha256: 1c45d61e9262414c5b24d447543d694201cce618a44b7719ab12627870f9d7d7
+  family: semantic_projection
+  layer_id: H09
+  role: normative
+  status: projection_only
+  executable: false
+  interface: Syscall entry/exit; signals; file descriptors; IPC; credentials
+  state: Tasks; descriptors; signal masks; return/error state; namespace context
+  native_contract: POSIX source-level interfaces plus Linux-specific syscall ABI and
+    selected kernel behavior
+  adapter: syzkaller descriptions for stimuli; LTP assertions; ftrace syscall events
+    as observations
+  calibration:
+    status: unavailable
+    requirement: Target kernel/libc test results and workload-conditioned traces
+  validation_gate: Return values; errno; blocking/restart semantics; signals; resource
+    lifecycle; permission failures
+  sources:
+  - https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap01.html
+  - https://github.com/linux-test-project/ltp
+  - https://github.com/google/syzkaller
+  limitations:
+  - POSIX is not a binary syscall ABI; fuzzing is bug discovery not representative
+    production calibration
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

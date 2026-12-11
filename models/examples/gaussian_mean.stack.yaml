@@ -1,0 +1,19 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: gaussian_mean.gnn.md
+  gnn_sha256: 43a338b3c6d74dff8142e1cdef69402a2f1e19fb2bd076a2196404f30c25ae7d
+  family: gaussian_mean
+  role: normative
+  status: synthetic_reference
+  executable: true
+  calibration:
+    status: not_calibrated
+    source: Constructed mathematical fixture; not measured target evidence
+  contracts:
+  - family_shape
+  - finite_parameters
+  - independent_data_input
+  limitations:
+  - Executable mathematical reference only; does not implement a computing-stack layer.
+  - The empirical candidate is distinct from the normative model; discrepancies require
+    review.

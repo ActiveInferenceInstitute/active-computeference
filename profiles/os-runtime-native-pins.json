@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "sources": {
+    "ltp": {
+      "repository": "linux-test-project/ltp",
+      "revision": "3a64d78f58bdceba93ed321e91215fb969a047ed",
+      "url": "https://codeload.github.com/linux-test-project/ltp/tar.gz/3a64d78f58bdceba93ed321e91215fb969a047ed",
+      "sha256": "aeffe1bc6acbdb8788614deec223e94a723eea0bc4d5b07764b78b465d21144b",
+      "bytes": 3999166
+    },
+    "core-tests": {
+      "repository": "WebAssembly/testsuite",
+      "revision": "9b9fbf8260507169066bf3e8de7b01fb8c145e55",
+      "url": "https://codeload.github.com/WebAssembly/testsuite/tar.gz/9b9fbf8260507169066bf3e8de7b01fb8c145e55",
+      "sha256": "0d0ed50f55f17f25b5db9e28d3d84d4a0a9feb5e97fd9a718f6d7017b16eb2e4",
+      "bytes": 604308
+    },
+    "wasi-tests": {
+      "repository": "WebAssembly/wasi-testsuite",
+      "revision": "761c6f5eaeccdea16f64a95d8d3a63693f2e90b2",
+      "url": "https://codeload.github.com/WebAssembly/wasi-testsuite/tar.gz/761c6f5eaeccdea16f64a95d8d3a63693f2e90b2",
+      "sha256": "4cde12b7e4f38ad217d8039f6b2604eb3210d311a6a81d032b8384af85bb12ce",
+      "bytes": 193854
+    },
+    "wasi-binaries": {
+      "repository": "WebAssembly/wasi-testsuite",
+      "revision": "d552798a246242c3efe6931314cdfa93d6eefa52",
+      "url": "https://codeload.github.com/WebAssembly/wasi-testsuite/tar.gz/d552798a246242c3efe6931314cdfa93d6eefa52",
+      "sha256": "0173c98f443f8b3b0603051c3fa81ee3cc6505cc77c99978ab1b1cc94663880c",
+      "bytes": 65331953
+    }
+  }
+}

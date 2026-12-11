@@ -1,0 +1,62 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S06_retransmission.gnn.md
+  gnn_sha256: 3ddfa4b96b8f141f9aa8d2f1df25f436cf0672cb533c48539b50b52f28046e60
+  family: beta_bernoulli
+  layer_id: S06
+  model_id: S06_retransmission
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'S06 TCP and UDP transport: estimate retransmission only from independently
+    supplied, context-bound binary observations. Uniform prior is an explicit research
+    assumption.'
+  native_contract: TCP RFC9293; UDP RFC768 with IP-version-dependent requirements
+  sources:
+  - https://www.rfc-editor.org/rfc/rfc9293.html
+  - https://www.rfc-editor.org/rfc/rfc768.html
+  - https://github.com/google/packetdrill
+  - https://www.nsnam.org/docs/models/html/tcp.html
+  - https://mawi.wide.ad.jp/mawi/
+  contracts:
+  - binary_observation_retransmission
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: TCP/kernel profile, connection identity and sequence range,
+      tracing/counter attribution, load and loss/reorder injection
+    trial: one completed, independently observed TCP transfer attempt
+    event_one: at least one retransmission is attributed to that transfer
+    event_zero: the completed transfer has confirmed zero retransmissions
+    retained_observable: transfer identity, completion and attributed retransmission
+      occurrence
+    discarded_native_state: congestion-control internal state, exact RTT path and
+      unrelated flows
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_software.csv
+    inventory_sha256: b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - Application retries are not TCP retransmissions. Missing packet/counter evidence
+    must not be counted as zero retransmissions.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - retransmission
+  - uniform-prior-assumption
+  - unfitted

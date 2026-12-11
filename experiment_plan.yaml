@@ -1,0 +1,9 @@
+schema_version: 1.0.0
+execution: vm_only
+workflows: [estimation, diagnosis, planning]
+backends: [analytic, rxinfer, numpyro]
+reference_families: [beta_bernoulli, gaussian_mean, categorical_hmm, linear_gaussian_ssm]
+planning_objective: expected_negative_log_preference_minus_information_gain
+normative_and_empirical_models: separate
+discrepancy_regression_adoption: explicit_review
+empirical_thresholds: required_per_target_protocol_before_testing

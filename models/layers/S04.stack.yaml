@@ -1,0 +1,33 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S04.gnn.md
+  gnn_sha256: 9e1908e317e8b815f2caff423d8d225a9bbe7274cc9d665f8db65e986d9b502e
+  family: semantic_projection
+  layer_id: S04
+  role: normative
+  status: projection_only
+  executable: false
+  interface: Frames; transmit/receive completion; link status; PHY observations
+  state: MAC queues; retry counters; link state; channel condition
+  native_contract: IEEE 802.3-2022 Ethernet; chosen Wi-Fi edition/amendments require
+    additional normative audit
+  adapter: Frame/event adapter; optional distinct PHY stochastic model; do not collapse
+    RF into packet delay silently
+  calibration:
+    status: unavailable
+    requirement: Frame loss; airtime; retry rate; queueing; measured channel/BER where
+      relevant
+  validation_gate: Frame structure/MAC rules separate from physical-fidelity checks
+  sources:
+  - https://standards.ieee.org/ieee/802.3/10422/
+  - https://www.nsnam.org/docs/models/html/wifi.html
+  limitations:
+  - Full IEEE text may require access; optical/electrical transceivers, Wi-Fi PHY
+    and radio propagation not exhaustively audited
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

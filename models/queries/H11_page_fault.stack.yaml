@@ -1,0 +1,62 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H11_page_fault.gnn.md
+  gnn_sha256: f49460b73ef4e328079b926b13d3aa0ffd6d3073fe5ce967861b321f8cdd3721
+  family: beta_bernoulli
+  layer_id: H11
+  model_id: H11_page_fault
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'H11 Virtual memory and protection: estimate page fault only from independently
+    supplied, context-bound binary observations. Uniform prior is an explicit research
+    assumption.'
+  native_contract: ISA translation/protection rules plus Linux process-address and
+    page-table implementation
+  sources:
+  - https://docs.kernel.org/mm/page_tables.html
+  - https://cdn.kernel.org/doc/html/latest/mm/process_addrs.html
+  - https://docs.riscv.org/
+  contracts:
+  - binary_observation_page_fault
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: ISA translation mode, process/address-space identity, permissions,
+      residency/COW state and selected fault class
+    trial: one classified access in a named address space and mapping state
+    event_one: the access incurs at least one independently attributed fault in the
+      selected class
+    event_zero: the access completes without that fault
+    retained_observable: access identity, address-space/mapping identity and selected
+      fault occurrence
+    discarded_native_state: full page tables/TLB state, NUMA/reclaim policy and unrelated
+      process faults
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_hardware.csv
+    inventory_sha256: a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - Aggregate counters without causal attribution do not label individual accesses.
+    Expected protection faults and unexpected faults remain separate contexts.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - page_fault
+  - uniform-prior-assumption
+  - unfitted

@@ -1,0 +1,35 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H03.gnn.md
+  gnn_sha256: 375a1ff23a3b312aff3b3de6f3ba2d4602c8183df29b9a768ff191b82d91199b
+  family: semantic_projection
+  layer_id: H03
+  role: normative
+  status: projection_only
+  executable: false
+  interface: Issue; dispatch; retirement; branch prediction; load/store queues
+  state: ROB; rename map; predictors; execution units; queues; speculative state
+  native_contract: ISA retirement contract plus explicitly chosen implementation timing
+    model
+  adapter: gem5 CPU adapter with configuration manifest; separate architectural and
+    microarchitectural traces
+  calibration:
+    status: unavailable
+    requirement: Target-specific IPC; branch misses; latency/throughput microbenchmarks;
+      PMU observations
+  validation_gate: Architectural refinement first; held-out performance error and
+    confidence intervals second
+  sources:
+  - https://www.gem5.org/documentation/
+  - https://arxiv.org/abs/2007.03152
+  - https://old.gem5.org/Publications.html
+  limitations:
+  - PMU events and speculative mechanisms vary; simulator settings are not measured
+    silicon parameters
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

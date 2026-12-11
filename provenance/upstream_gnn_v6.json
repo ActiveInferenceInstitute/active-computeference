@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "project": "ActiveInferenceInstitute/Generalized_Notation_Notation",
+  "repository_url": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation",
+  "tag": "v6.0.0",
+  "commit": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+  "upstream_package_version": "6.0.0",
+  "upstream_license": "Apache-2.0",
+  "license_path": "src/active_computeference/_vendor/upstream_gnn_v6/LICENSE",
+  "license_sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+  "modifications": "Only absolute from gnn. import namespace rewrites. Local package initializers omit the upstream pipeline registries.",
+  "files": [
+    {
+      "upstream_path": "src/gnn/parsers/common.py",
+      "local_path": "src/active_computeference/_vendor/upstream_gnn_v6/parsers/common.py",
+      "original_sha256": "e63b6bded91b0c296aba183b45708aa60bcd369b9132c75fcee229707b1ef91d",
+      "local_sha256": "203e7246d9716008600c1bddc0a13e662a857fa8b164725026555b46ed4c5b27",
+      "change": "Absolute import namespace rewrite only"
+    },
+    {
+      "upstream_path": "src/gnn/parsers/converters.py",
+      "local_path": "src/active_computeference/_vendor/upstream_gnn_v6/parsers/converters.py",
+      "original_sha256": "e1ef9366ee5f3014fed75867f1b02c4f141b8496819b3bb47d6eaa5915fed9c0",
+      "local_sha256": "e1ef9366ee5f3014fed75867f1b02c4f141b8496819b3bb47d6eaa5915fed9c0",
+      "change": "Unmodified"
+    },
+    {
+      "upstream_path": "src/gnn/parsers/identifiers.py",
+      "local_path": "src/active_computeference/_vendor/upstream_gnn_v6/parsers/identifiers.py",
+      "original_sha256": "450f91df6f2414fef5d8ca4528693cb93bca9e3fe8430e492d5a03c9e0769bb6",
+      "local_sha256": "450f91df6f2414fef5d8ca4528693cb93bca9e3fe8430e492d5a03c9e0769bb6",
+      "change": "Unmodified"
+    },
+    {
+      "upstream_path": "src/gnn/parsers/markdown_parser.py",
+      "local_path": "src/active_computeference/_vendor/upstream_gnn_v6/parsers/markdown_parser.py",
+      "original_sha256": "f17b80e5dc3033590f4c808484a286484b81fb291d5cd2f4bac18158545b4942",
+      "local_sha256": "f17b80e5dc3033590f4c808484a286484b81fb291d5cd2f4bac18158545b4942",
+      "change": "Unmodified"
+    },
+    {
+      "upstream_path": "src/gnn/parsers/markdown_parser_parameter.py",
+      "local_path": "src/active_computeference/_vendor/upstream_gnn_v6/parsers/markdown_parser_parameter.py",
+      "original_sha256": "4d2118a7c65b4dcff094f2db47f9724f525009f20ee665e626c5c837d1ea4fa9",
+      "local_sha256": "06e32cfadc8d6fd4904fe569e612308973757f64db90edbea42a89a50d81b58e",
+      "change": "Absolute import namespace rewrite only"
+    },
+    {
+      "upstream_path": "src/gnn/schema/parameter_dimensions.py",
+      "local_path": "src/active_computeference/_vendor/upstream_gnn_v6/schema/parameter_dimensions.py",
+      "original_sha256": "274dba41f8d87b339b9aaa3a621e79904f5aa743107b50c70806425cef3a2cd9",
+      "local_sha256": "ab61fad0b436ce8334606f502e1e5f0a2223ba18a9daa0b1ec734484637ec02e",
+      "change": "Absolute import namespace rewrite only"
+    },
+    {
+      "upstream_path": "src/gnn/schema/parser.py",
+      "local_path": "src/active_computeference/_vendor/upstream_gnn_v6/schema/parser.py",
+      "original_sha256": "c76cc4c8120532d206acb4823f746171ac484ab6e090e03763a31bb18386db07",
+      "local_sha256": "242d5423fd9ec381f73a1681eeea4896359bf8f74a81e6909685409560e7aee5",
+      "change": "Absolute import namespace rewrite only"
+    },
+    {
+      "upstream_path": "src/gnn/schema/types.py",
+      "local_path": "src/active_computeference/_vendor/upstream_gnn_v6/schema/types.py",
+      "original_sha256": "fb8f50f69e19e5c3efed3e44d028cc62ae09bf5b72281bf244e7921f13524f06",
+      "local_sha256": "fb8f50f69e19e5c3efed3e44d028cc62ae09bf5b72281bf244e7921f13524f06",
+      "change": "Unmodified"
+    },
+    {
+      "upstream_path": "src/gnn/schemas/matrix_literal.py",
+      "local_path": "src/active_computeference/_vendor/upstream_gnn_v6/schemas/matrix_literal.py",
+      "original_sha256": "1ab7885f952789e4f2982c25866c2dbdae8fdc6356c02a7fe258c6894f2f9c6c",
+      "local_sha256": "f001a7ef5c032c41b95361c265e66cc9a2f8893357716a6d4bd59f74123ecdab",
+      "change": "Absolute import namespace rewrite only"
+    },
+    {
+      "upstream_path": "src/gnn/schemas/section_contract.py",
+      "local_path": "src/active_computeference/_vendor/upstream_gnn_v6/schemas/section_contract.py",
+      "original_sha256": "44f41cd8d06ab27b6c3c4cd2871ed8689bd6afdbdb625ed35467ba658acd245d",
+      "local_sha256": "44f41cd8d06ab27b6c3c4cd2871ed8689bd6afdbdb625ed35467ba658acd245d",
+      "change": "Unmodified"
+    },
+    {
+      "upstream_path": "src/gnn/utils/runtime_safety/safe_eval.py",
+      "local_path": "src/active_computeference/_vendor/upstream_gnn_v6/utils/runtime_safety/safe_eval.py",
+      "original_sha256": "54dcec0a6cad18bf20d72f7d2f43ea5859a64f4f802f2789766b31001895c67c",
+      "local_sha256": "54dcec0a6cad18bf20d72f7d2f43ea5859a64f4f802f2789766b31001895c67c",
+      "change": "Unmodified"
+    }
+  ],
+  "notices": [
+    {
+      "upstream_path": "NOTICE",
+      "local_path": "src/active_computeference/_vendor/upstream_gnn_v6/NOTICE",
+      "local_sha256": "ee300e03795c8ba31e6aba494bd036fe078097512193d77bc654c7170ed4903d",
+      "original_sha256": "ee300e03795c8ba31e6aba494bd036fe078097512193d77bc654c7170ed4903d"
+    },
+    {
+      "upstream_path": "REUSE.toml",
+      "local_path": "src/active_computeference/_vendor/upstream_gnn_v6/REUSE.toml",
+      "local_sha256": "843d59a9b05df6eea290af089a75f065d9a746964a3a68f8e03c13701c85b1c9",
+      "original_sha256": "843d59a9b05df6eea290af089a75f065d9a746964a3a68f8e03c13701c85b1c9"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "family_wise_alpha": {
+      "exclusiveMaximum": 1,
+      "exclusiveMinimum": 0,
+      "title": "Family Wise Alpha",
+      "type": "number"
+    },
+    "minimum_observed_per_group": {
+      "description": "Minimum independently for every group and, for contextual GNN queries, every declared context; samples in another context never compensate",
+      "maximum": 4096,
+      "minimum": 1,
+      "title": "Minimum Observed Per Group",
+      "type": "integer"
+    },
+    "maximum_excluded_fraction": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Maximum Excluded Fraction",
+      "type": "number"
+    },
+    "maximum_age_seconds": {
+      "exclusiveMinimum": 0,
+      "title": "Maximum Age Seconds",
+      "type": "number"
+    },
+    "action_on_drift": {
+      "const": "mark_stale_refit_required",
+      "default": "mark_stale_refit_required",
+      "title": "Action On Drift",
+      "type": "string"
+    }
+  },
+  "required": [
+    "family_wise_alpha",
+    "minimum_observed_per_group",
+    "maximum_excluded_fraction",
+    "maximum_age_seconds"
+  ],
+  "title": "DriftRule",
+  "type": "object"
+}

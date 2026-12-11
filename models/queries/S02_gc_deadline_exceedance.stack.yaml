@@ -1,0 +1,61 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S02_gc_deadline_exceedance.gnn.md
+  gnn_sha256: f58e3263a32806068ece1ccca3bc3586b97282e82b2bfdad01b6d59149cc36aa
+  family: beta_bernoulli
+  layer_id: S02
+  model_id: S02_gc_deadline_exceedance
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'S02 Managed runtime; GC; JIT: estimate gc deadline exceedance only
+    from independently supplied, context-bound binary observations. Uniform prior
+    is an explicit research assumption.'
+  native_contract: JVM SE25 bytecode contract; implementation-specific collector/JIT
+    behavior separately
+  sources:
+  - https://docs.oracle.com/javase/specs/jvms/se25/html/
+  - https://www.dacapobench.org/
+  - https://zenodo.org/records/14717394
+  contracts:
+  - binary_observation_gc_deadline_exceedance
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: runtime build, collector/heap flags, pause definition, workload/warmup
+      regime, clocks and observation overhead
+    trial: one independently identified collection pause under a named runtime/collector
+      configuration
+    event_one: the measured pause exceeds its prespecified deadline
+    event_zero: the measured pause is at or below that deadline
+    retained_observable: pause identity, duration and deadline classification
+    discarded_native_state: heap graph, collector internals, application semantics
+      and JIT state outside the context
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_software.csv
+    inventory_sha256: b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - GC and JIT behavior are implementation-specific. Prespecify startup versus steady-state
+    grouping and retain missing log events explicitly.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - gc_deadline_exceedance
+  - uniform-prior-assumption
+  - unfitted

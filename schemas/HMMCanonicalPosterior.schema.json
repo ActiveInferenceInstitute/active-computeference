@@ -1,0 +1,301 @@
+{
+  "$defs": {
+    "HMMFloat64Projection": {
+      "additionalProperties": false,
+      "properties": {
+        "semantics": {
+          "const": "float64-or-null-positive-underflow.v1",
+          "title": "Semantics",
+          "type": "string"
+        },
+        "complete": {
+          "title": "Complete",
+          "type": "boolean"
+        },
+        "underflow": {
+          "items": {
+            "$ref": "#/$defs/HMMProjectionLoss"
+          },
+          "maxItems": 262208,
+          "title": "Underflow",
+          "type": "array"
+        }
+      },
+      "required": [
+        "semantics",
+        "complete",
+        "underflow"
+      ],
+      "title": "HMMFloat64Projection",
+      "type": "object"
+    },
+    "HMMProjectionLoss": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "enum": [
+            "filtered",
+            "smoothed",
+            "next_state",
+            "next_observation"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "index": {
+          "items": {
+            "maximum": 4095,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "title": "Index",
+          "type": "array"
+        }
+      },
+      "required": [
+        "field",
+        "index"
+      ],
+      "title": "HMMProjectionLoss",
+      "type": "object"
+    },
+    "HMMSupportAxes": {
+      "additionalProperties": false,
+      "properties": {
+        "filtered": {
+          "items": {
+            "items": {
+              "type": "boolean"
+            },
+            "maxItems": 32,
+            "type": "array"
+          },
+          "maxItems": 4096,
+          "title": "Filtered",
+          "type": "array"
+        },
+        "smoothed": {
+          "items": {
+            "items": {
+              "type": "boolean"
+            },
+            "maxItems": 32,
+            "type": "array"
+          },
+          "maxItems": 4096,
+          "title": "Smoothed",
+          "type": "array"
+        },
+        "next_state": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 32,
+          "title": "Next State",
+          "type": "array"
+        },
+        "next_observation": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 32,
+          "title": "Next Observation",
+          "type": "array"
+        }
+      },
+      "required": [
+        "filtered",
+        "smoothed",
+        "next_state",
+        "next_observation"
+      ],
+      "title": "HMMSupportAxes",
+      "type": "object"
+    },
+    "HMMWeightAxes": {
+      "additionalProperties": false,
+      "properties": {
+        "filtered": {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "maxItems": 32,
+            "type": "array"
+          },
+          "maxItems": 4096,
+          "title": "Filtered",
+          "type": "array"
+        },
+        "smoothed": {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "maxItems": 32,
+            "type": "array"
+          },
+          "maxItems": 4096,
+          "title": "Smoothed",
+          "type": "array"
+        },
+        "next_state": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maxItems": 32,
+          "title": "Next State",
+          "type": "array"
+        },
+        "next_observation": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maxItems": 32,
+          "title": "Next Observation",
+          "type": "array"
+        }
+      },
+      "required": [
+        "filtered",
+        "smoothed",
+        "next_state",
+        "next_observation"
+      ],
+      "title": "HMMWeightAxes",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "filtered": {
+      "items": {
+        "items": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maxItems": 32,
+        "type": "array"
+      },
+      "maxItems": 4096,
+      "title": "Filtered",
+      "type": "array"
+    },
+    "smoothed": {
+      "items": {
+        "items": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maxItems": 32,
+        "type": "array"
+      },
+      "maxItems": 4096,
+      "title": "Smoothed",
+      "type": "array"
+    },
+    "next_state": {
+      "items": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "maxItems": 32,
+      "title": "Next State",
+      "type": "array"
+    },
+    "next_observation": {
+      "items": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "maxItems": 32,
+      "title": "Next Observation",
+      "type": "array"
+    },
+    "representation": {
+      "const": "hmm-centered-log-weights.v1",
+      "title": "Representation",
+      "type": "string"
+    },
+    "centered_log_weights": {
+      "$ref": "#/$defs/HMMWeightAxes"
+    },
+    "probability_support": {
+      "$ref": "#/$defs/HMMSupportAxes"
+    },
+    "float64_projection": {
+      "$ref": "#/$defs/HMMFloat64Projection"
+    },
+    "log_evidence": {
+      "title": "Log Evidence",
+      "type": "number"
+    }
+  },
+  "required": [
+    "filtered",
+    "smoothed",
+    "next_state",
+    "next_observation",
+    "representation",
+    "centered_log_weights",
+    "probability_support",
+    "float64_projection",
+    "log_evidence"
+  ],
+  "title": "HMMCanonicalPosterior",
+  "type": "object"
+}

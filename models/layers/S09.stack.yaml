@@ -1,0 +1,37 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S09.gnn.md
+  gnn_sha256: 5cc7b6af5135a10693810c091d2783524a14c8adc3b2365b30e1598f54e4d0d4
+  family: semantic_projection
+  layer_id: S09
+  role: normative
+  status: projection_only
+  executable: false
+  interface: Handshake records; certificate verification; authorization request
+  state: Handshake state; policy; trust roots; key epochs; revocation/cache state
+  native_contract: TLS1.3 RFC8446; OAuth2 security BCP RFC9700; specific authorization
+    policy
+  adapter: Opaque secret handles and protocol events; no real secrets in reusable
+    evidence datasets
+  calibration:
+    status: unavailable
+    requirement: Handshake cost and decision latency; adversarial false accepts/rejects
+      under defined threat model
+  validation_gate: Protocol/security invariants; negative credentials; expiration/replay
+    and isolation tests
+  sources:
+  - https://www.rfc-editor.org/rfc/rfc8446.html
+  - https://www.rfc-editor.org/rfc/rfc9700.html
+  - https://github.com/google/boringssl
+  - https://github.com/google/oss-fuzz
+  - https://samate.nist.gov/SARD/
+  limitations:
+  - Conformance does not prove security; threat model, side channels and access policy
+    must be explicit; model is not enforcement
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

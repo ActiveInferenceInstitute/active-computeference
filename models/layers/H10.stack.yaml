@@ -1,0 +1,34 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H10.gnn.md
+  gnn_sha256: 329a040853b5db51b224070d152b1d16a15cc697adbe1ec58fbe4afe8b2087d0
+  family: semantic_projection
+  layer_id: H10
+  role: normative
+  status: projection_only
+  executable: false
+  interface: Runnable/block/wake; context switch; futex/lock events; timer expiration
+  state: Runqueues; priorities; affinity; virtual runtime/deadline; wait queues
+  native_contract: Selected scheduler policy and kernel configuration; explicit clock
+    and synchronization model
+  adapter: ftrace scheduler events plus GNN event/clock adapter; workload and priority
+    controls
+  calibration:
+    status: unavailable
+    requirement: Measured wake-to-run latency; fairness; context-switch and tail distributions
+  validation_gate: Causal ordering; starvation bounds only where contract provides
+    them; held-out latency distributions
+  sources:
+  - https://kernel.org/doc/html/latest/scheduler/sched-eevdf.html
+  - https://www.kernel.org/doc/html/latest/scheduler/
+  - https://cdn.kernel.org/doc/html/latest/trace/ftrace.html
+  limitations:
+  - Do not describe all modern Linux scheduling as CFS; tracing overhead and dropped
+    events bias observations
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

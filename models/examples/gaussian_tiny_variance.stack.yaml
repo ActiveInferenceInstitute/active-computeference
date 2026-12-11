@@ -1,0 +1,21 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: gaussian_tiny_variance.gnn.md
+  gnn_sha256: 08c4dc8b104f06c81d934b0baf48a872012bb2ebb0bbbabff12cc47ca063d367
+  family: gaussian_mean
+  role: normative
+  status: synthetic_reference
+  executable: true
+  calibration:
+    status: not_calibrated
+    source: Constructed mathematical fixture; not measured target evidence
+  contracts:
+  - family_shape
+  - finite_parameters
+  - independent_data_input
+  limitations:
+  - Executable mathematical reference only; does not implement a computing-stack layer.
+  - The empirical candidate is distinct from the normative model; discrepancies require
+    review.
+  - A native runtime may explicitly report unsupported numerical precision; no posterior
+    or backend substitution is permitted.

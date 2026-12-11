@@ -1,0 +1,44 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: scheduler_low.gnn.md
+  gnn_sha256: 68b0daec379e2554ffbe6d4d7fec645c592bd0785de68060cbd86b5c532a5194
+  family: beta_bernoulli
+  layer_id: H10
+  model_id: authored_scheduler_low_regime
+  role: empirical
+  status: synthetic_mathematical_composition_control
+  executable: true
+  description: Authored mathematical conditional rate; not an active selected query
+    or fitted native model.
+  interface:
+    units: dimensionless
+    observable_id: scheduler_deadline
+  calibration:
+    status: not_calibrated
+    prior: Authored Beta(1.0,9.0); no fitted parameters.
+    trial: One supplied binary mathematical input in one fixed hypothetical workload
+      population; not a native trial.
+    event_one: The synthetic input labels the declared scheduler_deadline event present.
+    event_zero: The synthetic input labels the declared scheduler_deadline event absent.
+    required_context: Explicit authored single-population mathematical control; active
+      selected native context queries are unchanged.
+    retained_observable: The supplied binary mathematical value and explicit component
+      identity.
+    discarded_native_state: No native state was generated or measured in this mathematical
+      control.
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+  limitations:
+  - Mathematical illustration only; profile mapping supplies no native data or qualification.
+  - Conditional independence and shared-regime meaning are explicit authored assumptions.
+  - native_contract is a profile-domain reference only, not native conformance or
+    qualification.
+  native_contract: Selected scheduler policy and kernel configuration; explicit clock
+    and synchronization model
+  contracts:
+  - mathematical_shared_regime_control
+  - profile_domain_reference_only
+  - no_native_observations
+  - no_qualification_transfer

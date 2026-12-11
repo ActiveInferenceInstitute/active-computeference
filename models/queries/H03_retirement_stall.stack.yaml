@@ -1,0 +1,62 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H03_retirement_stall.gnn.md
+  gnn_sha256: bb56f9ca34bb4eb92a3fd95d95d6c3800e8e98b318487c960d162362acc179d7
+  family: beta_bernoulli
+  layer_id: H03
+  model_id: H03_retirement_stall
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'H03 Microarchitecture and performance: estimate retirement stall only
+    from independently supplied, context-bound binary observations. Uniform prior
+    is an explicit research assumption.'
+  native_contract: ISA retirement contract plus explicitly chosen implementation timing
+    model
+  sources:
+  - https://www.gem5.org/documentation/
+  - https://arxiv.org/abs/2007.03152
+  - https://old.gem5.org/Publications.html
+  contracts:
+  - binary_observation_retirement_stall
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: CPU/configuration and counter definition, window length, run/idle/privilege
+      classification, warmup and instrumentation-overhead policy
+    trial: one prespecified cycle observation window on a selected CPU or admitted
+      timing simulator
+    event_one: the selected retirement counter records zero retired instructions in
+      that window
+    event_zero: at least one instruction retires in that window
+    retained_observable: window identity, retirement delta and verified counter availability
+    discarded_native_state: ROB/rename/predictor state, causal source of stalls and
+      physical power/electrical behavior
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_hardware.csv
+    inventory_sha256: a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - QEMU instruction counting cannot supply physical cycle-accuracy evidence; idle
+    and running contexts must remain separate.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - retirement_stall
+  - uniform-prior-assumption
+  - unfitted

@@ -1,0 +1,105 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S04_frame_loss.gnn.md
+  gnn_sha256: 007bbc8de3c47e205339fa4669b9b2691dcdffb145fa13d6e78ae76d18ec66a5
+  family: contextual_beta_bernoulli
+  layer_id: S04
+  model_id: S04_frame_loss_population_v2
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'Executable v2 population refinement of ../S04_frame_loss.gnn.md (SHA-256
+    ccc6d760a05543ed4d109b3852f20dde03e0ac68697fe450a53787dd077475ff). Original documents
+    and historical native observations remain unchanged; no historical batch gains
+    this new prespecification. Normative models remain separate.
+
+
+    One trial: one accepted native frame emitted within a retained absolute 3 s AF_PACKET
+    observation window, conditional on its distinct destination MAC context.
+
+    Event y=1: the unique exact emitted frame has no timely exact-byte receive at
+    the declared AF_PACKET observation point.
+
+    Event y=0: exactly one matching frame is captured by the deadline with a complete
+    zero-socket-drop observer.
+
+
+    Ordered contexts are unicast (HOST), broadcast (BROADCAST), and otherhost (OTHERHOST).
+    Each receives at least 128 actual emitted frames per group; contexts never share
+    a fitted rate. This is AF_PACKET visibility, not proof of host protocol delivery.
+    Sender bounds and socket packet/drop counts admit the observer; late frames remain
+    separate. Queue-overflow negative cases and ns-3 are separate populations.
+
+
+    Uniform independent Beta(1,1) priors are explicit research assumptions, not empirical
+    fits or proof of independence. Context labels are declared in the hash-bound sidecar,
+    and each event carries its exact typed model_context. Per-context minima and calibration
+    thresholds are unchanged; actual stimulus counts increase instead of copying observations.
+    Missing, censored, unsupported and unknown observations remain explicit. Native
+    conformance, calibration and compositions are separately adjudicated. Discrepancies
+    require explicit review before regression adoption. No equation text executes.'
+  native_contract: IEEE 802.3-2022 Ethernet; chosen Wi-Fi edition/amendments require
+    additional normative audit
+  sources:
+  - https://standards.ieee.org/ieee/802.3/10422/
+  - https://www.nsnam.org/docs/models/html/wifi.html
+  contracts:
+  - binary_observation_frame_loss
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: Ordered contexts are unicast (HOST), broadcast (BROADCAST),
+      and otherhost (OTHERHOST). Each receives at least 128 actual emitted frames per
+      group; contexts never share a fitted rate. This is AF_PACKET visibility, not
+      proof of host protocol delivery. Sender bounds and socket packet/drop counts
+      admit the observer; late frames remain separate. Queue-overflow negative cases
+      and ns-3 are separate populations.
+    trial: one accepted native frame emitted within a retained absolute 3 s AF_PACKET
+      observation window, conditional on its distinct destination MAC context
+    event_one: the unique exact emitted frame has no timely exact-byte receive at
+      the declared AF_PACKET observation point
+    event_zero: exactly one matching frame is captured by the deadline with a complete
+      zero-socket-drop observer
+    retained_observable: transmission identity and matched receipt/loss classification
+    discarded_native_state: PHY symbols, electrical effects, complete queue state
+      and unmeasured retransmissions
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_software.csv
+    inventory_sha256: b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - Duplicate/reordered/corrupt frames and monitoring loss remain separately recorded;
+    virtual link evidence cannot qualify a physical PHY.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - frame_loss
+  - uniform-prior-assumption
+  - unfitted
+  interface:
+    contexts:
+    - unicast
+    - broadcast
+    - otherhost
+  adapter:
+    semantic_adapter: native_network_population_v2
+    comparison_relationship:
+      kind: explicit_population_refinement
+      original_gnn: ../S04_frame_loss.gnn.md
+      original_sha256: ccc6d760a05543ed4d109b3852f20dde03e0ac68697fe450a53787dd077475ff
+      historical_rebinding: false

@@ -1,0 +1,63 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S11_transaction_abort.gnn.md
+  gnn_sha256: 7decbef35935a2520fb61c0e731482a53e37e56fe3bfbac7a0a6139cda602c13
+  family: beta_bernoulli
+  layer_id: S11
+  model_id: S11_transaction_abort
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'S11 Relational databases; query execution: estimate transaction abort
+    only from independently supplied, context-bound binary observations. Uniform prior
+    is an explicit research assumption.'
+  native_contract: Selected SQL dialect; PostgreSQL17 documented isolation as implementation-specific
+    example
+  sources:
+  - https://www.postgresql.org/docs/17/transaction-iso.html
+  - https://github.com/sqlancer/sqlancer
+  - https://www.tpc.org/tpcc/
+  - https://www.tpc.org/tpch/
+  contracts:
+  - binary_observation_transaction_abort
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: database/schema/isolation revision, transaction workload, concurrent
+      schedule, abort taxonomy and retry grouping
+    trial: one native database transaction attempt under a named isolation and retry
+      policy
+    event_one: the engine reports a selected abort class for that attempt
+    event_zero: the engine reports a verified commit for that attempt
+    retained_observable: attempt identity, native commit/abort evidence and selected
+      abort class
+    discarded_native_state: complete query/lock/log state, crash durability and later
+      retry outcome
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_software.csv
+    inventory_sha256: b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - A serialization or constraint abort can be correct behavior. A disconnected or
+    unknown commit is not silently a success or a classified abort.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - transaction_abort
+  - uniform-prior-assumption
+  - unfitted

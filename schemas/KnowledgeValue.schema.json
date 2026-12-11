@@ -1,0 +1,30 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "known",
+        "unknown",
+        "not-modeled",
+        "not-applicable"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "value": {
+      "default": null,
+      "title": "Value"
+    }
+  },
+  "required": [
+    "kind"
+  ],
+  "title": "KnowledgeValue",
+  "type": "object"
+}

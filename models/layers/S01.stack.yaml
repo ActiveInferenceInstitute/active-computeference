@@ -1,0 +1,37 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S01.gnn.md
+  gnn_sha256: 7a2322f1c39b15a2580e6c63201c3868c09c51b792cc5a9829640f5ebeb10bc0
+  family: semantic_projection
+  layer_id: S01
+  role: normative
+  status: projection_only
+  executable: false
+  interface: Source AST; typed IR; object code; ABI calls
+  state: Values; objects; control flow; memory; exceptions; undefined/poison behavior
+  native_contract: Selected language edition and target ABI; LLVM LangRef is an LLVM
+    contract, not the C language standard
+  adapter: Preserve bit-vector and memory semantics in native evaluator; expose transition
+    and observation maps to GNN
+  calibration:
+    status: unavailable
+    requirement: Compile time; binary size; workload-conditioned runtime on pinned
+      CPU and optimization flags
+  validation_gate: Differential execution plus selected transformation refinement;
+    unsupported constructs rejected
+  sources:
+  - https://users.cs.utah.edu/~regehr/papers/pldi11-preprint.pdf
+  - https://llvm.org/docs/LangRef.html
+  - https://github.com/AliveToolkit/alive2
+  - https://compcert.org/
+  limitations:
+  - Compiler agreement is not proof; bounded validation cannot certify arbitrary loops;
+    CompCert proof covers its stated compiler semantics and assumptions, not the whole
+    stack
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

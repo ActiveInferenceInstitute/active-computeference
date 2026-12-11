@@ -1,0 +1,34 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S15.gnn.md
+  gnn_sha256: 6c77a8bc88291b1e02c7d060f407b3a358c402e8f7c2214e4bceb8e82f1e48ce
+  family: semantic_projection
+  layer_id: S15
+  role: normative
+  status: projection_only
+  executable: false
+  interface: KVM ioctls; vCPU run/exits; virtual interrupt/device; migration/checkpoint
+  state: Guest registers/memory; vCPU state; host mappings; virtual-device queues
+  native_contract: Linux KVM API with capability negotiation plus selected architecture/device
+    standards
+  adapter: Guest-visible state adapter and separate host resource/interference model
+  calibration:
+    status: unavailable
+    requirement: VM-exit cost; steal/interference; I/O; pause/migration; virtual clock
+      behavior
+  validation_gate: Guest architecture and ioctl/capability tests; isolation and migration
+    consistency tests
+  sources:
+  - https://www.kernel.org/doc/html/latest/virt/kvm/api.html
+  - https://github.com/kvm-unit-tests/kvm-unit-tests
+  - https://github.com/Azure/AzurePublicDataset
+  limitations:
+  - VM workload traces cannot calibrate every exit/device; functional emulation not
+    hardware timing; nesting and confidential VMs need added contracts
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

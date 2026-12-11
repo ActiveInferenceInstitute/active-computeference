@@ -1,0 +1,75 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H11_page_fault.gnn.md
+  gnn_sha256: 5cfec208636008a3d4ba7dc00007166413261112c092570756f088b7d251ef76
+  family: contextual_beta_bernoulli
+  layer_id: H11
+  model_id: H11_page_fault_v5
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'H11 Virtual memory and protection: estimate page fault only from independently
+    supplied, context-bound binary observations. Uniform prior is an explicit research
+    assumption.'
+  native_contract: ISA translation/protection rules plus Linux process-address and
+    page-table implementation
+  sources:
+  - https://docs.kernel.org/mm/page_tables.html
+  - https://cdn.kernel.org/doc/html/latest/mm/process_addrs.html
+  - https://docs.riscv.org/
+  contracts:
+  - binary_observation_page_fault
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  - no_cross_context_pooling
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: ISA translation mode, process/address-space identity, permissions,
+      residency/COW state and selected fault class
+    trial: one owned child performing exactly one classified read or write in an observed
+      read-only mapping; access kind, actual child PID/address-space and native VMA
+      identity are retained
+    event_one: the access incurs at least one independently attributed fault in the
+      selected class
+    event_zero: the access completes without that fault
+    retained_observable: access identity, address-space/mapping identity and selected
+      fault occurrence
+    discarded_native_state: full page tables/TLB state, NUMA/reclaim policy and unrelated
+      process faults
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+    contexts:
+    - permitted_read
+    - write_to_readonly
+    minimum_observed_per_group_per_context: 128
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_hardware.csv
+    inventory_sha256: a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426
+  coverage:
+    notation: native_gnn
+    inference: executable_contextual_beta_bernoulli_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - Aggregate counters without causal attribution do not label individual accesses.
+    Expected protection faults and unexpected faults remain separate contexts.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  - This new query cannot retroactively admit observations or fits from historical
+    source/model contracts.
+  tags:
+  - layer-query
+  - page_fault
+  - uniform-prior-assumption
+  - unfitted
+  interface:
+    contexts:
+    - permitted_read
+    - write_to_readonly

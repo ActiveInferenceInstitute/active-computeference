@@ -1,0 +1,35 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S06.gnn.md
+  gnn_sha256: 7e3d9f28a449485c9dddf2290cb56161807b1930bfeb27a0e41bc3cba79706dc
+  family: semantic_projection
+  layer_id: S06
+  role: normative
+  status: projection_only
+  executable: false
+  interface: Socket calls; packets; acknowledgements; timers
+  state: TCP connection/sequence/window state; retransmission queues; UDP datagrams
+  native_contract: TCP RFC9293; UDP RFC768 with IP-version-dependent requirements
+  adapter: Socket-to-packet event mapping with explicit clock, offload and buffer
+    semantics
+  calibration:
+    status: unavailable
+    requirement: RTT; goodput; retransmissions; buffer occupancy; tails under loss/reordering
+  validation_gate: RFC state and byte-stream assertions independent of congestion-control
+    performance
+  sources:
+  - https://www.rfc-editor.org/rfc/rfc9293.html
+  - https://www.rfc-editor.org/rfc/rfc768.html
+  - https://github.com/google/packetdrill
+  - https://www.nsnam.org/docs/models/html/tcp.html
+  - https://mawi.wide.ad.jp/mawi/
+  limitations:
+  - TCP is not one performance algorithm; UDP does not promise ordered/reliable delivery;
+    passive captures omit application intent
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

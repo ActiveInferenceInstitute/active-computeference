@@ -1,0 +1,39 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S16.gnn.md
+  gnn_sha256: 2976bbc10c4d191e36e5b54178b6af6a0d9152adc8b308ca12c7f22f0996b534
+  family: semantic_projection
+  layer_id: S16
+  role: normative
+  status: projection_only
+  executable: false
+  interface: OCI lifecycle; Kubernetes resources; watch/reconcile; scheduling; resource
+    controls
+  state: Container lifecycle; desired/observed state; resourceVersion; placement;
+    queues; quotas
+  native_contract: OCI Runtime Specification and selected Kubernetes API/resource
+    versions; Linux isolation mechanisms separately
+  adapter: Control-plane event and lifecycle adapter; distinguish desired state from
+    realized host state
+  calibration:
+    status: unavailable
+    requirement: Scheduling/admission latency; utilization; startup/eviction; API
+      load; interference
+  validation_gate: Lifecycle and watch/version tests; reconciliation invariants; resource/isolation
+    checks
+  sources:
+  - https://github.com/opencontainers/runtime-spec
+  - https://kubernetes.io/docs/reference/using-api/api-concepts/
+  - https://github.com/kubernetes/perf-tests
+  - https://github.com/google/cluster-data
+  - https://github.com/Azure/AzurePublicDataset
+  limitations:
+  - Borg data are not Kubernetes internals; an OCI lifecycle contract is not a security
+    proof; orchestration is not application correctness
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

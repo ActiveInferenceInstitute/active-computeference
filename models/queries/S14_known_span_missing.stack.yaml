@@ -1,0 +1,63 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S14_known_span_missing.gnn.md
+  gnn_sha256: 58da1494141644429b82485a7033216ae46447cb3c73e3032c0dac583425c131
+  family: beta_bernoulli
+  layer_id: S14
+  model_id: S14_known_span_missing
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'S14 Observability and measurement: estimate known span missing only
+    from independently supplied, context-bound binary observations. Uniform prior
+    is an explicit research assumption.'
+  native_contract: W3C Trace Context; OpenTelemetry signal and semantic-convention
+    contracts
+  sources:
+  - https://www.w3.org/TR/trace-context/
+  - https://opentelemetry.io/docs/specs/otel/
+  - https://github.com/alibaba/clusterdata/tree/master/cluster-trace-microservices-v2021
+  contracts:
+  - binary_observation_known_span_missing
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: SDK/exporter/collector revisions, sampling/export policy, known
+      span IDs, bounded drain and instrumentation overhead
+    trial: one known created span with independent expected ID and a drained bounded
+      export window
+    event_one: the expected span is absent from the independently observed export
+      after the declared drain/deadline
+    event_zero: the expected span is exported exactly once with its declared identity
+    retained_observable: expected/exported IDs and missing-span classification
+    discarded_native_state: unknown production spans, full collector state and complete
+      distributed causality
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_software.csv
+    inventory_sha256: b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - Duplicate exports and broken parent links remain separate errors. Unknown spans
+    cannot establish a denominator; in-memory export does not qualify distributed
+    pipelines.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - known_span_missing
+  - uniform-prior-assumption
+  - unfitted

@@ -1,0 +1,35 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H07.gnn.md
+  gnn_sha256: 4c810f0734a62c5efabceaa285957f474c989830485f6e998eb024a9200bcae7
+  family: semantic_projection
+  layer_id: H07
+  role: normative
+  status: projection_only
+  executable: false
+  interface: IRQ/MSI delivery; mask/ack; DMA map/unmap/sync; IOVA translation
+  state: Pending/active interrupts; affinity; descriptors; buffer ownership; IOMMU
+    mappings
+  native_contract: Architecture interrupt-controller specification; Linux DMA API;
+    bus/device ordering
+  adapter: Explicit asynchronous event and ownership adapter; interrupt and DMA event
+    correlation
+  calibration:
+    status: unavailable
+    requirement: Driver/MMIO traces; DMA mapping checks; selected hardware fault injections
+  validation_gate: No stale DMA after ownership transfer; permitted interrupt loss/coalescing
+    only; address/permission and ordering checks
+  sources:
+  - https://docs.kernel.org/core-api/dma-api-howto.html
+  - https://cdn.kernel.org/doc/html/latest/core-api/wrappers/memory-barriers.html
+  - https://docs.riscv.org/
+  limitations:
+  - Coherent allocation does not remove all ordering requirements; CPU physical addresses
+    and device DMA addresses need not match
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

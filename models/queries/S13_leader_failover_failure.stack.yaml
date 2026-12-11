@@ -1,0 +1,65 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S13_leader_failover_failure.gnn.md
+  gnn_sha256: 4b9b6927bf319f8d686615ba0f6600e8c62d1f5b512e34b64126127b965d78b4
+  family: beta_bernoulli
+  layer_id: S13
+  model_id: S13_leader_failover_failure
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'S13 Consensus and distributed consistency: estimate leader failover
+    failure only from independently supplied, context-bound binary observations. Uniform
+    prior is an explicit research assumption.'
+  native_contract: Selected Raft variant and implementation; explicit consistency
+    model, not generic distributed correctness
+  sources:
+  - https://raft.github.io/raft.pdf
+  - https://github.com/jepsen-io/jepsen
+  - https://vldb.org/pvldb/vol14/p268-alvaro.pdf
+  - https://lamport.azurewebsites.net/pubs/time-clocks.pdf
+  contracts:
+  - binary_observation_leader_failover_failure
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: consensus implementation/config revision, membership/term/log
+      identities, injected fault, client operation, clock/deadline and safety oracle
+    trial: one controlled leader-loss experiment with independently checked quorum
+      progress
+    event_one: the cluster fails the prespecified leadership/progress contract within
+      its declared recovery deadline
+    event_zero: the selected cluster regains verified leadership and quorum progress
+      within that deadline
+    retained_observable: failure epoch, leader transition and independently verified
+      post-fault progress
+    discarded_native_state: all replicated state, arbitrary network partitions and
+      complete consensus proof
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_software.csv
+    inventory_sha256: b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - Split-brain/safety violations remain separate discrepancies even if progress later
+    resumes. A single-node service restart is not quorum failover evidence.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - leader_failover_failure
+  - uniform-prior-assumption
+  - unfitted

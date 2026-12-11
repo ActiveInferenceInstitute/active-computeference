@@ -1,0 +1,33 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H14.gnn.md
+  gnn_sha256: adc968d6f8347e511a9deccf225ad94c219979d31f81565ffff50c5dc085a719
+  family: semantic_projection
+  layer_id: H14
+  role: normative
+  status: projection_only
+  executable: false
+  interface: Capability/permission checks; IPC; isolation; trusted-kernel transitions
+  state: Protection domains; authority; object ownership; trusted state
+  native_contract: Selected kernel security policy with explicit trusted computing
+    base and proof assumptions
+  adapter: Proof/contract evidence adapter distinct from statistical model fit
+  calibration:
+    status: unavailable
+    requirement: seL4 verification scholarship as methodological reference; target-specific
+      access-control tests
+  validation_gate: Proved/refined property or bounded tested property labeled separately;
+    assumptions tracked
+  sources:
+  - https://sel4.org/Research/pdfs/comprehensive-formal-verification-os-microkernel.pdf
+  - https://docs.sel4.systems/projects/sel4/frequently-asked-questions
+  limitations:
+  - seL4 results do not transfer to Linux or GNN; proof scope does not automatically
+    include drivers, hardware, timing, or application correctness
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

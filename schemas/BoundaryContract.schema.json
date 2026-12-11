@@ -1,0 +1,282 @@
+{
+  "$defs": {
+    "FieldType": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "integer",
+            "float",
+            "boolean",
+            "bytes",
+            "enum",
+            "record"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "maximum": 4096,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width"
+        },
+        "signed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Signed"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "address_space": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Address Space"
+        },
+        "endian": {
+          "enum": [
+            "little",
+            "big",
+            "not-applicable"
+          ],
+          "title": "Endian",
+          "type": "string"
+        },
+        "alignment": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alignment"
+        },
+        "optional": {
+          "default": false,
+          "title": "Optional",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "endian"
+      ],
+      "title": "FieldType",
+      "type": "object"
+    },
+    "NativeSource": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        },
+        "clause": {
+          "minLength": 1,
+          "title": "Clause",
+          "type": "string"
+        },
+        "digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Digest"
+        },
+        "retrieved_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retrieved At"
+        }
+      },
+      "required": [
+        "url",
+        "revision",
+        "clause"
+      ],
+      "title": "NativeSource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "boundary_id": {
+      "title": "Boundary Id",
+      "type": "string"
+    },
+    "owner": {
+      "title": "Owner",
+      "type": "string"
+    },
+    "peer_role": {
+      "title": "Peer Role",
+      "type": "string"
+    },
+    "protocol_revision": {
+      "title": "Protocol Revision",
+      "type": "string"
+    },
+    "fields": {
+      "items": {
+        "$ref": "#/$defs/FieldType"
+      },
+      "title": "Fields",
+      "type": "array"
+    },
+    "direction": {
+      "enum": [
+        "send",
+        "receive",
+        "bidirectional"
+      ],
+      "title": "Direction",
+      "type": "string"
+    },
+    "acceptance_point": {
+      "title": "Acceptance Point",
+      "type": "string"
+    },
+    "capacity": {
+      "minimum": 0,
+      "title": "Capacity",
+      "type": "integer"
+    },
+    "ordering": {
+      "title": "Ordering",
+      "type": "string"
+    },
+    "ownership": {
+      "title": "Ownership",
+      "type": "string"
+    },
+    "reset_behavior": {
+      "title": "Reset Behavior",
+      "type": "string"
+    },
+    "fault_behavior": {
+      "title": "Fault Behavior",
+      "type": "string"
+    },
+    "clock_domain": {
+      "title": "Clock Domain",
+      "type": "string"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "guarantees": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Guarantees",
+      "type": "array"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/NativeSource"
+      },
+      "title": "Sources",
+      "type": "array"
+    }
+  },
+  "required": [
+    "boundary_id",
+    "owner",
+    "peer_role",
+    "protocol_revision",
+    "fields",
+    "direction",
+    "acceptance_point",
+    "capacity",
+    "ordering",
+    "ownership",
+    "reset_behavior",
+    "fault_behavior",
+    "clock_domain",
+    "assumptions",
+    "guarantees",
+    "sources"
+  ],
+  "title": "BoundaryContract",
+  "type": "object"
+}

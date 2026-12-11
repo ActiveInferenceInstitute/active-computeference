@@ -1,0 +1,2459 @@
+{
+  "schema_version": "1.0",
+  "inventory_scope": "30 required source profiles; explicit source coverage gaps retained",
+  "profiles": [
+    {
+      "schema_version": "1.0",
+      "profile_id": "H01",
+      "component_id": "stack.h01",
+      "version": "0.1.0",
+      "name": "ISA and assembly",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://docs.riscv.org/",
+          "revision_status": "Ratified RISC-V library v20260120; Sail and RISCV-DV require commit pins",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://github.com/riscv/sail-riscv",
+          "revision_status": "Ratified RISC-V library v20260120; Sail and RISCV-DV require commit pins",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://github.com/chipsalliance/riscv-dv",
+          "revision_status": "Ratified RISC-V library v20260120; Sail and RISCV-DV require commit pins",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_hardware.csv",
+        "sha256": "a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426",
+        "row": 2
+      },
+      "native_contract": "Selected ISA base and exact extension set; bit-vector semantics; defined/unspecified behavior",
+      "state_description": "PC; integer/FP/vector registers; CSRs; privilege; exception state",
+      "boundary_description": "Instruction bytes; fetch; architectural step; traps; memory requests/responses",
+      "reference_plan": "Proposed GNN-to-Sail trace/state adapter; RISCV-DV stimuli; independent ISS comparison",
+      "calibration_plan": "Instruction/state/exception fixtures plus measured hardware outcomes for selected instructions",
+      "validation_plan": "Decode/encode and state-transition agreement; illegal-instruction and alignment cases; extension coverage",
+      "limitations": "Functional instruction agreement does not establish cycle accuracy; no universal RISC-V configuration",
+      "scope": {
+        "implemented_capability": "exact-rv32i-u-v1",
+        "fidelity": "exact-functional",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "rv32i",
+        "required_tools": [
+          "clang",
+          "qemu-system-riscv32",
+          "spike"
+        ],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/H01_trap_frequency.gnn.md",
+      "inference_query": {
+        "layer_id": "H01",
+        "observable": "trap_frequency",
+        "model": "queries/H01_trap_frequency.gnn.md",
+        "sidecar": "queries/H01_trap_frequency.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "the native architectural attempt reports a precise trap in the declared class",
+        "zero_means": "the attempt retires without that trap"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "H02",
+      "component_id": "stack.h02",
+      "version": "0.1.0",
+      "name": "Alternative ISA profiles",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html?wapkw=Manuals",
+          "revision_status": "Publisher living editions; exact revisions not pinned in this research",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://developer.arm.com/documentation/ddi0487/latest",
+          "revision_status": "Publisher living editions; exact revisions not pinned in this research",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_hardware.csv",
+        "sha256": "a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426",
+        "row": 3
+      },
+      "native_contract": "Intel SDM or Arm DDI0487 plus implementation-specific feature/errata profile",
+      "state_description": "Architecture-specific registers; privilege; translations; feature discovery",
+      "boundary_description": "x86 instruction/exception interfaces; Arm A-profile instructions and system registers",
+      "reference_plan": "Separate architecture adapter; do not silently translate RV semantics to other ISAs",
+      "calibration_plan": "Native instruction tests and target silicon observations",
+      "validation_plan": "Feature-specific semantics and fault conformance before cross-ISA comparison",
+      "limitations": "Cross-architecture semantic equivalence is not guaranteed; vendor-specific behavior and errata remain",
+      "scope": {
+        "implemented_capability": "native-observation-bridge",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "alternative-isa",
+        "required_tools": [
+          "clang",
+          "qemu-x86_64",
+          "qemu-aarch64"
+        ],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/H02_isa_mismatch.gnn.md",
+      "inference_query": {
+        "layer_id": "H02",
+        "observable": "isa_mismatch",
+        "model": "queries/H02_isa_mismatch.gnn.md",
+        "sidecar": "queries/H02_isa_mismatch.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "declared architectural values or exception outcomes disagree",
+        "zero_means": "the declared architectural comparison agrees exactly"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "H03",
+      "component_id": "stack.h03",
+      "version": "0.1.0",
+      "name": "Microarchitecture and performance",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://www.gem5.org/documentation/",
+          "revision_status": "Binkert et al. 2011; Lowe-Power et al. 2020; simulator release/configuration to pin",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://arxiv.org/abs/2007.03152",
+          "revision_status": "Binkert et al. 2011; Lowe-Power et al. 2020; simulator release/configuration to pin",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://old.gem5.org/Publications.html",
+          "revision_status": "Binkert et al. 2011; Lowe-Power et al. 2020; simulator release/configuration to pin",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_hardware.csv",
+        "sha256": "a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426",
+        "row": 4
+      },
+      "native_contract": "ISA retirement contract plus explicitly chosen implementation timing model",
+      "state_description": "ROB; rename map; predictors; execution units; queues; speculative state",
+      "boundary_description": "Issue; dispatch; retirement; branch prediction; load/store queues",
+      "reference_plan": "gem5 CPU adapter with configuration manifest; separate architectural and microarchitectural traces",
+      "calibration_plan": "Target-specific IPC; branch misses; latency/throughput microbenchmarks; PMU observations",
+      "validation_plan": "Architectural refinement first; held-out performance error and confidence intervals second",
+      "limitations": "PMU events and speculative mechanisms vary; simulator settings are not measured silicon parameters",
+      "scope": {
+        "implemented_capability": "native-observation-bridge",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "gem5",
+        "required_tools": [
+          "gem5.opt",
+          "clang"
+        ],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/H03_retirement_stall.gnn.md",
+      "inference_query": {
+        "layer_id": "H03",
+        "observable": "retirement_stall",
+        "model": "queries/H03_retirement_stall.gnn.md",
+        "sidecar": "queries/H03_retirement_stall.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "the selected retirement counter records zero retired instructions in that window",
+        "zero_means": "at least one instruction retires in that window"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "H04",
+      "component_id": "stack.h04",
+      "version": "0.1.0",
+      "name": "Caches coherence and shared-memory ordering",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://docs.riscv.org/reference/isa/unpriv/rvwmo.html",
+          "revision_status": "RVWMO 2.0; Herding Cats research; LKMM and tools version-pin required",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://github.com/herd/herdtools7",
+          "revision_status": "RVWMO 2.0; Herding Cats research; LKMM and tools version-pin required",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://docs.kernel.org/dev-tools/lkmm/index.html",
+          "revision_status": "RVWMO 2.0; Herding Cats research; LKMM and tools version-pin required",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://arxiv.org/abs/1308.6810",
+          "revision_status": "RVWMO 2.0; Herding Cats research; LKMM and tools version-pin required",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_hardware.csv",
+        "sha256": "a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426",
+        "row": 5
+      },
+      "native_contract": "ISA memory model distinct from cache-coherence protocol and language/kernel memory model",
+      "state_description": "Cache tags/data; ownership states; store buffers; per-location coherence order",
+      "boundary_description": "Read/write/atomic/fence events; coherence messages; eviction/writeback",
+      "reference_plan": "gem5 Ruby for protocol model; herdtools7 litmus adapter for allowed outcomes",
+      "calibration_plan": "Litmus tests on target hardware plus reference .cat model; cache stress microbenchmarks",
+      "validation_plan": "No forbidden outcomes under the selected model; coherence invariants; ordering across adapters",
+      "limitations": "Not observing an allowed weak outcome does not prove it impossible; coherence is not consistency; LKMM is not ISA or C/C++ semantics",
+      "scope": {
+        "implemented_capability": "native-observation-bridge",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "herd",
+        "required_tools": [
+          "herd7"
+        ],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/H04_weak_allowed_outcome.gnn.md",
+      "inference_query": {
+        "layer_id": "H04",
+        "observable": "weak_allowed_outcome",
+        "model": "queries/H04_weak_allowed_outcome.gnn.md",
+        "sidecar": "queries/H04_weak_allowed_outcome.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "the prespecified weak but model-allowed outcome predicate is observed",
+        "zero_means": "another classified model-allowed outcome is observed"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "H05",
+      "component_id": "stack.h05",
+      "version": "0.1.0",
+      "name": "Firmware boot and discovery",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://uefi.org/specifications",
+          "revision_status": "UEFI 2.11; ACPI 6.6; Devicetree 0.4; optional PI 1.9 cataloged by UEFI",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://uefi.org/specs/UEFI/2.11/",
+          "revision_status": "UEFI 2.11; ACPI 6.6; Devicetree 0.4; optional PI 1.9 cataloged by UEFI",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://www.devicetree.org/specifications/",
+          "revision_status": "UEFI 2.11; ACPI 6.6; Devicetree 0.4; optional PI 1.9 cataloged by UEFI",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_hardware.csv",
+        "sha256": "a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426",
+        "row": 6
+      },
+      "native_contract": "UEFI boot/runtime services; ACPI platform contract; Devicetree format and per-device bindings",
+      "state_description": "Boot phase; service availability; tables; device descriptions; power state",
+      "boundary_description": "Reset; firmware services; boot handoff; memory map; ACPI/Devicetree discovery",
+      "reference_plan": "QEMU/Renode firmware-trace adapter; explicit boot-state machine",
+      "calibration_plan": "Boot logs and firmware tests from selected platform; table validation; real-board observations",
+      "validation_plan": "Correct memory map and service lifetime; handoff agreement; reset/reboot and failure paths",
+      "limitations": "These are alternative/complementary platform profiles, not mandatory universal layers; secure/measured boot needs separate trust model",
+      "scope": {
+        "implemented_capability": "bounded-campaign-participant",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "firmware",
+        "required_tools": [
+          "qemu-system-aarch64",
+          "clang",
+          "lld-link"
+        ],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/H05_boot_handoff_failure.gnn.md",
+      "inference_query": {
+        "layer_id": "H05",
+        "observable": "boot_handoff_failure",
+        "model": "queries/H05_boot_handoff_failure.gnn.md",
+        "sidecar": "queries/H05_boot_handoff_failure.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "the named firmware-to-next-stage handoff violates the independently checked contract",
+        "zero_means": "the selected handoff satisfies the declared checks"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "H06",
+      "component_id": "stack.h06",
+      "version": "0.1.0",
+      "name": "Devices buses and virtual I/O",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://renode.readthedocs.io/en/latest/execution-tracing/execution-tracing.html",
+          "revision_status": "Virtio 1.2 CS01 baseline; retrieved 1.3 is CSD01 draft; PCI-SIG registry lists version-specific specs",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://docs.oasis-open.org/virtio/virtio/v1.2/cs01/virtio-v1.2-cs01.html",
+          "revision_status": "Virtio 1.2 CS01 baseline; retrieved 1.3 is CSD01 draft; PCI-SIG registry lists version-specific specs",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://pcisig.com/specifications",
+          "revision_status": "Virtio 1.2 CS01 baseline; retrieved 1.3 is CSD01 draft; PCI-SIG registry lists version-specific specs",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_hardware.csv",
+        "sha256": "a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426",
+        "row": 7
+      },
+      "native_contract": "Selected device datasheet plus bus transport; Virtio feature negotiation and queue rules",
+      "state_description": "Device registers; queue ownership; negotiated features; reset/error state",
+      "boundary_description": "MMIO/PIO; configuration space; queue descriptors; notifications; completions",
+      "reference_plan": "Renode register/peripheral adapter or QEMU device adapter; typed request/completion records",
+      "calibration_plan": "Physical MMIO/interrupt traces; driver regression tests; emulator differential checks",
+      "validation_plan": "Register side effects; reset values; queue bounds; completion matching; backpressure; malformed requests",
+      "limitations": "A functional virtual bus is not electrical/link-layer fidelity; full PCIe standards were not inspected",
+      "scope": {
+        "implemented_capability": "bounded-campaign-participant",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "virtio",
+        "required_tools": [
+          "qemu-system-aarch64",
+          "clang"
+        ],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/H06_descriptor_error.gnn.md",
+      "inference_query": {
+        "layer_id": "H06",
+        "observable": "descriptor_error",
+        "model": "queries/H06_descriptor_error.gnn.md",
+        "sidecar": "queries/H06_descriptor_error.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "completion reports the selected device error or violates its declared descriptor identity/length mapping",
+        "zero_means": "completion has the expected identity/length and success status"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "H07",
+      "component_id": "stack.h07",
+      "version": "0.1.0",
+      "name": "Interrupts DMA and IOMMU",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://docs.kernel.org/core-api/dma-api-howto.html",
+          "revision_status": "Living kernel documentation; controller and IOMMU profile still to select",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://cdn.kernel.org/doc/html/latest/core-api/wrappers/memory-barriers.html",
+          "revision_status": "Living kernel documentation; controller and IOMMU profile still to select",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://docs.riscv.org/",
+          "revision_status": "Living kernel documentation; controller and IOMMU profile still to select",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_hardware.csv",
+        "sha256": "a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426",
+        "row": 8
+      },
+      "native_contract": "Architecture interrupt-controller specification; Linux DMA API; bus/device ordering",
+      "state_description": "Pending/active interrupts; affinity; descriptors; buffer ownership; IOMMU mappings",
+      "boundary_description": "IRQ/MSI delivery; mask/ack; DMA map/unmap/sync; IOVA translation",
+      "reference_plan": "Explicit asynchronous event and ownership adapter; interrupt and DMA event correlation",
+      "calibration_plan": "Driver/MMIO traces; DMA mapping checks; selected hardware fault injections",
+      "validation_plan": "No stale DMA after ownership transfer; permitted interrupt loss/coalescing only; address/permission and ordering checks",
+      "limitations": "Coherent allocation does not remove all ordering requirements; CPU physical addresses and device DMA addresses need not match",
+      "scope": {
+        "implemented_capability": "bounded-campaign-participant",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "dma-observation",
+        "required_tools": [
+          "qemu-system-aarch64",
+          "clang"
+        ],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/H07_dma_permission_fault.gnn.md",
+      "inference_query": {
+        "layer_id": "H07",
+        "observable": "dma_permission_fault",
+        "model": "queries/H07_dma_permission_fault.gnn.md",
+        "sidecar": "queries/H07_dma_permission_fault.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "an independently attributed DMA translation or permission fault occurs",
+        "zero_means": "the permitted DMA completes without that fault"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "H08",
+      "component_id": "stack.h08",
+      "version": "0.1.0",
+      "name": "Functional machine integration and replay",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://www.qemu.org/docs/master/devel/tcg-icount.html",
+          "revision_status": "Master documentation is mutable; exact QEMU release/configuration must be pinned",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://www.qemu.org/docs/master/system/replay.html",
+          "revision_status": "Master documentation is mutable; exact QEMU release/configuration must be pinned",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_hardware.csv",
+        "sha256": "a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426",
+        "row": 9
+      },
+      "native_contract": "Selected QEMU machine/device configuration and guest ABI",
+      "state_description": "Guest architectural/device state; replay event position",
+      "boundary_description": "Guest instructions; clocks; virtual devices; external nondeterministic input",
+      "reference_plan": "QEMU trace and record/replay adapter",
+      "calibration_plan": "Known guest boot/test results; matched hardware or independent emulator where feasible",
+      "validation_plan": "Reproducible guest outcomes with recorded input and complete configuration",
+      "limitations": "QEMU instruction counting is explicitly not cycle-accurate; replay support and determinism are configuration-dependent",
+      "scope": {
+        "implemented_capability": "native-observation-bridge",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "replay",
+        "required_tools": [
+          "qemu-system-aarch64",
+          "clang"
+        ],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/H08_replay_mismatch.gnn.md",
+      "inference_query": {
+        "layer_id": "H08",
+        "observable": "replay_mismatch",
+        "model": "queries/H08_replay_mismatch.gnn.md",
+        "sidecar": "queries/H08_replay_mismatch.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "the replayed trace/state observable differs from its recorded counterpart",
+        "zero_means": "the declared observable comparison matches exactly"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "H09",
+      "component_id": "stack.h09",
+      "version": "0.1.0",
+      "name": "System calls and process interfaces",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap01.html",
+          "revision_status": "POSIX.1-2024; Linux UAPI/kernel/libc architecture and test commits to pin",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://github.com/linux-test-project/ltp",
+          "revision_status": "POSIX.1-2024; Linux UAPI/kernel/libc architecture and test commits to pin",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://github.com/google/syzkaller",
+          "revision_status": "POSIX.1-2024; Linux UAPI/kernel/libc architecture and test commits to pin",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_hardware.csv",
+        "sha256": "a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426",
+        "row": 10
+      },
+      "native_contract": "POSIX source-level interfaces plus Linux-specific syscall ABI and selected kernel behavior",
+      "state_description": "Tasks; descriptors; signal masks; return/error state; namespace context",
+      "boundary_description": "Syscall entry/exit; signals; file descriptors; IPC; credentials",
+      "reference_plan": "syzkaller descriptions for stimuli; LTP assertions; ftrace syscall events as observations",
+      "calibration_plan": "Target kernel/libc test results and workload-conditioned traces",
+      "validation_plan": "Return values; errno; blocking/restart semantics; signals; resource lifecycle; permission failures",
+      "limitations": "POSIX is not a binary syscall ABI; fuzzing is bug discovery not representative production calibration",
+      "scope": {
+        "implemented_capability": "bounded-campaign-participant",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "syscalls",
+        "required_tools": [],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/H09_syscall_errno.gnn.md",
+      "inference_query": {
+        "layer_id": "H09",
+        "observable": "syscall_errno",
+        "model": "queries/H09_syscall_errno.gnn.md",
+        "sidecar": "queries/H09_syscall_errno.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "the invocation returns its documented failure indicator with a selected errno",
+        "zero_means": "the invocation returns its declared success result"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "H10",
+      "component_id": "stack.h10",
+      "version": "0.1.0",
+      "name": "Scheduling synchronization and time",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://kernel.org/doc/html/latest/scheduler/sched-eevdf.html",
+          "revision_status": "Living Linux scheduler docs; EEVDF/CFS/RT/deadline/ext policies require target selection",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://www.kernel.org/doc/html/latest/scheduler/",
+          "revision_status": "Living Linux scheduler docs; EEVDF/CFS/RT/deadline/ext policies require target selection",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://cdn.kernel.org/doc/html/latest/trace/ftrace.html",
+          "revision_status": "Living Linux scheduler docs; EEVDF/CFS/RT/deadline/ext policies require target selection",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_hardware.csv",
+        "sha256": "a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426",
+        "row": 11
+      },
+      "native_contract": "Selected scheduler policy and kernel configuration; explicit clock and synchronization model",
+      "state_description": "Runqueues; priorities; affinity; virtual runtime/deadline; wait queues",
+      "boundary_description": "Runnable/block/wake; context switch; futex/lock events; timer expiration",
+      "reference_plan": "ftrace scheduler events plus GNN event/clock adapter; workload and priority controls",
+      "calibration_plan": "Measured wake-to-run latency; fairness; context-switch and tail distributions",
+      "validation_plan": "Causal ordering; starvation bounds only where contract provides them; held-out latency distributions",
+      "limitations": "Do not describe all modern Linux scheduling as CFS; tracing overhead and dropped events bias observations",
+      "scope": {
+        "implemented_capability": "native-observation-bridge",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "scheduler",
+        "required_tools": [],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/H10_deadline_exceedance.gnn.md",
+      "inference_query": {
+        "layer_id": "H10",
+        "observable": "deadline_exceedance",
+        "model": "queries/H10_deadline_exceedance.gnn.md",
+        "sidecar": "queries/H10_deadline_exceedance.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "the validated interval exceeds that deadline",
+        "zero_means": "the validated interval is at or below that deadline"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "H11",
+      "component_id": "stack.h11",
+      "version": "0.1.0",
+      "name": "Virtual memory and protection",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://docs.kernel.org/mm/page_tables.html",
+          "revision_status": "Kernel docs are living; ISA translation modes and kernel release must be fixed",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://cdn.kernel.org/doc/html/latest/mm/process_addrs.html",
+          "revision_status": "Kernel docs are living; ISA translation modes and kernel release must be fixed",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://docs.riscv.org/",
+          "revision_status": "Kernel docs are living; ISA translation modes and kernel release must be fixed",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_hardware.csv",
+        "sha256": "a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426",
+        "row": 12
+      },
+      "native_contract": "ISA translation/protection rules plus Linux process-address and page-table implementation",
+      "state_description": "VMAs; page tables; permissions; physical pages; TLBs; residency; reclaim state",
+      "boundary_description": "mmap/munmap/mprotect; faults; page-table walks; TLB invalidation",
+      "reference_plan": "Page-fault and MM event adapter; explicit VA/PA/IOVA and address-space identifiers",
+      "calibration_plan": "Fault/translation tests; page-fault/reclaim traces; residency and bandwidth observations",
+      "validation_plan": "No access after permission revocation under stated synchronization; correct fault class; alias/COW/TLB tests",
+      "limitations": "An address-only trace cannot distinguish processes or reconstruct all translations; swap/NUMA/huge-page policies require profiles",
+      "scope": {
+        "implemented_capability": "native-observation-bridge",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "virtual-memory",
+        "required_tools": [],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/H11_page_fault.gnn.md",
+      "inference_query": {
+        "layer_id": "H11",
+        "observable": "page_fault",
+        "model": "queries/H11_page_fault.gnn.md",
+        "sidecar": "queries/H11_page_fault.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "the access incurs at least one independently attributed fault in the selected class",
+        "zero_means": "the access completes without that fault"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "H12",
+      "component_id": "stack.h12",
+      "version": "0.1.0",
+      "name": "Filesystem namespace and persistence",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://github.com/kdave/xfstests",
+          "revision_status": "fstests mirror README inspected; Pillai et al. OSDI 2014; Mohan et al. OSDI 2018",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai",
+          "revision_status": "fstests mirror README inspected; Pillai et al. OSDI 2014; Mohan et al. OSDI 2018",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://www.usenix.org/conference/osdi18/presentation/mohan",
+          "revision_status": "fstests mirror README inspected; Pillai et al. OSDI 2014; Mohan et al. OSDI 2018",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_hardware.csv",
+        "sha256": "a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426",
+        "row": 13
+      },
+      "native_contract": "POSIX plus filesystem-specific persistence/recovery contract and mount options",
+      "state_description": "Names/inodes; descriptors/offsets; page cache; journal; durable contents",
+      "boundary_description": "open/read/write/rename/link/unlink; fsync; directory sync; recovery",
+      "reference_plan": "fstests/fsstress/fsx stimuli/assertions; application crash-state adapter",
+      "calibration_plan": "Regression fixtures and power/crash-recovery tests on disposable volumes",
+      "validation_plan": "Namespace/content conformance separately from crash-consistency invariants and recovery",
+      "limitations": "Filesystem/mount/device persistence differs; tests can destroy scratch data; successful fsync timing alone is not a crash proof",
+      "scope": {
+        "implemented_capability": "bounded-campaign-participant",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "filesystem",
+        "required_tools": [],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/H12_lost_acknowledged_write.gnn.md",
+      "inference_query": {
+        "layer_id": "H12",
+        "observable": "lost_acknowledged_write",
+        "model": "queries/H12_lost_acknowledged_write.gnn.md",
+        "sidecar": "queries/H12_lost_acknowledged_write.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "recovery loses bytes that the selected acknowledgement/persistence contract requires to survive",
+        "zero_means": "the independently recovered bytes satisfy that obligation"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "H13",
+      "component_id": "stack.h13",
+      "version": "0.1.0",
+      "name": "Block storage and NVMe",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://nvmexpress.org/specifications/",
+          "revision_status": "NVMe catalog identifies 2.4 set dated 2026-08-04; ratified archived Base 2.3 also available; fio docs 3.42",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://nvmexpress.org/nvm-express-specification-archives/",
+          "revision_status": "NVMe catalog identifies 2.4 set dated 2026-08-04; ratified archived Base 2.3 also available; fio docs 3.42",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://fio.readthedocs.io/en/latest/fio_doc.html",
+          "revision_status": "NVMe catalog identifies 2.4 set dated 2026-08-04; ratified archived Base 2.3 also available; fio docs 3.42",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_hardware.csv",
+        "sha256": "a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426",
+        "row": 14
+      },
+      "native_contract": "Selected NVMe Base plus command-set and transport specifications; block-layer contract",
+      "state_description": "Outstanding commands; queue depths; logical blocks; volatile/durable caches; device errors",
+      "boundary_description": "Submit/completion queues; read/write/flush/discard; block-to-device requests",
+      "reference_plan": "fio workload/results adapter plus block trace correlation",
+      "calibration_plan": "Empirical IOPS/bandwidth/latency with pinned engine; queue depth; direct/buffered mode; preconditioning",
+      "validation_plan": "Data verification; flush/error semantics; held-out load curves and tail latency; queue accounting",
+      "limitations": "Catalog reviewed not all normative chapters; base/transport/command revisions differ; fio is not a filesystem crash oracle",
+      "scope": {
+        "implemented_capability": "bounded-campaign-participant",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "fio",
+        "required_tools": [
+          "fio"
+        ],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/H13_command_error.gnn.md",
+      "inference_query": {
+        "layer_id": "H13",
+        "observable": "command_error",
+        "model": "queries/H13_command_error.gnn.md",
+        "sidecar": "queries/H13_command_error.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "the selected command completion reports a named error status",
+        "zero_means": "the matching command completion reports success"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "H14",
+      "component_id": "stack.h14",
+      "version": "0.1.0",
+      "name": "Kernel assurance and security boundary",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://sel4.org/Research/pdfs/comprehensive-formal-verification-os-microkernel.pdf",
+          "revision_status": "Klein et al. ACM TOCS 2014; target proof configurations must be separately checked",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://docs.sel4.systems/projects/sel4/frequently-asked-questions",
+          "revision_status": "Klein et al. ACM TOCS 2014; target proof configurations must be separately checked",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_hardware.csv",
+        "sha256": "a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426",
+        "row": 15
+      },
+      "native_contract": "Selected kernel security policy with explicit trusted computing base and proof assumptions",
+      "state_description": "Protection domains; authority; object ownership; trusted state",
+      "boundary_description": "Capability/permission checks; IPC; isolation; trusted-kernel transitions",
+      "reference_plan": "Proof/contract evidence adapter distinct from statistical model fit",
+      "calibration_plan": "seL4 verification scholarship as methodological reference; target-specific access-control tests",
+      "validation_plan": "Proved/refined property or bounded tested property labeled separately; assumptions tracked",
+      "limitations": "seL4 results do not transfer to Linux or GNN; proof scope does not automatically include drivers, hardware, timing, or application correctness",
+      "scope": {
+        "implemented_capability": "native-observation-bridge",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "permissions",
+        "required_tools": [],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/H14_policy_false_accept.gnn.md",
+      "inference_query": {
+        "layer_id": "H14",
+        "observable": "policy_false_accept",
+        "model": "queries/H14_policy_false_accept.gnn.md",
+        "sidecar": "queries/H14_policy_false_accept.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "the target grants the unauthorized request",
+        "zero_means": "the target refuses the unauthorized request"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "S01",
+      "component_id": "stack.s01",
+      "version": "0.1.0",
+      "name": "Compiler and language semantics",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://users.cs.utah.edu/~regehr/papers/pldi11-preprint.pdf",
+          "revision_status": "Csmith PLDI 2011 paper; LLVM/Alive2 commit and target triple must be pinned before use",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://llvm.org/docs/LangRef.html",
+          "revision_status": "Csmith PLDI 2011 paper; LLVM/Alive2 commit and target triple must be pinned before use",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://github.com/AliveToolkit/alive2",
+          "revision_status": "Csmith PLDI 2011 paper; LLVM/Alive2 commit and target triple must be pinned before use",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://compcert.org/",
+          "revision_status": "Csmith PLDI 2011 paper; LLVM/Alive2 commit and target triple must be pinned before use",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_software.csv",
+        "sha256": "b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9",
+        "row": 2
+      },
+      "native_contract": "Selected language edition and target ABI; LLVM LangRef is an LLVM contract, not the C language standard",
+      "state_description": "Values; objects; control flow; memory; exceptions; undefined/poison behavior",
+      "boundary_description": "Source AST; typed IR; object code; ABI calls",
+      "reference_plan": "Preserve bit-vector and memory semantics in native evaluator; expose transition and observation maps to GNN",
+      "calibration_plan": "Compile time; binary size; workload-conditioned runtime on pinned CPU and optimization flags",
+      "validation_plan": "Differential execution plus selected transformation refinement; unsupported constructs rejected",
+      "limitations": "Compiler agreement is not proof; bounded validation cannot certify arbitrary loops; CompCert proof covers its stated compiler semantics and assumptions, not the whole stack",
+      "scope": {
+        "implemented_capability": "native-observation-bridge",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "compiler",
+        "required_tools": [
+          "clang"
+        ],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/S01_compiler_divergence.gnn.md",
+      "inference_query": {
+        "layer_id": "S01",
+        "observable": "compiler_divergence",
+        "model": "queries/S01_compiler_divergence.gnn.md",
+        "sidecar": "queries/S01_compiler_divergence.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "the selected program observables disagree with the independent reference",
+        "zero_means": "the declared observables agree"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "S02",
+      "component_id": "stack.s02",
+      "version": "0.1.0",
+      "name": "Managed runtime; GC; JIT",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://docs.oracle.com/javase/specs/jvms/se25/html/",
+          "revision_status": "JVM SE25 edition dated 2025-07-29; DaCapo 23.11-MR2 artifact; runtime build and collector flags unresolved",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://www.dacapobench.org/",
+          "revision_status": "JVM SE25 edition dated 2025-07-29; DaCapo 23.11-MR2 artifact; runtime build and collector flags unresolved",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://zenodo.org/records/14717394",
+          "revision_status": "JVM SE25 edition dated 2025-07-29; DaCapo 23.11-MR2 artifact; runtime build and collector flags unresolved",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_software.csv",
+        "sha256": "b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9",
+        "row": 3
+      },
+      "native_contract": "JVM SE25 bytecode contract; implementation-specific collector/JIT behavior separately",
+      "state_description": "Heap graph; roots; threads; monitors; compilation tiers; collector phase",
+      "boundary_description": "Bytecode; allocation; method calls; safepoints; native FFI",
+      "reference_plan": "Bytecode events and heap/GC summaries with explicit lossy projection; retain native runtime for exact execution",
+      "calibration_plan": "Warmup; GC pause tails; allocation; live heap; compilation overhead; heap-size and collector sensitivity",
+      "validation_plan": "Bytecode/exception behavior separate from GC/JIT performance; repeat independent VM processes",
+      "limitations": "JVM does not specify a unique GC algorithm; steady-state-only results omit startup; other languages require separate modules",
+      "scope": {
+        "implemented_capability": "native-observation-bridge",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "jvm",
+        "required_tools": [
+          "java",
+          "javac"
+        ],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/S02_gc_deadline_exceedance.gnn.md",
+      "inference_query": {
+        "layer_id": "S02",
+        "observable": "gc_deadline_exceedance",
+        "model": "queries/S02_gc_deadline_exceedance.gnn.md",
+        "sidecar": "queries/S02_gc_deadline_exceedance.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "the measured pause exceeds its prespecified deadline",
+        "zero_means": "the measured pause is at or below that deadline"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "S03",
+      "component_id": "stack.s03",
+      "version": "0.1.0",
+      "name": "Portable execution; WebAssembly",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://webassembly.github.io/spec/core/",
+          "revision_status": "Core live specification reports WebAssembly 3.0 dated 2026-10-13; immutable spec and engine revision still required",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_software.csv",
+        "sha256": "b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9",
+        "row": 4
+      },
+      "native_contract": "WebAssembly Core semantics plus separately chosen host/WASI contracts",
+      "state_description": "Stack; store; tables; memories; module instances",
+      "boundary_description": "Module imports/exports; linear memory; traps; host calls",
+      "reference_plan": "Native typed execution adapter with explicit host-call boundary",
+      "calibration_plan": "Startup; compilation; memory growth; execution distributions",
+      "validation_plan": "Validation/type checks; instruction/trap behavior; host-resource checks",
+      "limitations": "Core alone does not define browser/OS capabilities; host I/O and engine optimization are separate",
+      "scope": {
+        "implemented_capability": "native-observation-bridge",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "wasm",
+        "required_tools": [
+          "wasmtime"
+        ],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/S03_wasm_trap.gnn.md",
+      "inference_query": {
+        "layer_id": "S03",
+        "observable": "wasm_trap",
+        "model": "queries/S03_wasm_trap.gnn.md",
+        "sidecar": "queries/S03_wasm_trap.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "the call traps in the selected native trap class",
+        "zero_means": "the call completes successfully without that trap"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "S04",
+      "component_id": "stack.s04",
+      "version": "0.1.0",
+      "name": "Network physical and link",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://standards.ieee.org/ieee/802.3/10422/",
+          "revision_status": "IEEE 802.3-2022 landing page verified; ns-3 model/release and Wi-Fi clauses unpinned",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://www.nsnam.org/docs/models/html/wifi.html",
+          "revision_status": "IEEE 802.3-2022 landing page verified; ns-3 model/release and Wi-Fi clauses unpinned",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_software.csv",
+        "sha256": "b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9",
+        "row": 5
+      },
+      "native_contract": "IEEE 802.3-2022 Ethernet; chosen Wi-Fi edition/amendments require additional normative audit",
+      "state_description": "MAC queues; retry counters; link state; channel condition",
+      "boundary_description": "Frames; transmit/receive completion; link status; PHY observations",
+      "reference_plan": "Frame/event adapter; optional distinct PHY stochastic model; do not collapse RF into packet delay silently",
+      "calibration_plan": "Frame loss; airtime; retry rate; queueing; measured channel/BER where relevant",
+      "validation_plan": "Frame structure/MAC rules separate from physical-fidelity checks",
+      "limitations": "Full IEEE text may require access; optical/electrical transceivers, Wi-Fi PHY and radio propagation not exhaustively audited",
+      "scope": {
+        "implemented_capability": "native-observation-bridge",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "link",
+        "required_tools": [
+          "pkg-config",
+          "clang++"
+        ],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/S04_frame_loss.gnn.md",
+      "inference_query": {
+        "layer_id": "S04",
+        "observable": "frame_loss",
+        "model": "queries/S04_frame_loss.gnn.md",
+        "sidecar": "queries/S04_frame_loss.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "no matching accepted frame arrives within a prespecified observation deadline",
+        "zero_means": "the exact matching frame is received within that deadline"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "S05",
+      "component_id": "stack.s05",
+      "version": "0.1.0",
+      "name": "Internet; forwarding; routing",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc8200.html",
+          "revision_status": "RFC8200 (2017); RFC4271 (2006) not an exhaustive current BGP profile; implementation/release unresolved",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc4271.html",
+          "revision_status": "RFC8200 (2017); RFC4271 (2006) not an exhaustive current BGP profile; implementation/release unresolved",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://github.com/RIPE-NCC/ripe-atlas-tools",
+          "revision_status": "RFC8200 (2017); RFC4271 (2006) not an exhaustive current BGP profile; implementation/release unresolved",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://mawi.wide.ad.jp/mawi/",
+          "revision_status": "RFC8200 (2017); RFC4271 (2006) not an exhaustive current BGP profile; implementation/release unresolved",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_software.csv",
+        "sha256": "b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9",
+        "row": 6
+      },
+      "native_contract": "IPv6 RFC8200; BGP4 RFC4271 plus relevant updates; IPv4 and ICMP/ARP/NDP need separate profiles",
+      "state_description": "FIB/RIB; neighbors; TTL/hop limit; fragment reassembly; BGP session state",
+      "boundary_description": "IP datagrams; route updates; next-hop lookup; ICMP/control events",
+      "reference_plan": "Packet/route transition adapter with address-family and control/data-plane distinction",
+      "calibration_plan": "Path RTT/loss; convergence; reachability; queueing conditional on topology",
+      "validation_plan": "Packet and route invariants; route-policy tests; measured path comparison",
+      "limitations": "BGP policy and updates matter; monitor vantage points and anonymization bias data; Route Views retrieval unavailable in this pass",
+      "scope": {
+        "implemented_capability": "native-observation-bridge",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "routing",
+        "required_tools": [
+          "/usr/lib/frr/bgpd",
+          "vtysh"
+        ],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/S05_route_unreachability.gnn.md",
+      "inference_query": {
+        "layer_id": "S05",
+        "observable": "route_unreachability",
+        "model": "queries/S05_route_unreachability.gnn.md",
+        "sidecar": "queries/S05_route_unreachability.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "the declared destination is unreachable under the explicit error/deadline rule",
+        "zero_means": "the declared destination is reached according to the selected check"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "S06",
+      "component_id": "stack.s06",
+      "version": "0.1.0",
+      "name": "TCP and UDP transport",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+          "revision_status": "RFC9293 (2022); RFC768 (1980); pin kernel, congestion algorithm, NIC/offload configuration",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc768.html",
+          "revision_status": "RFC9293 (2022); RFC768 (1980); pin kernel, congestion algorithm, NIC/offload configuration",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://github.com/google/packetdrill",
+          "revision_status": "RFC9293 (2022); RFC768 (1980); pin kernel, congestion algorithm, NIC/offload configuration",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://www.nsnam.org/docs/models/html/tcp.html",
+          "revision_status": "RFC9293 (2022); RFC768 (1980); pin kernel, congestion algorithm, NIC/offload configuration",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://mawi.wide.ad.jp/mawi/",
+          "revision_status": "RFC9293 (2022); RFC768 (1980); pin kernel, congestion algorithm, NIC/offload configuration",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_software.csv",
+        "sha256": "b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9",
+        "row": 7
+      },
+      "native_contract": "TCP RFC9293; UDP RFC768 with IP-version-dependent requirements",
+      "state_description": "TCP connection/sequence/window state; retransmission queues; UDP datagrams",
+      "boundary_description": "Socket calls; packets; acknowledgements; timers",
+      "reference_plan": "Socket-to-packet event mapping with explicit clock, offload and buffer semantics",
+      "calibration_plan": "RTT; goodput; retransmissions; buffer occupancy; tails under loss/reordering",
+      "validation_plan": "RFC state and byte-stream assertions independent of congestion-control performance",
+      "limitations": "TCP is not one performance algorithm; UDP does not promise ordered/reliable delivery; passive captures omit application intent",
+      "scope": {
+        "implemented_capability": "bounded-campaign-participant",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "transport",
+        "required_tools": [],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/S06_retransmission.gnn.md",
+      "inference_query": {
+        "layer_id": "S06",
+        "observable": "retransmission",
+        "model": "queries/S06_retransmission.gnn.md",
+        "sidecar": "queries/S06_retransmission.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "at least one retransmission is attributed to that transfer",
+        "zero_means": "the completed transfer has confirmed zero retransmissions"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "S07",
+      "component_id": "stack.s07",
+      "version": "0.1.0",
+      "name": "QUIC transport",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://www.rfc-editor.org/info/rfc9000/",
+          "revision_status": "RFC9000/9001/9002 (2021); implementation, congestion controller and qlog schema must be pinned",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9001.html",
+          "revision_status": "RFC9000/9001/9002 (2021); implementation, congestion controller and qlog schema must be pinned",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9002.html",
+          "revision_status": "RFC9000/9001/9002 (2021); implementation, congestion controller and qlog schema must be pinned",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_software.csv",
+        "sha256": "b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9",
+        "row": 8
+      },
+      "native_contract": "QUIC v1 RFC9000; TLS integration RFC9001; recovery RFC9002",
+      "state_description": "Connection IDs; packet-number spaces; stream flow control; encryption levels; loss recovery",
+      "boundary_description": "UDP packets; QUIC frames; streams; connection migration",
+      "reference_plan": "Version-aware packet/stream adapter retaining cryptographic boundary and migration events",
+      "calibration_plan": "Handshake/resumption; migration; stream stalls; CPU cost; loss recovery",
+      "validation_plan": "Protocol/state validation and interop separate from throughput comparison",
+      "limitations": "RFC9002 exemplary congestion control is not all implementations; encrypted traces limit observability; ns-3 TCP support does not imply QUIC support",
+      "scope": {
+        "implemented_capability": "native-observation-bridge",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "quic",
+        "required_tools": [
+          "openssl",
+          "quiche-client"
+        ],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/S07_quic_stream_failure.gnn.md",
+      "inference_query": {
+        "layer_id": "S07",
+        "observable": "quic_stream_failure",
+        "model": "queries/S07_quic_stream_failure.gnn.md",
+        "sidecar": "queries/S07_quic_stream_failure.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "the stream ends in a selected reset/error or a prespecified stream deadline failure",
+        "zero_means": "the selected stream transfers the expected exact bytes successfully"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "S08",
+      "component_id": "stack.s08",
+      "version": "0.1.0",
+      "name": "Naming and time services",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc1035.html",
+          "revision_status": "RFC1035 (1987) foundational not complete modern DNS; RFC5905 (2010)",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc5905.html",
+          "revision_status": "RFC1035 (1987) foundational not complete modern DNS; RFC5905 (2010)",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://github.com/RIPE-NCC/ripe-atlas-tools",
+          "revision_status": "RFC1035 (1987) foundational not complete modern DNS; RFC5905 (2010)",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_software.csv",
+        "sha256": "b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9",
+        "row": 9
+      },
+      "native_contract": "DNS RFC1035 plus update set; NTPv4 RFC5905 plus chosen security/profile",
+      "state_description": "TTL caches; resolver state; clock offset/drift; stratum",
+      "boundary_description": "DNS queries/responses; cache lookup; time synchronization messages",
+      "reference_plan": "Explicit naming dependency and uncertain clock mapping; preserve monotonic and wall clocks separately",
+      "calibration_plan": "Cache hit latency; resolver retry; offset uncertainty; drift",
+      "validation_plan": "Wire/cache expiry checks; clock-offset bounds; timestamp ordering uncertainty",
+      "limitations": "DNSSEC/DoH/DoT, leap handling and authenticated time require added specifications; timestamps are not causal proof",
+      "scope": {
+        "implemented_capability": "native-observation-bridge",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "dns",
+        "required_tools": [
+          "dig"
+        ],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/S08_dns_cache_hit.gnn.md",
+      "inference_query": {
+        "layer_id": "S08",
+        "observable": "dns_cache_hit",
+        "model": "queries/S08_dns_cache_hit.gnn.md",
+        "sidecar": "queries/S08_dns_cache_hit.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "the selected resolver serves a valid answer from the declared cache under its TTL/negative-cache policy",
+        "zero_means": "the selected resolver performs the verified upstream lookup classified as a miss"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "S09",
+      "component_id": "stack.s09",
+      "version": "0.1.0",
+      "name": "TLS and identity/security",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+          "revision_status": "RFC8446 (2018); RFC9700 (2025); library/policy/trust-store versions unresolved",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9700.html",
+          "revision_status": "RFC8446 (2018); RFC9700 (2025); library/policy/trust-store versions unresolved",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://github.com/google/boringssl",
+          "revision_status": "RFC8446 (2018); RFC9700 (2025); library/policy/trust-store versions unresolved",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://github.com/google/oss-fuzz",
+          "revision_status": "RFC8446 (2018); RFC9700 (2025); library/policy/trust-store versions unresolved",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://samate.nist.gov/SARD/",
+          "revision_status": "RFC8446 (2018); RFC9700 (2025); library/policy/trust-store versions unresolved",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_software.csv",
+        "sha256": "b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9",
+        "row": 10
+      },
+      "native_contract": "TLS1.3 RFC8446; OAuth2 security BCP RFC9700; specific authorization policy",
+      "state_description": "Handshake state; policy; trust roots; key epochs; revocation/cache state",
+      "boundary_description": "Handshake records; certificate verification; authorization request",
+      "reference_plan": "Opaque secret handles and protocol events; no real secrets in reusable evidence datasets",
+      "calibration_plan": "Handshake cost and decision latency; adversarial false accepts/rejects under defined threat model",
+      "validation_plan": "Protocol/security invariants; negative credentials; expiration/replay and isolation tests",
+      "limitations": "Conformance does not prove security; threat model, side channels and access policy must be explicit; model is not enforcement",
+      "scope": {
+        "implemented_capability": "native-observation-bridge",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "tls",
+        "required_tools": [
+          "openssl"
+        ],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/S09_invalid_credential_accept.gnn.md",
+      "inference_query": {
+        "layer_id": "S09",
+        "observable": "invalid_credential_accept",
+        "model": "queries/S09_invalid_credential_accept.gnn.md",
+        "sidecar": "queries/S09_invalid_credential_accept.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "the protected operation succeeds despite the invalid credential",
+        "zero_means": "the target refuses authentication/authorization as declared"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "S10",
+      "component_id": "stack.s10",
+      "version": "0.1.0",
+      "name": "HTTP and service APIs",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+          "revision_status": "OpenAPI 3.1.1 deliberately selected baseline, not claimed latest; service info.version distinct; RFC9110/9113/9114 (2022)",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9113.html",
+          "revision_status": "OpenAPI 3.1.1 deliberately selected baseline, not claimed latest; service info.version distinct; RFC9110/9113/9114 (2022)",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9114.html",
+          "revision_status": "OpenAPI 3.1.1 deliberately selected baseline, not claimed latest; service info.version distinct; RFC9110/9113/9114 (2022)",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://spec.openapis.org/oas/v3.1.1.html",
+          "revision_status": "OpenAPI 3.1.1 deliberately selected baseline, not claimed latest; service info.version distinct; RFC9110/9113/9114 (2022)",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://grpc.io/docs/what-is-grpc/core-concepts/",
+          "revision_status": "OpenAPI 3.1.1 deliberately selected baseline, not claimed latest; service info.version distinct; RFC9110/9113/9114 (2022)",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://github.com/schemathesis/schemathesis",
+          "revision_status": "OpenAPI 3.1.1 deliberately selected baseline, not claimed latest; service info.version distinct; RFC9110/9113/9114 (2022)",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://github.com/delimitrou/DeathStarBench",
+          "revision_status": "OpenAPI 3.1.1 deliberately selected baseline, not claimed latest; service info.version distinct; RFC9110/9113/9114 (2022)",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://github.com/alibaba/clusterdata/tree/master/cluster-trace-microservices-v2021",
+          "revision_status": "OpenAPI 3.1.1 deliberately selected baseline, not claimed latest; service info.version distinct; RFC9110/9113/9114 (2022)",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_software.csv",
+        "sha256": "b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9",
+        "row": 11
+      },
+      "native_contract": "HTTP semantics RFC9110; HTTP2 RFC9113; HTTP3 RFC9114; chosen OpenAPI and gRPC contracts",
+      "state_description": "Sessions; handlers; retries; deadlines; idempotency keys; stream state",
+      "boundary_description": "Methods; URI; headers; response codes; request/response bodies; streaming RPC",
+      "reference_plan": "Schema/type adapter plus application-specific transition contract and side-effect ledger",
+      "calibration_plan": "Offered/achieved rate; latency tails; errors; retries; saturation; generator headroom",
+      "validation_plan": "Schema/wire checks plus application assertions and cancellation/idempotency tests",
+      "limitations": "Schema validity does not determine business behavior; request latency may exclude connection/DNS; trace sampling misses causality",
+      "scope": {
+        "implemented_capability": "bounded-campaign-participant",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "http",
+        "required_tools": [
+          "curl"
+        ],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/S10_api_error.gnn.md",
+      "inference_query": {
+        "layer_id": "S10",
+        "observable": "api_error",
+        "model": "queries/S10_api_error.gnn.md",
+        "sidecar": "queries/S10_api_error.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "the response has the selected error result or violates the independently checked response contract",
+        "zero_means": "the request satisfies its specified successful response contract"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "S11",
+      "component_id": "stack.s11",
+      "version": "0.1.0",
+      "name": "Relational databases; query execution",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://www.postgresql.org/docs/17/transaction-iso.html",
+          "revision_status": "PostgreSQL17 docs; SQLancer commit; chosen TPC spec/generator revision required",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://github.com/sqlancer/sqlancer",
+          "revision_status": "PostgreSQL17 docs; SQLancer commit; chosen TPC spec/generator revision required",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://www.tpc.org/tpcc/",
+          "revision_status": "PostgreSQL17 docs; SQLancer commit; chosen TPC spec/generator revision required",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://www.tpc.org/tpch/",
+          "revision_status": "PostgreSQL17 docs; SQLancer commit; chosen TPC spec/generator revision required",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_software.csv",
+        "sha256": "b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9",
+        "row": 12
+      },
+      "native_contract": "Selected SQL dialect; PostgreSQL17 documented isolation as implementation-specific example",
+      "state_description": "Rows/indexes; MVCC versions; locks; snapshots; buffers; log sequence",
+      "boundary_description": "SQL statements; transactions; query plans; commit/rollback; WAL",
+      "reference_plan": "Transaction/query event and state projection; retain native SQL semantics and durability boundary",
+      "calibration_plan": "Throughput; aborts; plan/runtime distribution; WAL/fsync and cache conditions",
+      "validation_plan": "Query-result oracles; isolation anomaly checks; crash/recovery assertions",
+      "limitations": "SQL dialect differences invalidate naive differential tests; benchmark score not general correctness; storage durability must compose",
+      "scope": {
+        "implemented_capability": "native-observation-bridge",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "postgresql",
+        "required_tools": [
+          "psql",
+          "pg_virtualenv"
+        ],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/S11_transaction_abort.gnn.md",
+      "inference_query": {
+        "layer_id": "S11",
+        "observable": "transaction_abort",
+        "model": "queries/S11_transaction_abort.gnn.md",
+        "sidecar": "queries/S11_transaction_abort.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "the engine reports a selected abort class for that attempt",
+        "zero_means": "the engine reports a verified commit for that attempt"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "S12",
+      "component_id": "stack.s12",
+      "version": "0.1.0",
+      "name": "Key-value storage and caches",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://github.com/brianfrankcooper/YCSB",
+          "revision_status": "YCSB/RocksDB revisions and trace schema unresolved; CILES access/license must be checked per trace",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://www.pdl.cmu.edu/CILES/",
+          "revision_status": "YCSB/RocksDB revisions and trace schema unresolved; CILES access/license must be checked per trace",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://github.com/facebook/rocksdb/wiki/Block-cache-analysis-and-simulation-tools/ebb1d74a2a31693dc1c17dc3f7bba497093b92f8",
+          "revision_status": "YCSB/RocksDB revisions and trace schema unresolved; CILES access/license must be checked per trace",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_software.csv",
+        "sha256": "b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9",
+        "row": 13
+      },
+      "native_contract": "Chosen store API and consistency/durability promises; RocksDB trace semantics implementation-specific",
+      "state_description": "Keys/versions; TTLs; cache admission/eviction; LSM levels; compaction queues",
+      "boundary_description": "Get/put/delete; scan; cache lookup; batch",
+      "reference_plan": "Operation and cache/block trace mapping with explicit lost/internal state",
+      "calibration_plan": "Popularity skew; object/key sizes; miss-ratio curve; compaction stalls; latency tails",
+      "validation_plan": "Returned values, TTL and ordering assertions; held-out locality comparison",
+      "limitations": "Cache trace is not full database history; Zipf alone is not realism; get/put benchmark does not prove transaction isolation",
+      "scope": {
+        "implemented_capability": "native-observation-bridge",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "rocksdb",
+        "required_tools": [
+          "ldb"
+        ],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/S12_cache_hit.gnn.md",
+      "inference_query": {
+        "layer_id": "S12",
+        "observable": "cache_hit",
+        "model": "queries/S12_cache_hit.gnn.md",
+        "sidecar": "queries/S12_cache_hit.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "a valid versioned value is served by the selected cache tier",
+        "zero_means": "an independently observed backing lookup is classified as a cache miss"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "S13",
+      "component_id": "stack.s13",
+      "version": "0.1.0",
+      "name": "Consensus and distributed consistency",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://raft.github.io/raft.pdf",
+          "revision_status": "Ongaro/Ousterhout Raft extended paper 2014; Elle PVLDB14 (2020); exact implementation/config needed",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://github.com/jepsen-io/jepsen",
+          "revision_status": "Ongaro/Ousterhout Raft extended paper 2014; Elle PVLDB14 (2020); exact implementation/config needed",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://vldb.org/pvldb/vol14/p268-alvaro.pdf",
+          "revision_status": "Ongaro/Ousterhout Raft extended paper 2014; Elle PVLDB14 (2020); exact implementation/config needed",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://lamport.azurewebsites.net/pubs/time-clocks.pdf",
+          "revision_status": "Ongaro/Ousterhout Raft extended paper 2014; Elle PVLDB14 (2020); exact implementation/config needed",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_software.csv",
+        "sha256": "b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9",
+        "row": 14
+      },
+      "native_contract": "Selected Raft variant and implementation; explicit consistency model, not generic distributed correctness",
+      "state_description": "Term; leader; persistent log; commit/apply indices; membership; pending operations",
+      "boundary_description": "Proposals; votes; log replication; read/write responses",
+      "reference_plan": "Event histories with happens-before, durability, timeout and fault semantics; native transition oracle",
+      "calibration_plan": "Failover time; availability; commit latency; recovery; workload and fault distribution",
+      "validation_plan": "Linearizability/isolation safety; bounded model checks; liveness only with stated network/fairness assumptions",
+      "limitations": "Raft paper is scholarship/specification basis, not universal consensus standard; crash model is not Byzantine model; finite tests cannot prove liveness",
+      "scope": {
+        "implemented_capability": "native-observation-bridge",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "consensus",
+        "required_tools": [
+          "etcd",
+          "etcdctl"
+        ],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/S13_leader_failover_failure.gnn.md",
+      "inference_query": {
+        "layer_id": "S13",
+        "observable": "leader_failover_failure",
+        "model": "queries/S13_leader_failover_failure.gnn.md",
+        "sidecar": "queries/S13_leader_failover_failure.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "the cluster fails the prespecified leadership/progress contract within its declared recovery deadline",
+        "zero_means": "the selected cluster regains verified leadership and quorum progress within that deadline"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "S14",
+      "component_id": "stack.s14",
+      "version": "0.1.0",
+      "name": "Observability and measurement",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://www.w3.org/TR/trace-context/",
+          "revision_status": "OpenTelemetry landing page observed version 1.61.0; pin SDK/exporter/collector and convention versions independently",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://opentelemetry.io/docs/specs/otel/",
+          "revision_status": "OpenTelemetry landing page observed version 1.61.0; pin SDK/exporter/collector and convention versions independently",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://github.com/alibaba/clusterdata/tree/master/cluster-trace-microservices-v2021",
+          "revision_status": "OpenTelemetry landing page observed version 1.61.0; pin SDK/exporter/collector and convention versions independently",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_software.csv",
+        "sha256": "b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9",
+        "row": 15
+      },
+      "native_contract": "W3C Trace Context; OpenTelemetry signal and semantic-convention contracts",
+      "state_description": "Trace/span IDs; sampling state; clock mappings; collector queues; dropped records",
+      "boundary_description": "Spans; metrics; logs; context propagation; export batches",
+      "reference_plan": "Canonical event envelope preserving source clock, sampling probability, units and loss indicators",
+      "calibration_plan": "Instrumentation overhead; missingness; export delay; cardinality; timestamp uncertainty",
+      "validation_plan": "Propagation and schema conformance; known-event accounting; compare instrumentation on/off",
+      "limitations": "Traces are partial observations; common trace ID not proof of causality; telemetry can leak personal data; metric aggregation discards state",
+      "scope": {
+        "implemented_capability": "native-observation-bridge",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "observability",
+        "required_tools": [],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/S14_known_span_missing.gnn.md",
+      "inference_query": {
+        "layer_id": "S14",
+        "observable": "known_span_missing",
+        "model": "queries/S14_known_span_missing.gnn.md",
+        "sidecar": "queries/S14_known_span_missing.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "the expected span is absent from the independently observed export after the declared drain/deadline",
+        "zero_means": "the expected span is exported exactly once with its declared identity"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "S15",
+      "component_id": "stack.s15",
+      "version": "0.1.0",
+      "name": "Virtual machines and hypervisors",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://www.kernel.org/doc/html/latest/virt/kvm/api.html",
+          "revision_status": "KVM API documentation is live; pin Linux/KVM, hypervisor, firmware, machine type and CPU features",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://github.com/kvm-unit-tests/kvm-unit-tests",
+          "revision_status": "KVM API documentation is live; pin Linux/KVM, hypervisor, firmware, machine type and CPU features",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://github.com/Azure/AzurePublicDataset",
+          "revision_status": "KVM API documentation is live; pin Linux/KVM, hypervisor, firmware, machine type and CPU features",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_software.csv",
+        "sha256": "b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9",
+        "row": 16
+      },
+      "native_contract": "Linux KVM API with capability negotiation plus selected architecture/device standards",
+      "state_description": "Guest registers/memory; vCPU state; host mappings; virtual-device queues",
+      "boundary_description": "KVM ioctls; vCPU run/exits; virtual interrupt/device; migration/checkpoint",
+      "reference_plan": "Guest-visible state adapter and separate host resource/interference model",
+      "calibration_plan": "VM-exit cost; steal/interference; I/O; pause/migration; virtual clock behavior",
+      "validation_plan": "Guest architecture and ioctl/capability tests; isolation and migration consistency tests",
+      "limitations": "VM workload traces cannot calibrate every exit/device; functional emulation not hardware timing; nesting and confidential VMs need added contracts",
+      "scope": {
+        "implemented_capability": "native-observation-bridge",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "virtualization",
+        "required_tools": [
+          "qemu-system-aarch64",
+          "clang"
+        ],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/S15_vm_exit_failure.gnn.md",
+      "inference_query": {
+        "layer_id": "S15",
+        "observable": "vm_exit_failure",
+        "model": "queries/S15_vm_exit_failure.gnn.md",
+        "sidecar": "queries/S15_vm_exit_failure.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "the operation produces a classified unexpected exit, failed handling or guest/VMM failure",
+        "zero_means": "the operation yields the expected handled outcome and verified guest result"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "profile_id": "S16",
+      "component_id": "stack.s16",
+      "version": "0.1.0",
+      "name": "Containers and orchestration",
+      "required": true,
+      "status": "implemented-unqualified",
+      "owner": "Active Computeference maintainers",
+      "native_sources": [
+        {
+          "url": "https://github.com/opencontainers/runtime-spec",
+          "revision_status": "OCI tag and Kubernetes release/API version unresolved; Google trace version3 May2019",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://kubernetes.io/docs/reference/using-api/api-concepts/",
+          "revision_status": "OCI tag and Kubernetes release/API version unresolved; Google trace version3 May2019",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://github.com/kubernetes/perf-tests",
+          "revision_status": "OCI tag and Kubernetes release/API version unresolved; Google trace version3 May2019",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://github.com/google/cluster-data",
+          "revision_status": "OCI tag and Kubernetes release/API version unresolved; Google trace version3 May2019",
+          "clause": "research-gap: exact clause admission pending"
+        },
+        {
+          "url": "https://github.com/Azure/AzurePublicDataset",
+          "revision_status": "OCI tag and Kubernetes release/API version unresolved; Google trace version3 May2019",
+          "clause": "research-gap: exact clause admission pending"
+        }
+      ],
+      "inventory_provenance": {
+        "filename": "gnn_revision_software.csv",
+        "sha256": "b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9",
+        "row": 17
+      },
+      "native_contract": "OCI Runtime Specification and selected Kubernetes API/resource versions; Linux isolation mechanisms separately",
+      "state_description": "Container lifecycle; desired/observed state; resourceVersion; placement; queues; quotas",
+      "boundary_description": "OCI lifecycle; Kubernetes resources; watch/reconcile; scheduling; resource controls",
+      "reference_plan": "Control-plane event and lifecycle adapter; distinguish desired state from realized host state",
+      "calibration_plan": "Scheduling/admission latency; utilization; startup/eviction; API load; interference",
+      "validation_plan": "Lifecycle and watch/version tests; reconciliation invariants; resource/isolation checks",
+      "limitations": "Borg data are not Kubernetes internals; an OCI lifecycle contract is not a security proof; orchestration is not application correctness",
+      "scope": {
+        "implemented_capability": "native-observation-bridge",
+        "fidelity": "bounded-observation-or-reference",
+        "excluded": "All behavior not explicitly exercised by admitted capability; physical hardware qualification unavailable from virtual/emulated observations."
+      },
+      "bridge": {
+        "probe": "orchestration",
+        "required_tools": [
+          "k3s"
+        ],
+        "tool_pin_status": "identity-recorded-at-run; preselected-source-admission-pending",
+        "guest_only": true
+      },
+      "qualification": {
+        "native_conformance": "not-run",
+        "empirical_calibration": "not-run",
+        "composition": "not-run",
+        "formal_proof": "unsupported"
+      },
+      "evidence_requirements": [
+        "pinned native sources and target",
+        "independent reference tests",
+        "held-out calibration where applicable",
+        "prespecified thresholds",
+        "separate composition evidence"
+      ],
+      "acceptance_profile": "entire-stack-v1",
+      "model_ref": "models/queries/S16_reconciliation_failure.gnn.md",
+      "inference_query": {
+        "layer_id": "S16",
+        "observable": "reconciliation_failure",
+        "model": "queries/S16_reconciliation_failure.gnn.md",
+        "sidecar": "queries/S16_reconciliation_failure.stack.yaml",
+        "capability": "beta_bernoulli_rate_inference",
+        "status": "unfitted_research_query",
+        "executable": true,
+        "calibrated": false,
+        "qualified": false,
+        "one_means": "the controller fails to reach the prescribed state within its declared deadline/stability rule",
+        "zero_means": "the controller reaches and maintains that prescribed state for the declared observation window"
+      }
+    }
+  ]
+}

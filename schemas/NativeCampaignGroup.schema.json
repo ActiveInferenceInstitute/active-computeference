@@ -1,0 +1,46 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "group_id": {
+      "title": "Group Id",
+      "type": "string"
+    },
+    "phase": {
+      "enum": [
+        "fit",
+        "validation",
+        "heldout"
+      ],
+      "title": "Phase",
+      "type": "string"
+    },
+    "workload_configuration_sha256": {
+      "title": "Workload Configuration Sha256",
+      "type": "string"
+    },
+    "repetitions": {
+      "maximum": 32,
+      "minimum": 1,
+      "title": "Repetitions",
+      "type": "integer"
+    },
+    "seeds": {
+      "items": {
+        "type": "integer"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Seeds",
+      "type": "array"
+    }
+  },
+  "required": [
+    "group_id",
+    "phase",
+    "workload_configuration_sha256",
+    "repetitions",
+    "seeds"
+  ],
+  "title": "GroupSpec",
+  "type": "object"
+}

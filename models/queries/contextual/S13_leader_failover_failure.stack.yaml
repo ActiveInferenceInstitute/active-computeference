@@ -1,0 +1,111 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S13_leader_failover_failure.gnn.md
+  gnn_sha256: 3d16cc7e2103ff09188471298656287775d41f727f6d860115c9800f9b964920
+  family: beta_bernoulli
+  layer_id: S13
+  model_id: S13_leader_failover_failure_population_v2
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'Executable v2 population refinement of ../S13_leader_failover_failure.gnn.md
+    (SHA-256 4b9b6927bf319f8d686615ba0f6600e8c62d1f5b512e34b64126127b965d78b4). Original
+    documents and historical native observations remain unchanged; no historical batch
+    gains this new prespecification. Normative models remain separate.
+
+
+    One trial: one fresh three-member native etcd cluster epoch beginning at an actual
+    elected-leader SIGKILL and ending at the absolute 15 s deadline or verified new-leader
+    quorum progress.
+
+    Event y=1: a complete admitted observer reaches the absolute deadline without
+    both a distinct consistent elected leader and acknowledged/read-back register
+    progress.
+
+    Event y=0: a distinct consistent elected leader, positive acknowledged write revision
+    and exact read-back on both surviving members are all observed by that same deadline.
+
+
+    Each primary trial owns a fresh three-member process/data set; at least 8 clusters
+    per group. The previous/new leader identities, status polling, actual fault instant
+    and complete write/read receipts are retained. The 15 s bound includes all leader
+    checks, writes and read-back, not only health waiting. Missing instrumentation/pre-fault
+    admission stays missing; an observed deadline failure is a failure. Finite register-history
+    checking is a separate independent oracle; all clusters still share VM/kernel/storage/tool
+    identities.
+
+
+    Uniform independent Beta(1,1) priors are explicit research assumptions, not empirical
+    fits or proof of independence. Context labels are declared in the hash-bound sidecar,
+    and each event carries its exact typed model_context. Per-context minima and calibration
+    thresholds are unchanged; actual stimulus counts increase instead of copying observations.
+    Missing, censored, unsupported and unknown observations remain explicit. Native
+    conformance, calibration and compositions are separately adjudicated. Discrepancies
+    require explicit review before regression adoption. No equation text executes.'
+  native_contract: Selected Raft variant and implementation; explicit consistency
+    model, not generic distributed correctness
+  sources:
+  - https://raft.github.io/raft.pdf
+  - https://github.com/jepsen-io/jepsen
+  - https://vldb.org/pvldb/vol14/p268-alvaro.pdf
+  - https://lamport.azurewebsites.net/pubs/time-clocks.pdf
+  contracts:
+  - binary_observation_leader_failover_failure
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: Each primary trial owns a fresh three-member process/data set;
+      at least 8 clusters per group. The previous/new leader identities, status polling,
+      actual fault instant and complete write/read receipts are retained. The 15 s bound
+      includes all leader checks, writes and read-back, not only health waiting. Missing
+      instrumentation/pre-fault admission stays missing; an observed deadline failure
+      is a failure. Finite register-history checking is a separate independent oracle;
+      all clusters still share VM/kernel/storage/tool identities.
+    trial: one fresh three-member native etcd cluster epoch beginning at an actual
+      elected-leader SIGKILL and ending at the absolute 15 s deadline or verified new-leader
+      quorum progress
+    event_one: a complete admitted observer reaches the absolute deadline without
+      both a distinct consistent elected leader and acknowledged/read-back register
+      progress
+    event_zero: a distinct consistent elected leader, positive acknowledged write
+      revision and exact read-back on both surviving members are all observed by that
+      same deadline
+    retained_observable: failure epoch, leader transition and independently verified
+      post-fault progress
+    discarded_native_state: all replicated state, arbitrary network partitions and
+      complete consensus proof
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_software.csv
+    inventory_sha256: b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - Split-brain/safety violations remain separate discrepancies even if progress later
+    resumes. A single-node service restart is not quorum failover evidence.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - leader_failover_failure
+  - uniform-prior-assumption
+  - unfitted
+  adapter:
+    semantic_adapter: native_network_population_v2
+    comparison_relationship:
+      kind: explicit_population_refinement
+      original_gnn: ../S13_leader_failover_failure.gnn.md
+      original_sha256: 4b9b6927bf319f8d686615ba0f6600e8c62d1f5b512e34b64126127b965d78b4
+      historical_rebinding: false

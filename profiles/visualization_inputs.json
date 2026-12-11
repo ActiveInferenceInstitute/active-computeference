@@ -1,0 +1,38 @@
+{
+  "schema_version": "active-computeference.visual-inputs.v1",
+  "cohort": "Historical phase2 retained evidence; rendering does not validate the expanded phase3 source",
+  "sources": {
+    "readiness": {
+      "path": "output/reports/phase2/readiness/readiness.json",
+      "sha256": "3b15937f9f05b6509ed5e6c1f9ab45e40b6499727aefc80511156091fd950aeb"
+    },
+    "release": {
+      "path": "output/reports/phase2/artifacts.json",
+      "sha256": "c85bc587d0bcd421935e25e93f49df7a7a43bda9e33c449c273030ab4df83c4f"
+    },
+    "capabilities": {
+      "path": "profiles/selected_capabilities.json",
+      "sha256": "39f6c65959416f9d3b3dc43a9a236f5be153ffe3026e38d703c1e0fd7373e421"
+    },
+    "backend": {
+      "path": "reports/native-inference/20261018T005329Z-a64e43c9.json",
+      "sha256": "4e805ffd14fa80fe80a3af58f70735287a81831bf99d2412fb5698f762994f1e"
+    },
+    "h09_campaign": {
+      "path": "reports/trial-calibration/20261018T030824Z-h09-corrected/campaign/receipt.json",
+      "sha256": "981eeea6a48e7b81917973d5918521d75ba0133a77d92c5ac0b0cfd6462391e8"
+    },
+    "h09_figures": {
+      "path": "output/reports/h09-trial-calibration-figures/manifest.json",
+      "sha256": "a873383ab27166a13c9caf71bf069e966b100d7a9cb2d5c27e166e11579ce924"
+    },
+    "h09_groups": {
+      "path": "output/reports/h09-trial-calibration-figures/groups.csv",
+      "sha256": "b436c952718d479ac48d8990c61eb5d86d641066df5e5bd34fa4955f0724d1da"
+    },
+    "profiling_inventory": {
+      "path": "profiles/runtime_profile_inputs.json",
+      "sha256": "1ad3ab4897ec1427254f396e436d156d0f2f6755f5acbdd5bed4cda8ff3d8054"
+    }
+  }
+}

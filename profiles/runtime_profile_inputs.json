@@ -1,0 +1,164 @@
+{
+  "schema_version": "active-computeference.visual-profile-inventory.v1",
+  "receipts": [
+    {
+      "label": "Pilot \u00b7 RV32I",
+      "path": "output/reports/phase3/runtime315/pilot-result.json",
+      "sha256": "02ab031795668079b760658bfbd5be926e795c595940b2358acaa612a368e5cc",
+      "memory_scope_note": "Peak includes receipt/runtime metadata allocation; workload-only memory interpretation unavailable",
+      "memory_comparison_admissible": false
+    },
+    {
+      "label": "Before \u00b7 gnn_compile",
+      "path": "output/reports/phase3/runtime315/campaign-before/gnn_compile.json",
+      "sha256": "07ea955b71840e272b1c6ea6b088c3d99baa7c39b6d9a2b63b5d45fb588a79ba",
+      "memory_scope_note": "Peak includes receipt/runtime metadata allocation; workload-only memory interpretation unavailable",
+      "memory_comparison_admissible": false
+    },
+    {
+      "label": "Before \u00b7 hmm_smoothing",
+      "path": "output/reports/phase3/runtime315/campaign-before/hmm_smoothing.json",
+      "sha256": "bda5bf3bc51e602eae19b494f69cbe5ea8d7a603d684ecbe03cc9b14d13c5e3d",
+      "memory_scope_note": "Peak includes receipt/runtime metadata allocation; workload-only memory interpretation unavailable",
+      "memory_comparison_admissible": false
+    },
+    {
+      "label": "Before \u00b7 rv32i_transition",
+      "path": "output/reports/phase3/runtime315/campaign-before/rv32i_transition.json",
+      "sha256": "72f1d7679d27f52e1ab97abe289c713c15808a3fb85ce77d0173bea98eb5e5ce",
+      "memory_scope_note": "Peak includes receipt/runtime metadata allocation; workload-only memory interpretation unavailable",
+      "memory_comparison_admissible": false
+    },
+    {
+      "label": "Before \u00b7 causal_replay",
+      "path": "output/reports/phase3/runtime315/campaign-before/causal_replay.json",
+      "sha256": "ff62350310f58e259b7f66c75fc11d900b767309a44a5ad3c0a0a1861384529f",
+      "memory_scope_note": "Peak includes receipt/runtime metadata allocation; workload-only memory interpretation unavailable",
+      "memory_comparison_admissible": false
+    },
+    {
+      "label": "After \u00b7 gnn_compile",
+      "path": "output/reports/phase3/runtime315/campaign-after/gnn_compile.json",
+      "sha256": "f53a0808c9cf2c86fd14b380f76029847960278e584ef5d1d7251a12d48937b8"
+    },
+    {
+      "label": "After \u00b7 hmm_smoothing",
+      "path": "output/reports/phase3/runtime315/campaign-after/hmm_smoothing.json",
+      "sha256": "7b586492651705ba09617767a8611013516cb7f73bec904939560fcf92c657bb"
+    },
+    {
+      "label": "After \u00b7 rv32i_transition",
+      "path": "output/reports/phase3/runtime315/campaign-after/rv32i_transition.json",
+      "sha256": "6aa91904d1e7931bfbe6b0b05f9de770704c04d193e15fdc5ef76af33f2e0e1b"
+    },
+    {
+      "label": "After \u00b7 causal_replay",
+      "path": "output/reports/phase3/runtime315/campaign-after/causal_replay.json",
+      "sha256": "203abda8af66c62decbf9858d011d11572752e260208da9da8d9addd96968863",
+      "scope_note": "Nonblocking flamegraph export failed on an invalid captured filename; raw failure retained.",
+      "scope_notes": [
+        "Nonblocking flamegraph export failed on an invalid captured filename; raw failure retained."
+      ]
+    },
+    {
+      "label": "Blocking candidate \u00b7 gnn_compile",
+      "path": "output/reports/phase3/runtime315/campaign-final/gnn_compile.json",
+      "sha256": "7090276ff24b780bb636aee458efe366f1ec3760f5d142993630c2501a4c5b54",
+      "scope_note": "All processes completed; original wall reader admission rejected unavailable source line -1. Original inconclusive status preserved.",
+      "scope_notes": [
+        "All processes completed; original wall reader admission rejected unavailable source line -1. Original inconclusive status preserved."
+      ]
+    },
+    {
+      "label": "Blocking candidate \u00b7 hmm_smoothing",
+      "path": "output/reports/phase3/runtime315/campaign-final/hmm_smoothing.json",
+      "sha256": "db816f0a34271567a2b000ed2dbb8c0171db8e4aee3a79b7f060fa32fec8306e",
+      "scope_note": "All processes completed; original wall reader admission rejected unavailable source line -1. Original inconclusive status preserved.",
+      "scope_notes": [
+        "All processes completed; original wall reader admission rejected unavailable source line -1. Original inconclusive status preserved."
+      ]
+    },
+    {
+      "label": "Blocking candidate \u00b7 rv32i_transition",
+      "path": "output/reports/phase3/runtime315/campaign-final/rv32i_transition.json",
+      "sha256": "d0840ff778f58835950f0561c3ebbcc417e32294693b223a2df527fecc04d78c",
+      "scope_note": "All processes completed; original wall reader admission rejected unavailable source line -1. Original inconclusive status preserved.",
+      "scope_notes": [
+        "All processes completed; original wall reader admission rejected unavailable source line -1. Original inconclusive status preserved."
+      ]
+    },
+    {
+      "label": "Blocking candidate \u00b7 causal_replay",
+      "path": "output/reports/phase3/runtime315/campaign-final/causal_replay.json",
+      "sha256": "6f7ec403a7ceb090fface3ae3f0bed916c6f25fb1c62fd76ff4dc3ef43181c27",
+      "scope_note": "All processes completed; original wall reader admission rejected unavailable source line -1. Original inconclusive status preserved.",
+      "scope_notes": [
+        "All processes completed; original wall reader admission rejected unavailable source line -1. Original inconclusive status preserved."
+      ]
+    },
+    {
+      "label": "Blocking delivery candidate \u00b7 gnn_compile",
+      "path": "output/reports/phase3/runtime315/campaign-delivery/gnn_compile.json",
+      "sha256": "6b10280939f0f3dbf12427dc3a2447bc3a2a41118003dd119e4ca54ce03502a1",
+      "scope_notes": [
+        "All process/probe states were completed, but CPU attribution has zero observed samples and is unavailable. Original states and zero counts are preserved."
+      ]
+    },
+    {
+      "label": "Blocking delivery candidate \u00b7 hmm_smoothing",
+      "path": "output/reports/phase3/runtime315/campaign-delivery/hmm_smoothing.json",
+      "sha256": "b8fcf33e91a8647721a0745742f51636bf6190678c15568ec36e97417b6ce96c",
+      "scope_notes": [
+        "All process/probe states were completed, but CPU attribution has zero observed samples and is unavailable. Original states and zero counts are preserved."
+      ]
+    },
+    {
+      "label": "Blocking delivery candidate \u00b7 rv32i_transition",
+      "path": "output/reports/phase3/runtime315/campaign-delivery/rv32i_transition.json",
+      "sha256": "b2c7066890f6f950f1fffdb4e22b582d01da632eb583f74cd5a923b4cdea2552",
+      "scope_notes": [
+        "All process/probe states were completed, but CPU attribution has zero observed samples and is unavailable. Original states and zero counts are preserved."
+      ]
+    },
+    {
+      "label": "Blocking delivery candidate \u00b7 causal_replay",
+      "path": "output/reports/phase3/runtime315/campaign-delivery/causal_replay.json",
+      "sha256": "f70b89dc7104b4e594f5c88ce2bc0fcaf619c5a40ea21904e54dd62c21e89c45",
+      "scope_notes": [
+        "All process/probe states were completed, but CPU attribution has zero observed samples and is unavailable. Original states and zero counts are preserved."
+      ]
+    },
+    {
+      "label": "Final mixed policy \u00b7 gnn_compile",
+      "path": "output/reports/phase3/runtime315/campaign-mixed/gnn_compile.json",
+      "sha256": "4d1ceb394bf90247b551a84a21d5e78867f88c6bc89cc0fb1f4c54865cdef108",
+      "scope_notes": [
+        "Final mixed policy: CPU attribution uses explicit nonblocking sampling; wall/flamegraph sampling blocks for consistent capture. No fallback or achieved-frequency claim."
+      ]
+    },
+    {
+      "label": "Final mixed policy \u00b7 hmm_smoothing",
+      "path": "output/reports/phase3/runtime315/campaign-mixed/hmm_smoothing.json",
+      "sha256": "5ad822791d8ee08382241b130d5deb797e90d5fc71c7e1a18b5d719c95c95fc1",
+      "scope_notes": [
+        "Final mixed policy: CPU attribution uses explicit nonblocking sampling; wall/flamegraph sampling blocks for consistent capture. No fallback or achieved-frequency claim."
+      ]
+    },
+    {
+      "label": "Final mixed policy \u00b7 rv32i_transition",
+      "path": "output/reports/phase3/runtime315/campaign-mixed/rv32i_transition.json",
+      "sha256": "751260d1e6b01edd864c3296b16572f0081dc2c13ad8973d65a0806f9bac25fa",
+      "scope_notes": [
+        "Final mixed policy: CPU attribution uses explicit nonblocking sampling; wall/flamegraph sampling blocks for consistent capture. No fallback or achieved-frequency claim."
+      ]
+    },
+    {
+      "label": "Final mixed policy \u00b7 causal_replay",
+      "path": "output/reports/phase3/runtime315/campaign-mixed/causal_replay.json",
+      "sha256": "d5e2a87e105cc6c1b68527f93301ade8731064fe0770cc121eb4c36c154d6b8c",
+      "scope_notes": [
+        "Final mixed policy: CPU attribution uses explicit nonblocking sampling; wall/flamegraph sampling blocks for consistent capture. No fallback or achieved-frequency claim."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "composition_id": {
+      "title": "Composition Id",
+      "type": "string"
+    },
+    "instances": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Instances",
+      "type": "object"
+    },
+    "wiring": {
+      "items": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "title": "Wiring",
+      "type": "array"
+    },
+    "shared_resources": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Shared Resources",
+      "type": "object"
+    },
+    "clocks": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Clocks",
+      "type": "object"
+    },
+    "scheduler": {
+      "title": "Scheduler",
+      "type": "string"
+    },
+    "fairness": {
+      "title": "Fairness",
+      "type": "string"
+    },
+    "capacities": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Capacities",
+      "type": "object"
+    },
+    "initial_state": {
+      "additionalProperties": true,
+      "title": "Initial State",
+      "type": "object"
+    },
+    "invariants": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Invariants",
+      "type": "array"
+    },
+    "fault_model": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Fault Model",
+      "type": "array"
+    },
+    "allowed_outcomes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Allowed Outcomes",
+      "type": "array"
+    },
+    "discharged_assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Discharged Assumptions",
+      "type": "array"
+    },
+    "external_assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "External Assumptions",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence",
+      "type": "array"
+    }
+  },
+  "required": [
+    "composition_id",
+    "instances",
+    "wiring",
+    "shared_resources",
+    "clocks",
+    "scheduler",
+    "fairness",
+    "capacities",
+    "initial_state",
+    "invariants",
+    "fault_model",
+    "allowed_outcomes",
+    "discharged_assumptions",
+    "external_assumptions",
+    "evidence"
+  ],
+  "title": "CompositionContract",
+  "type": "object"
+}

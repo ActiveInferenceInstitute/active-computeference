@@ -1,0 +1,36 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S05.gnn.md
+  gnn_sha256: f067d1caf67b3e268f5f35147ce33bb7a0dac434b407cee97b8fc1532c0f483a
+  family: semantic_projection
+  layer_id: S05
+  role: normative
+  status: projection_only
+  executable: false
+  interface: IP datagrams; route updates; next-hop lookup; ICMP/control events
+  state: FIB/RIB; neighbors; TTL/hop limit; fragment reassembly; BGP session state
+  native_contract: IPv6 RFC8200; BGP4 RFC4271 plus relevant updates; IPv4 and ICMP/ARP/NDP
+    need separate profiles
+  adapter: Packet/route transition adapter with address-family and control/data-plane
+    distinction
+  calibration:
+    status: unavailable
+    requirement: Path RTT/loss; convergence; reachability; queueing conditional on
+      topology
+  validation_gate: Packet and route invariants; route-policy tests; measured path
+    comparison
+  sources:
+  - https://www.rfc-editor.org/rfc/rfc8200.html
+  - https://www.rfc-editor.org/rfc/rfc4271.html
+  - https://github.com/RIPE-NCC/ripe-atlas-tools
+  - https://mawi.wide.ad.jp/mawi/
+  limitations:
+  - BGP policy and updates matter; monitor vantage points and anonymization bias data;
+    Route Views retrieval unavailable in this pass
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

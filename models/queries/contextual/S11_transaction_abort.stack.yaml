@@ -1,0 +1,103 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S11_transaction_abort.gnn.md
+  gnn_sha256: 06a6b75a02b8eb36d1f953905768f957611aa72dabca340d016a137d8be71604
+  family: beta_bernoulli
+  layer_id: S11
+  model_id: S11_transaction_abort_population_v2
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'Executable v2 population refinement of ../S11_transaction_abort.gnn.md
+    (SHA-256 7decbef35935a2520fb61c0e731482a53e37e56fe3bfbac7a0a6139cda602c13). Original
+    documents and historical native observations remain unchanged; no historical batch
+    gains this new prespecification. Normative models remain separate.
+
+
+    One trial: one native SERIALIZABLE unique-key transaction attempt observed through
+    terminal COMMIT or ROLLBACK and its native SQLSTATE/command tag.
+
+    Event y=1: the transaction terminally aborts with selected 23505 unique_violation
+    or 40001 serialization_failure.
+
+    Event y=0: the terminal COMMIT succeeds with SQLSTATE 00000 and native COMMIT command
+    tag.
+
+
+    The scalar population is the prespecified randomized duplicate-key versus fresh-key
+    constraint workload on PostgreSQL 16, not the separate overlapping SSI workload.
+    An INSERT success is not a COMMIT receipt; unknown commit outcome remains missing.
+    Each terminal receipt and exact final rows are retained, including pre-commit
+    cause and rollback completion. Post-crash recovery and SSI checks stay separate.
+
+
+    Uniform independent Beta(1,1) priors are explicit research assumptions, not empirical
+    fits or proof of independence. Context labels are declared in the hash-bound sidecar,
+    and each event carries its exact typed model_context. Per-context minima and calibration
+    thresholds are unchanged; actual stimulus counts increase instead of copying observations.
+    Missing, censored, unsupported and unknown observations remain explicit. Native
+    conformance, calibration and compositions are separately adjudicated. Discrepancies
+    require explicit review before regression adoption. No equation text executes.'
+  native_contract: Selected SQL dialect; PostgreSQL17 documented isolation as implementation-specific
+    example
+  sources:
+  - https://www.postgresql.org/docs/17/transaction-iso.html
+  - https://github.com/sqlancer/sqlancer
+  - https://www.tpc.org/tpcc/
+  - https://www.tpc.org/tpch/
+  contracts:
+  - binary_observation_transaction_abort
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: The scalar population is the prespecified randomized duplicate-key
+      versus fresh-key constraint workload on PostgreSQL 16, not the separate overlapping
+      SSI workload. An INSERT success is not a COMMIT receipt; unknown commit outcome
+      remains missing. Each terminal receipt and exact final rows are retained, including
+      pre-commit cause and rollback completion. Post-crash recovery and SSI checks
+      stay separate.
+    trial: one native SERIALIZABLE unique-key transaction attempt observed through
+      terminal COMMIT or ROLLBACK and its native SQLSTATE/command tag
+    event_one: the transaction terminally aborts with selected 23505 unique_violation
+      or 40001 serialization_failure
+    event_zero: the terminal COMMIT succeeds with SQLSTATE 00000 and native COMMIT
+      command tag
+    retained_observable: attempt identity, native commit/abort evidence and selected
+      abort class
+    discarded_native_state: complete query/lock/log state, crash durability and later
+      retry outcome
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_software.csv
+    inventory_sha256: b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - A serialization or constraint abort can be correct behavior. A disconnected or
+    unknown commit is not silently a success or a classified abort.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - transaction_abort
+  - uniform-prior-assumption
+  - unfitted
+  adapter:
+    semantic_adapter: native_network_population_v2
+    comparison_relationship:
+      kind: explicit_population_refinement
+      original_gnn: ../S11_transaction_abort.gnn.md
+      original_sha256: 7decbef35935a2520fb61c0e731482a53e37e56fe3bfbac7a0a6139cda602c13
+      historical_rebinding: false

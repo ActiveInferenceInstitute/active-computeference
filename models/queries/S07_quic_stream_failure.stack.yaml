@@ -1,0 +1,61 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S07_quic_stream_failure.gnn.md
+  gnn_sha256: 60ad3a4c2cd9b69ca37ce5ccc5d13111c9102bfc745d40e7e221d150dae5df7b
+  family: beta_bernoulli
+  layer_id: S07
+  model_id: S07_quic_stream_failure
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'S07 QUIC transport: estimate quic stream failure only from independently
+    supplied, context-bound binary observations. Uniform prior is an explicit research
+    assumption.'
+  native_contract: QUIC v1 RFC9000; TLS integration RFC9001; recovery RFC9002
+  sources:
+  - https://www.rfc-editor.org/info/rfc9000/
+  - https://www.rfc-editor.org/rfc/rfc9001.html
+  - https://www.rfc-editor.org/rfc/rfc9002.html
+  contracts:
+  - binary_observation_quic_stream_failure
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: QUIC/TLS implementations and revisions, session/stream IDs,
+      transport parameters, payload digest and impairment context
+    trial: one admitted QUIC stream operation after its declared session admission
+    event_one: the stream ends in a selected reset/error or a prespecified stream
+      deadline failure
+    event_zero: the selected stream transfers the expected exact bytes successfully
+    retained_observable: stream identity, exact-byte completion and classified stream
+      error
+    discarded_native_state: full congestion/crypto state, other streams and physical
+      network timing
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_software.csv
+    inventory_sha256: b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - Handshake failures are separate from admitted stream outcomes. Absence of an actual
+    QUIC implementation or qlog cannot produce a normal trial.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - quic_stream_failure
+  - uniform-prior-assumption
+  - unfitted

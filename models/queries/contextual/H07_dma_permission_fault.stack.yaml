@@ -1,0 +1,89 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H07_dma_permission_fault.gnn.md
+  gnn_sha256: 318c21370b8f694eae4ed57b658fe180ff247da2cb0d2ba2fd237293379fb909
+  family: contextual_beta_bernoulli
+  layer_id: H07
+  model_id: H07_dma_permission_fault_population_v2
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: One trial is one actual device-to-RAM 64-byte EDU write under the named
+    SMMUv3 mapping epoch. translated-write/read-only-write/revoked-write/remapped-write
+    each has its own parameter. The initial RAM-to-device load is setup and supplies
+    no trial. Per-request command,status,event-producer-before/after,SID,IOVA,epoch
+    and destination bytes are retained. A complete attributed event type 16 or 19 gives 1;
+    no new event with complete matching DMA destination bytes gives 0. Missing/unattributed
+    events remain excluded and fail trace completeness. 64 fresh SMMU executions per
+    phase yield 64 actual writes per context. Epochs within an execution share state;
+    they are not independent observations.
+  native_contract: Architecture interrupt-controller specification; Linux DMA API;
+    bus/device ordering
+  sources:
+  - https://docs.kernel.org/core-api/dma-api-howto.html
+  - https://cdn.kernel.org/doc/html/latest/core-api/wrappers/memory-barriers.html
+  - https://docs.riscv.org/
+  contracts:
+  - binary_observation_dma_permission_fault
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: A complete attributed event type 16 or 19 gives 1; no new event
+      with complete matching DMA destination bytes gives 0. Missing/unattributed events
+      remain excluded and fail trace completeness. 64 fresh SMMU executions per phase
+      yield 64 actual writes per context. Epochs within an execution share state; they
+      are not independent observations.
+    trial: One trial is one actual device-to-RAM 64-byte EDU write under the named
+      SMMUv3 mapping epoch. translated-write/read-only-write/revoked-write/remapped-write
+      each has its own parameter. The initial RAM-to-device load is setup and supplies
+      no trial. Per-request command,status,event-producer-before/after,SID,IOVA,epoch
+      and destination bytes are retained.
+    event_one: an independently attributed DMA translation or permission fault occurs
+    event_zero: the permitted DMA completes without that fault
+    retained_observable: DMA request identity, mapping identity and attributed permission-fault/completion
+      outcome
+    discarded_native_state: physical bus timing, cache-coherency state, unrelated
+      interrupts and unobserved translations
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_hardware.csv
+    inventory_sha256: a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - A virtual descriptor completion or readable interrupt counter cannot establish
+    physical IOMMU permission behavior; unavailable fault instrumentation is missing.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  - Each declared context is independently fitted and evaluated at the original minimum
+    and thresholds; no pooled posterior or synthetic duplicate trial.
+  tags:
+  - layer-query
+  - dma_permission_fault
+  - uniform-prior-assumption
+  - unfitted
+  adapter:
+    semantic_adapter: native_hardware_population_v2
+    comparison_relationship:
+      kind: explicit_population_refinement
+      original_gnn: ../H07_dma_permission_fault.gnn.md
+      original_sha256: 105d16de3dfe0addd82a88c1c09ca9c532dd85af30e876ba6ede60110ee35ca1
+      historical_rebinding: false
+  interface:
+    contexts:
+    - translated-write
+    - read-only-write
+    - revoked-write
+    - remapped-write

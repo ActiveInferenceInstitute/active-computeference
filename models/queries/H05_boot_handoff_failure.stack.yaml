@@ -1,0 +1,62 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H05_boot_handoff_failure.gnn.md
+  gnn_sha256: db1986c3d9d3e2fabf8007f53a8372e9cc693b05e7456fa7377ff925c705d7a4
+  family: beta_bernoulli
+  layer_id: H05
+  model_id: H05_boot_handoff_failure
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'H05 Firmware boot and discovery: estimate boot handoff failure only
+    from independently supplied, context-bound binary observations. Uniform prior
+    is an explicit research assumption.'
+  native_contract: UEFI boot/runtime services; ACPI platform contract; Devicetree
+    format and per-device bindings
+  sources:
+  - https://uefi.org/specifications
+  - https://uefi.org/specs/UEFI/2.11/
+  - https://www.devicetree.org/specifications/
+  contracts:
+  - binary_observation_boot_handoff_failure
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: firmware/image/machine revisions, boot path, memory-map and
+      service lifetime contract, target handoff and permitted faults
+    trial: one fully instrumented reset-to-selected-handoff boot attempt
+    event_one: the named firmware-to-next-stage handoff violates the independently
+      checked contract
+    event_zero: the selected handoff satisfies the declared checks
+    retained_observable: boot attempt identity, handoff checks and explicit success/failure
+      result
+    discarded_native_state: full firmware state, unrelated tables, secure-boot trust
+      chain and later operating-system behavior
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_hardware.csv
+    inventory_sha256: a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - An application boot or GetMemoryMap success alone does not label an OS handoff
+    successful. Missing or censored boot evidence stays explicit.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - boot_handoff_failure
+  - uniform-prior-assumption
+  - unfitted

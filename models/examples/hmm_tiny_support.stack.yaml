@@ -1,0 +1,21 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: hmm_tiny_support.gnn.md
+  gnn_sha256: e6a5c961a3439a9010af4856d170ae46671f8fc25de6d902028441a40c623c7a
+  family: hmm
+  role: normative
+  status: synthetic_reference
+  executable: true
+  calibration:
+    status: not_calibrated
+    source: Constructed mathematical fixture; not measured target evidence
+  contracts:
+  - family_shape
+  - finite_parameters
+  - independent_data_input
+  limitations:
+  - Executable mathematical reference only; does not implement a computing-stack layer.
+  - The empirical candidate is distinct from the normative model; discrepancies require
+    review.
+  - A native runtime may explicitly report unsupported numerical precision; no posterior
+    or backend substitution is permitted.

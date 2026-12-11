@@ -1,0 +1,195 @@
+{
+  "$defs": {
+    "Role": {
+      "additionalProperties": false,
+      "properties": {
+        "role_id": {
+          "title": "Role Id",
+          "type": "string"
+        },
+        "implementation_sha256": {
+          "title": "Implementation Sha256",
+          "type": "string"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "independence_limitations": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Independence Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "role_id",
+        "implementation_sha256",
+        "method",
+        "independence_limitations"
+      ],
+      "title": "Role",
+      "type": "object"
+    },
+    "Value": {
+      "additionalProperties": false,
+      "description": "The existing exact event wire type, including explicit units and widths.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "uint",
+            "sint",
+            "bytes",
+            "bool",
+            "text",
+            "rational"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value"
+        },
+        "width_bits": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width Bits"
+        },
+        "units": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Units"
+        },
+        "address_space": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Address Space"
+        },
+        "endianness": {
+          "anyOf": [
+            {
+              "enum": [
+                "little",
+                "big"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Endianness"
+        }
+      },
+      "required": [
+        "kind",
+        "value"
+      ],
+      "title": "Value",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "query_id": {
+      "title": "Query Id",
+      "type": "string"
+    },
+    "capabilities": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "title": "Capabilities",
+      "type": "array"
+    },
+    "native_clauses": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "title": "Native Clauses",
+      "type": "array"
+    },
+    "observation_name": {
+      "title": "Observation Name",
+      "type": "string"
+    },
+    "value_contract": {
+      "$ref": "#/$defs/Value"
+    },
+    "comparison": {
+      "enum": [
+        "exact",
+        "maximum_absolute_error"
+      ],
+      "title": "Comparison",
+      "type": "string"
+    },
+    "maximum_absolute_error": {
+      "default": "0",
+      "title": "Maximum Absolute Error",
+      "type": "string"
+    },
+    "measurement": {
+      "$ref": "#/$defs/Role"
+    },
+    "reference": {
+      "$ref": "#/$defs/Role"
+    },
+    "model_ref": {
+      "title": "Model Ref",
+      "type": "string"
+    },
+    "model_semantic_sha256": {
+      "title": "Model Semantic Sha256",
+      "type": "string"
+    },
+    "projection_contract_sha256": {
+      "title": "Projection Contract Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "query_id",
+    "capabilities",
+    "native_clauses",
+    "observation_name",
+    "value_contract",
+    "comparison",
+    "measurement",
+    "reference",
+    "model_ref",
+    "model_semantic_sha256",
+    "projection_contract_sha256"
+  ],
+  "title": "QuerySpec",
+  "type": "object"
+}

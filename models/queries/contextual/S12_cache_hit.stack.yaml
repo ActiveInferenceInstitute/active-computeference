@@ -1,0 +1,113 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S12_cache_hit.gnn.md
+  gnn_sha256: 1a5b55efc1174106443b6ba1beaeaf3ae80dcfaedaba0b65fd2be1b53c6a9e7b
+  family: contextual_beta_bernoulli
+  layer_id: S12
+  model_id: S12_cache_hit_population_v2
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'Executable v2 population refinement of ../S12_cache_hit.gnn.md (SHA-256
+    776e783465dcb45eb81f493643d5ea0a2196023132787e4552e92332b3ca9696). Original documents
+    and historical native observations remain unchanged; no historical batch gains
+    this new prespecification. Normative models remain separate.
+
+
+    One trial: one native RocksDB 8.9 Get with successful status and the exact independently
+    submitted version bytes, followed by one unambiguous data-block HIT/MISS counter
+    delta.
+
+    Event y=1: the admitted Get increments BLOCK_CACHE_DATA_HIT by 1 and BLOCK_CACHE_DATA_MISS
+    by0.
+
+    Event y=0: the admitted Get increments BLOCK_CACHE_DATA_HIT by 0 and BLOCK_CACHE_DATA_MISS
+    by1.
+
+
+    Ordered contexts are warm (the same key is actually read immediately before the
+    measured Get) and cold (unreferenced cache entries are explicitly evicted before
+    the measured Get). Each context receives at least 128 actual measured Gets, in
+    a randomized interleaved schedule. Priming/eviction occurs before the counter
+    baseline. Status failure, wrong/stale bytes and ambiguous counters are missing.
+    Only this selected RocksDB data-block cache tier is modeled; native value errors
+    remain conformance discrepancies, not cache hits. YCSB and crash durability are
+    separate.
+
+
+    Uniform independent Beta(1,1) priors are explicit research assumptions, not empirical
+    fits or proof of independence. Context labels are declared in the hash-bound sidecar,
+    and each event carries its exact typed model_context. Per-context minima and calibration
+    thresholds are unchanged; actual stimulus counts increase instead of copying observations.
+    Missing, censored, unsupported and unknown observations remain explicit. Native
+    conformance, calibration and compositions are separately adjudicated. Discrepancies
+    require explicit review before regression adoption. No equation text executes.'
+  native_contract: Chosen store API and consistency/durability promises; RocksDB trace
+    semantics implementation-specific
+  sources:
+  - https://github.com/brianfrankcooper/YCSB
+  - https://www.pdl.cmu.edu/CILES/
+  - https://github.com/facebook/rocksdb/wiki/Block-cache-analysis-and-simulation-tools/ebb1d74a2a31693dc1c17dc3f7bba497093b92f8
+  contracts:
+  - binary_observation_cache_hit
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: Ordered contexts are warm (the same key is actually read immediately
+      before the measured Get) and cold (unreferenced cache entries are explicitly
+      evicted before the measured Get). Each context receives at least 128 actual measured
+      Gets, in a randomized interleaved schedule. Priming/eviction occurs before the
+      counter baseline. Status failure, wrong/stale bytes and ambiguous counters are
+      missing. Only this selected RocksDB data-block cache tier is modeled; native
+      value errors remain conformance discrepancies, not cache hits. YCSB and crash
+      durability are separate.
+    trial: one native RocksDB 8.9 Get with successful status and the exact independently
+      submitted version bytes, followed by one unambiguous data-block HIT/MISS counter
+      delta
+    event_one: the admitted Get increments BLOCK_CACHE_DATA_HIT by 1 and BLOCK_CACHE_DATA_MISS
+      by 0
+    event_zero: the admitted Get increments BLOCK_CACHE_DATA_HIT by 0 and BLOCK_CACHE_DATA_MISS
+      by 1
+    retained_observable: read identity, value-version validity and native cache-hit/miss
+      evidence
+    discarded_native_state: complete cache state, eviction cause and unrelated storage
+      performance
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_software.csv
+    inventory_sha256: b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - A cache hit is a positive event. Stale values are correctness discrepancies and
+    are not excused by high hit rates; latency alone does not prove a hit.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - cache_hit
+  - uniform-prior-assumption
+  - unfitted
+  interface:
+    contexts:
+    - warm
+    - cold
+  adapter:
+    semantic_adapter: native_network_population_v2
+    comparison_relationship:
+      kind: explicit_population_refinement
+      original_gnn: ../S12_cache_hit.gnn.md
+      original_sha256: 776e783465dcb45eb81f493643d5ea0a2196023132787e4552e92332b3ca9696
+      historical_rebinding: false

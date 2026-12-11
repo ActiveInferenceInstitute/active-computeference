@@ -1,0 +1,19 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: lgssm.gnn.md
+  gnn_sha256: 3c778bffb36c492904e3240fdb85ec8faeddae0fe1de6913385fbb682dffdeaa
+  family: lgssm
+  role: normative
+  status: synthetic_reference
+  executable: true
+  calibration:
+    status: not_calibrated
+    source: Constructed mathematical fixture; not measured target evidence
+  contracts:
+  - family_shape
+  - finite_parameters
+  - independent_data_input
+  limitations:
+  - Executable mathematical reference only; does not implement a computing-stack layer.
+  - The empirical candidate is distinct from the normative model; discrepancies require
+    review.

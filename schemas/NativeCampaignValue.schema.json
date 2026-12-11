@@ -1,0 +1,79 @@
+{
+  "additionalProperties": false,
+  "description": "The existing exact event wire type, including explicit units and widths.",
+  "properties": {
+    "kind": {
+      "enum": [
+        "uint",
+        "sint",
+        "bytes",
+        "bool",
+        "text",
+        "rational"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "value": {
+      "title": "Value"
+    },
+    "width_bits": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Width Bits"
+    },
+    "units": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Units"
+    },
+    "address_space": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Address Space"
+    },
+    "endianness": {
+      "anyOf": [
+        {
+          "enum": [
+            "little",
+            "big"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Endianness"
+    }
+  },
+  "required": [
+    "kind",
+    "value"
+  ],
+  "title": "Value",
+  "type": "object"
+}

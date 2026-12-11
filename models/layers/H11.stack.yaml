@@ -1,0 +1,36 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H11.gnn.md
+  gnn_sha256: 5d1de5e16de121324fc61fb3d83d46ee97118a9b0a4a57cbf21904989d3e7d93
+  family: semantic_projection
+  layer_id: H11
+  role: normative
+  status: projection_only
+  executable: false
+  interface: mmap/munmap/mprotect; faults; page-table walks; TLB invalidation
+  state: VMAs; page tables; permissions; physical pages; TLBs; residency; reclaim
+    state
+  native_contract: ISA translation/protection rules plus Linux process-address and
+    page-table implementation
+  adapter: Page-fault and MM event adapter; explicit VA/PA/IOVA and address-space
+    identifiers
+  calibration:
+    status: unavailable
+    requirement: Fault/translation tests; page-fault/reclaim traces; residency and
+      bandwidth observations
+  validation_gate: No access after permission revocation under stated synchronization;
+    correct fault class; alias/COW/TLB tests
+  sources:
+  - https://docs.kernel.org/mm/page_tables.html
+  - https://cdn.kernel.org/doc/html/latest/mm/process_addrs.html
+  - https://docs.riscv.org/
+  limitations:
+  - An address-only trace cannot distinguish processes or reconstruct all translations;
+    swap/NUMA/huge-page policies require profiles
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

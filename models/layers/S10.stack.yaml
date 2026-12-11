@@ -1,0 +1,41 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S10.gnn.md
+  gnn_sha256: 51b9252489a190cfb94113ecc5803d602e9a36549c9c6109b4bc8b38cca8e976
+  family: semantic_projection
+  layer_id: S10
+  role: normative
+  status: projection_only
+  executable: false
+  interface: Methods; URI; headers; response codes; request/response bodies; streaming
+    RPC
+  state: Sessions; handlers; retries; deadlines; idempotency keys; stream state
+  native_contract: HTTP semantics RFC9110; HTTP2 RFC9113; HTTP3 RFC9114; chosen OpenAPI
+    and gRPC contracts
+  adapter: Schema/type adapter plus application-specific transition contract and side-effect
+    ledger
+  calibration:
+    status: unavailable
+    requirement: Offered/achieved rate; latency tails; errors; retries; saturation;
+      generator headroom
+  validation_gate: Schema/wire checks plus application assertions and cancellation/idempotency
+    tests
+  sources:
+  - https://www.rfc-editor.org/rfc/rfc9110.html
+  - https://www.rfc-editor.org/rfc/rfc9113.html
+  - https://www.rfc-editor.org/rfc/rfc9114.html
+  - https://spec.openapis.org/oas/v3.1.1.html
+  - https://grpc.io/docs/what-is-grpc/core-concepts/
+  - https://github.com/schemathesis/schemathesis
+  - https://github.com/delimitrou/DeathStarBench
+  - https://github.com/alibaba/clusterdata/tree/master/cluster-trace-microservices-v2021
+  limitations:
+  - Schema validity does not determine business behavior; request latency may exclude
+    connection/DNS; trace sampling misses causality
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

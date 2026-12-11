@@ -1,0 +1,6 @@
+{
+  "jobs": 1,
+  "manifest_sha256": "ad5775dd633282899789797b4a541f54e9483f1675e41ea12166563f54023413",
+  "recipe_sha256": "8d47542c4a027bca95053c4979b8da91e811d703e67c6bc57f95a868d6367927",
+  "schema_version": "active-computeference.network-build-admission.v1"
+}

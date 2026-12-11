@@ -1,0 +1,33 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "decimal": {
+      "maxLength": 1235,
+      "title": "Decimal",
+      "type": "string"
+    },
+    "width": {
+      "maximum": 4096,
+      "minimum": 1,
+      "title": "Width",
+      "type": "integer"
+    },
+    "signed": {
+      "default": false,
+      "title": "Signed",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "decimal",
+    "width"
+  ],
+  "title": "ExactInteger",
+  "type": "object"
+}

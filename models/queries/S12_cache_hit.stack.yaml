@@ -1,0 +1,62 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S12_cache_hit.gnn.md
+  gnn_sha256: 776e783465dcb45eb81f493643d5ea0a2196023132787e4552e92332b3ca9696
+  family: beta_bernoulli
+  layer_id: S12
+  model_id: S12_cache_hit
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'S12 Key-value storage and caches: estimate cache hit only from independently
+    supplied, context-bound binary observations. Uniform prior is an explicit research
+    assumption.'
+  native_contract: Chosen store API and consistency/durability promises; RocksDB trace
+    semantics implementation-specific
+  sources:
+  - https://github.com/brianfrankcooper/YCSB
+  - https://www.pdl.cmu.edu/CILES/
+  - https://github.com/facebook/rocksdb/wiki/Block-cache-analysis-and-simulation-tools/ebb1d74a2a31693dc1c17dc3f7bba497093b92f8
+  contracts:
+  - binary_observation_cache_hit
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: cache/database revision and tier, key/version/TTL, invalidation
+      policy, workload and instrumentation
+    trial: one key read at an explicitly named key-value cache tier
+    event_one: a valid versioned value is served by the selected cache tier
+    event_zero: an independently observed backing lookup is classified as a cache
+      miss
+    retained_observable: read identity, value-version validity and native cache-hit/miss
+      evidence
+    discarded_native_state: complete cache state, eviction cause and unrelated storage
+      performance
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_software.csv
+    inventory_sha256: b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - A cache hit is a positive event. Stale values are correctness discrepancies and
+    are not excused by high hit rates; latency alone does not prove a hit.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - cache_hit
+  - uniform-prior-assumption
+  - unfitted

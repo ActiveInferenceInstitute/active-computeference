@@ -1,0 +1,200 @@
+{
+  "$defs": {
+    "NormativeEmpiricalRelation": {
+      "additionalProperties": false,
+      "description": "A scoped comparison agreement; it never equates observation and specification.",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "normative_empirical_comparison",
+          "default": "normative_empirical_comparison",
+          "title": "Kind",
+          "type": "string"
+        },
+        "normative_model_sha256": {
+          "title": "Normative Model Sha256",
+          "type": "string"
+        },
+        "empirical_model_sha256": {
+          "title": "Empirical Model Sha256",
+          "type": "string"
+        },
+        "observation_contract": {
+          "minLength": 1,
+          "title": "Observation Contract",
+          "type": "string"
+        },
+        "comparison_method": {
+          "minLength": 1,
+          "title": "Comparison Method",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "normative_model_sha256",
+        "empirical_model_sha256",
+        "observation_contract",
+        "comparison_method",
+        "limitations"
+      ],
+      "title": "NormativeEmpiricalRelation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "profile_id": {
+      "title": "Profile Id",
+      "type": "string"
+    },
+    "target": {
+      "title": "Target",
+      "type": "string"
+    },
+    "target_kind": {
+      "enum": [
+        "virtual",
+        "emulated"
+      ],
+      "title": "Target Kind",
+      "type": "string"
+    },
+    "profile_sha256": {
+      "title": "Profile Sha256",
+      "type": "string"
+    },
+    "model_sha256": {
+      "title": "Model Sha256",
+      "type": "string"
+    },
+    "normative_model_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Normative Model Ref"
+    },
+    "empirical_model_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Empirical Model Ref"
+    },
+    "empirical_model_sha256": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Empirical Model Sha256"
+    },
+    "comparison_relation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NormativeEmpiricalRelation"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "adapter_sha256": {
+      "title": "Adapter Sha256",
+      "type": "string"
+    },
+    "native_lock_sha256": {
+      "title": "Native Lock Sha256",
+      "type": "string"
+    },
+    "configuration_sha256": {
+      "title": "Configuration Sha256",
+      "type": "string"
+    },
+    "native_clauses": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Native Clauses",
+      "type": "array"
+    },
+    "oracle": {
+      "minLength": 1,
+      "title": "Oracle",
+      "type": "string"
+    },
+    "measurement": {
+      "minLength": 1,
+      "title": "Measurement",
+      "type": "string"
+    },
+    "calibration_protocol": {
+      "title": "Calibration Protocol",
+      "type": "string"
+    },
+    "reference_protocol": {
+      "title": "Reference Protocol",
+      "type": "string"
+    },
+    "claims": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Claims",
+      "type": "object"
+    }
+  },
+  "required": [
+    "profile_id",
+    "target",
+    "target_kind",
+    "profile_sha256",
+    "model_sha256",
+    "adapter_sha256",
+    "native_lock_sha256",
+    "configuration_sha256",
+    "native_clauses",
+    "oracle",
+    "measurement",
+    "calibration_protocol",
+    "reference_protocol",
+    "claims"
+  ],
+  "title": "ProfileAdmission",
+  "type": "object"
+}

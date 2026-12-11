@@ -1,0 +1,62 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H01_trap_frequency.gnn.md
+  gnn_sha256: 2f089226a546f0f7efb076978e4d3a419546ab21cfbb137af82b8597af22b483
+  family: beta_bernoulli
+  layer_id: H01
+  model_id: H01_trap_frequency
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'H01 ISA and assembly: estimate trap frequency only from independently
+    supplied, context-bound binary observations. Uniform prior is an explicit research
+    assumption.'
+  native_contract: Selected ISA base and exact extension set; bit-vector semantics;
+    defined/unspecified behavior
+  sources:
+  - https://docs.riscv.org/
+  - https://github.com/riscv/sail-riscv
+  - https://github.com/chipsalliance/riscv-dv
+  contracts:
+  - binary_observation_trap_frequency
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: ISA revision/extensions, privilege, exact instruction bytes,
+      initial state and permitted fault injection
+    trial: one attempted instruction in a pinned ISA/profile and initial architectural
+      state
+    event_one: the native architectural attempt reports a precise trap in the declared
+      class
+    event_zero: the attempt retires without that trap
+    retained_observable: instruction identity, trap class and completed-attempt outcome
+    discarded_native_state: register/memory detail beyond the independently retained
+      native trace; timing, microarchitecture and multicore ordering
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_hardware.csv
+    inventory_sha256: a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - Unsupported decoding, absent traces and interrupted attempts are missing; trap
+    presence alone is not a defect.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - trap_frequency
+  - uniform-prior-assumption
+  - unfitted

@@ -1,0 +1,32 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H08.gnn.md
+  gnn_sha256: 5078be8347f9e470452450afd927b92776607177ccf40ccf0d3fd0ae887f34e3
+  family: semantic_projection
+  layer_id: H08
+  role: normative
+  status: projection_only
+  executable: false
+  interface: Guest instructions; clocks; virtual devices; external nondeterministic
+    input
+  state: Guest architectural/device state; replay event position
+  native_contract: Selected QEMU machine/device configuration and guest ABI
+  adapter: QEMU trace and record/replay adapter
+  calibration:
+    status: unavailable
+    requirement: Known guest boot/test results; matched hardware or independent emulator
+      where feasible
+  validation_gate: Reproducible guest outcomes with recorded input and complete configuration
+  sources:
+  - https://www.qemu.org/docs/master/devel/tcg-icount.html
+  - https://www.qemu.org/docs/master/system/replay.html
+  limitations:
+  - QEMU instruction counting is explicitly not cycle-accurate; replay support and
+    determinism are configuration-dependent
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

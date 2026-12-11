@@ -1,0 +1,257 @@
+{
+  "schema_version": "1.0.0",
+  "scope_source": "User-approved implementation plan: Executable coverage of all30 profiles and Required composition campaigns",
+  "interpretation": "These are required selected capabilities, not claims of implementation. A narrower successful probe cannot discharge them. Physical hardware qualification remains excluded. Tool-equivalent substitutions require explicit revised scope admission; this matrix does not silently substitute tools.",
+  "profiles": {
+    "H01": [
+      "H01:rv32i-unprivileged",
+      "H01:architectural-state",
+      "H01:alignment-and-traps",
+      "H01:sail-or-spike-differential"
+    ],
+    "H02": [
+      "H02:aarch64-integer",
+      "H02:aarch64-branch",
+      "H02:aarch64-memory",
+      "H02:x86-64-integer",
+      "H02:x86-64-branch",
+      "H02:x86-64-memory",
+      "H02:declared-target-identities"
+    ],
+    "H03": [
+      "H03:pinned-gem5-cpu-configuration",
+      "H03:architectural-correspondence",
+      "H03:scoped-performance-projection"
+    ],
+    "H04": [
+      "H04:gem5-ruby-coherence",
+      "H04:herd-memory-model-litmus",
+      "H04:separate-coherence-ordering-obligations"
+    ],
+    "H05": [
+      "H05:qemu-edk2-boot",
+      "H05:topology",
+      "H05:memory-map",
+      "H05:service-lifetime",
+      "H05:reset"
+    ],
+    "H06": [
+      "H06:virtio-split-queues",
+      "H06:feature-negotiation",
+      "H06:descriptor-ownership",
+      "H06:malformed-requests",
+      "H06:reset"
+    ],
+    "H07": [
+      "H07:virtual-interrupt-delivery",
+      "H07:dma-flow",
+      "H07:address-domains",
+      "H07:iommu-mapping-lifetime",
+      "H07:visibility",
+      "H07:completion-ordering"
+    ],
+    "H08": [
+      "H08:pinned-qemu-machine",
+      "H08:admitted-devices",
+      "H08:recorded-external-inputs",
+      "H08:deterministic-replay"
+    ],
+    "H09": [
+      "H09:named-linux-libc-abi",
+      "H09:ltp-cases",
+      "H09:errno",
+      "H09:signals",
+      "H09:blocking",
+      "H09:descriptors",
+      "H09:process-lifecycle"
+    ],
+    "H10": [
+      "H10:guest-scheduler",
+      "H10:futexes",
+      "H10:timers",
+      "H10:ftrace-observations",
+      "H10:trace-loss-accounting",
+      "H10:workload-conditioned-latency"
+    ],
+    "H11": [
+      "H11:protection",
+      "H11:mapping",
+      "H11:page-faults",
+      "H11:copy-on-write",
+      "H11:aliases",
+      "H11:observable-tlb-revocation"
+    ],
+    "H12": [
+      "H12:disposable-ext4",
+      "H12:namespace-content-checks",
+      "H12:bounded-crash",
+      "H12:recovery"
+    ],
+    "H13": [
+      "H13:virtual-block-nvme",
+      "H13:fio-verification",
+      "H13:queue-accounting",
+      "H13:flush",
+      "H13:error-behavior",
+      "H13:backing-cache-identity"
+    ],
+    "H14": [
+      "H14:linux-capabilities",
+      "H14:namespaces",
+      "H14:access-control-policies",
+      "H14:negative-tests"
+    ],
+    "S01": [
+      "S01:defined-behavior-c-abi",
+      "S01:compiler-differentials",
+      "S01:csmith-stimuli",
+      "S01:bounded-alive2"
+    ],
+    "S02": [
+      "S02:openjdk25",
+      "S02:gc-workloads",
+      "S02:jit-workloads",
+      "S02:fresh-process-repeats",
+      "S02:jfr",
+      "S02:warmup-accounting"
+    ],
+    "S03": [
+      "S03:admitted-core-features",
+      "S03:separate-wasi-host-profile",
+      "S03:official-tests",
+      "S03:trap-checks"
+    ],
+    "S04": [
+      "S04:virtual-ethernet-frames",
+      "S04:queues",
+      "S04:mac-behavior",
+      "S04:separate-ns3-channel-models"
+    ],
+    "S05": [
+      "S05:ipv6-namespaces",
+      "S05:frr-bgp-policy",
+      "S05:forwarding",
+      "S05:convergence"
+    ],
+    "S06": [
+      "S06:named-linux-transport-configuration",
+      "S06:packetdrill",
+      "S06:byte-stream",
+      "S06:loss-reordering",
+      "S06:timer-cases"
+    ],
+    "S07": [
+      "S07:quic-v1-quiche-aioquic-interoperability",
+      "S07:qlog",
+      "S07:migration",
+      "S07:streams",
+      "S07:recovery"
+    ],
+    "S08": [
+      "S08:controlled-dns",
+      "S08:controlled-ntp",
+      "S08:cache-expiry",
+      "S08:retries",
+      "S08:offset-uncertainty",
+      "S08:clock-perturbation"
+    ],
+    "S09": [
+      "S09:tls13-test-pki",
+      "S09:authorization-policy",
+      "S09:expiration",
+      "S09:replay",
+      "S09:negative-credentials"
+    ],
+    "S10": [
+      "S10:http-openapi-contracts",
+      "S10:grpc-contracts",
+      "S10:schemathesis",
+      "S10:k6",
+      "S10:idempotency",
+      "S10:cancellation"
+    ],
+    "S11": [
+      "S11:postgresql-query",
+      "S11:isolation",
+      "S11:independent-result-checks",
+      "S11:independent-history-checks",
+      "S11:crash-recovery"
+    ],
+    "S12": [
+      "S12:rocksdb-operations",
+      "S12:cache",
+      "S12:durability",
+      "S12:ycsb-stimuli",
+      "S12:trace-replay"
+    ],
+    "S13": [
+      "S13:three-member-etcd-raft",
+      "S13:controlled-faults",
+      "S13:independent-history-checking"
+    ],
+    "S14": [
+      "S14:opentelemetry-w3c-propagation",
+      "S14:known-event-accounting",
+      "S14:sampling",
+      "S14:loss",
+      "S14:clocks",
+      "S14:overhead"
+    ],
+    "S15": [
+      "S15:outer-vm-identity",
+      "S15:inner-qemu-kvm",
+      "S15:capability-admission",
+      "S15:guest-state",
+      "S15:migration-checkpoint-scope"
+    ],
+    "S16": [
+      "S16:k3s-containerd-oci-lifecycle",
+      "S16:watches",
+      "S16:reconciliation",
+      "S16:resource-controls",
+      "S16:failure-recovery"
+    ]
+  },
+  "compositions": {
+    "storage": [
+      "storage:runtime",
+      "storage:syscall",
+      "storage:ext4",
+      "storage:block-device",
+      "storage:crash",
+      "storage:recovered-state"
+    ],
+    "request": [
+      "request:naming",
+      "request:tls",
+      "request:service",
+      "request:transport",
+      "request:kernel",
+      "request:virtual-network",
+      "request:correlated-response"
+    ],
+    "dma": [
+      "dma:cpu-memory-ordering",
+      "dma:faults",
+      "dma:privilege",
+      "dma:interrupts",
+      "dma:abi-transfer",
+      "dma:concurrent-dma"
+    ],
+    "boot": [
+      "boot:firmware-topology",
+      "boot:memory-ownership",
+      "boot:os-handoff"
+    ],
+    "retry": [
+      "retry:retries",
+      "retry:backpressure",
+      "retry:cancellation",
+      "retry:reset-races",
+      "retry:gc-pauses",
+      "retry:database-aborts",
+      "retry:contention",
+      "retry:uncertain-clocks"
+    ]
+  }
+}

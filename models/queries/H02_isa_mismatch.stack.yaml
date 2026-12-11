@@ -1,0 +1,60 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H02_isa_mismatch.gnn.md
+  gnn_sha256: 6f9702fa152b219fde894524bd1b72ecaa2884af9366edee9b4a9f53cefbc868
+  family: beta_bernoulli
+  layer_id: H02
+  model_id: H02_isa_mismatch
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'H02 Alternative ISA profiles: estimate isa mismatch only from independently
+    supplied, context-bound binary observations. Uniform prior is an explicit research
+    assumption.'
+  native_contract: Intel SDM or Arm DDI0487 plus implementation-specific feature/errata
+    profile
+  sources:
+  - https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html?wapkw=Manuals
+  - https://developer.arm.com/documentation/ddi0487/latest
+  contracts:
+  - binary_observation_isa_mismatch
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: architecture-specific native manual and feature profile, reference
+      implementation/revision, workload bytes and state/exception comparison map
+    trial: one completed same-architecture program/state comparison against an independent
+      native reference
+    event_one: declared architectural values or exception outcomes disagree
+    event_zero: the declared architectural comparison agrees exactly
+    retained_observable: paired target/reference outcome plus exact mismatch predicate
+    discarded_native_state: architectural state outside the comparison map, microarchitectural
+      effects and any cross-ISA equivalence
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_hardware.csv
+    inventory_sha256: a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - Do not pool x86 and Arm, infer cross-ISA equivalence, or turn unavailable reference
+    outcomes into matches.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - isa_mismatch
+  - uniform-prior-assumption
+  - unfitted

@@ -1,0 +1,115 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S16_reconciliation_failure.gnn.md
+  gnn_sha256: ef868557ad7b64feec5105992bfd8d09780c111085032bccfe46f1c043fda01c
+  family: beta_bernoulli
+  layer_id: S16
+  model_id: S16_reconciliation_failure_population_v2
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'Executable v2 population refinement of ../S16_reconciliation_failure.gnn.md
+    (SHA-256 10eaca706312dcbbe7effebd425100fcf00680d0001b947a584154caf26d3ba6). Original
+    documents and historical native observations remain unchanged; no historical batch
+    gains this new prespecification. Normative models remain separate.
+
+
+    One trial: one admitted actual Deployment template revision/spec-generation change,
+    observed until its 10 s absolute deadline including a 500 ms continuously agreeing
+    observation window.
+
+    Event y=1: a complete admitted observer reaches the deadline without observedGeneration
+    covering the requested generation and fresh ready UID/full desired updated, ready
+    and total replicas maintained for 500 ms.
+
+    Event y=0: the changed desired generation is observed with a fresh correctly labeled
+    ready pod and exactly the desired updated, ready and total replicas maintained 500 ms
+    by the deadline.
+
+
+    At least 6 actual desired-template generation changes occur per fresh control-plane
+    group. Native patch acknowledgment/generation, exact revision labels, complete
+    deployment/pod receipts and stability observation history are retained. A pod
+    deletion with unchanged Deployment generation is a separate failure-recovery experiment
+    and never a desired-state-change trial. Observer gaps/mutation uncertainty remain
+    missing. Stability means repeatedly observed agreement over 500 ms, not proof of
+    unsampled continuous internal state or unbounded convergence.
+
+
+    Uniform independent Beta(1,1) priors are explicit research assumptions, not empirical
+    fits or proof of independence. Context labels are declared in the hash-bound sidecar,
+    and each event carries its exact typed model_context. Per-context minima and calibration
+    thresholds are unchanged; actual stimulus counts increase instead of copying observations.
+    Missing, censored, unsupported and unknown observations remain explicit. Native
+    conformance, calibration and compositions are separately adjudicated. Discrepancies
+    require explicit review before regression adoption. No equation text executes.'
+  native_contract: OCI Runtime Specification and selected Kubernetes API/resource
+    versions; Linux isolation mechanisms separately
+  sources:
+  - https://github.com/opencontainers/runtime-spec
+  - https://kubernetes.io/docs/reference/using-api/api-concepts/
+  - https://github.com/kubernetes/perf-tests
+  - https://github.com/google/cluster-data
+  - https://github.com/Azure/AzurePublicDataset
+  contracts:
+  - binary_observation_reconciliation_failure
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: At least 6 actual desired-template generation changes occur per
+      fresh control-plane group. Native patch acknowledgment/generation, exact revision
+      labels, complete deployment/pod receipts and stability observation history are
+      retained. A pod deletion with unchanged Deployment generation is a separate
+      failure-recovery experiment and never a desired-state-change trial. Observer
+      gaps/mutation uncertainty remain missing. Stability means repeatedly observed
+      agreement over 500 ms, not proof of unsampled continuous internal state or unbounded
+      convergence.
+    trial: one admitted actual Deployment template revision/spec-generation change,
+      observed until its 10 s absolute deadline including a 500 ms continuously agreeing
+      observation window
+    event_one: a complete admitted observer reaches the deadline without observedGeneration
+      covering the requested generation and fresh ready UID/full desired updated,
+      ready and total replicas maintained for 500 ms
+    event_zero: the changed desired generation is observed with a fresh correctly
+      labeled ready pod and exactly the desired updated, ready and total replicas
+      maintained 500 ms by the deadline
+    retained_observable: desired/observed generation identities and independently
+      checked reconciliation result
+    discarded_native_state: complete control-plane/scheduler state, arbitrary production
+      deployments and physical resource isolation
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_software.csv
+    inventory_sha256: b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - Client version discovery or API acceptance is not reconciliation. Missing watch
+    events and unknown readiness stay explicit; the query does not authorize cluster
+    mutation.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - reconciliation_failure
+  - uniform-prior-assumption
+  - unfitted
+  adapter:
+    semantic_adapter: native_network_population_v2
+    comparison_relationship:
+      kind: explicit_population_refinement
+      original_gnn: ../S16_reconciliation_failure.gnn.md
+      original_sha256: 10eaca706312dcbbe7effebd425100fcf00680d0001b947a584154caf26d3ba6
+      historical_rebinding: false

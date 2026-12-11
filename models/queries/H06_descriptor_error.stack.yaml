@@ -1,0 +1,63 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H06_descriptor_error.gnn.md
+  gnn_sha256: f015903073e42ad7b78719ba0efa58fa69908878670e72acbfe4f618453e5d64
+  family: beta_bernoulli
+  layer_id: H06
+  model_id: H06_descriptor_error
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'H06 Devices buses and virtual I/O: estimate descriptor error only
+    from independently supplied, context-bound binary observations. Uniform prior
+    is an explicit research assumption.'
+  native_contract: Selected device datasheet plus bus transport; Virtio feature negotiation
+    and queue rules
+  sources:
+  - https://renode.readthedocs.io/en/latest/execution-tracing/execution-tracing.html
+  - https://docs.oasis-open.org/virtio/virtio/v1.2/cs01/virtio-v1.2-cs01.html
+  - https://pcisig.com/specifications
+  contracts:
+  - binary_observation_descriptor_error
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: device/transport revision, negotiated features, descriptor ownership,
+      queue limits and normal versus injected-malformation context
+    trial: one submitted descriptor operation with a classified completion under a
+      pinned queue contract
+    event_one: completion reports the selected device error or violates its declared
+      descriptor identity/length mapping
+    event_zero: completion has the expected identity/length and success status
+    retained_observable: descriptor/completion correlation, length and selected error
+      predicate
+    discarded_native_state: full device internal state, electrical/link fidelity and
+      unrelated queues
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_hardware.csv
+    inventory_sha256: a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - Normal and deliberately malformed requests require separate contexts. A missing
+    completion is censored unless a timeout failure rule was prespecified.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - descriptor_error
+  - uniform-prior-assumption
+  - unfitted

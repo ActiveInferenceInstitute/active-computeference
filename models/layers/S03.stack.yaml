@@ -1,0 +1,30 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S03.gnn.md
+  gnn_sha256: 1e3f25e4de6822b86e80c05ed44c55844fec91e7253a73fe85dd5d0a8335d25a
+  family: semantic_projection
+  layer_id: S03
+  role: normative
+  status: projection_only
+  executable: false
+  interface: Module imports/exports; linear memory; traps; host calls
+  state: Stack; store; tables; memories; module instances
+  native_contract: WebAssembly Core semantics plus separately chosen host/WASI contracts
+  adapter: Native typed execution adapter with explicit host-call boundary
+  calibration:
+    status: unavailable
+    requirement: Startup; compilation; memory growth; execution distributions
+  validation_gate: Validation/type checks; instruction/trap behavior; host-resource
+    checks
+  sources:
+  - https://webassembly.github.io/spec/core/
+  limitations:
+  - Core alone does not define browser/OS capabilities; host I/O and engine optimization
+    are separate
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

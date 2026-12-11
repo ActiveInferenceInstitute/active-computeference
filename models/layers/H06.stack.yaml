@@ -1,0 +1,35 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H06.gnn.md
+  gnn_sha256: 63d2300df0fa367737f0118b40771170ef5997cdcb82fff8a11e0e6753688d1d
+  family: semantic_projection
+  layer_id: H06
+  role: normative
+  status: projection_only
+  executable: false
+  interface: MMIO/PIO; configuration space; queue descriptors; notifications; completions
+  state: Device registers; queue ownership; negotiated features; reset/error state
+  native_contract: Selected device datasheet plus bus transport; Virtio feature negotiation
+    and queue rules
+  adapter: Renode register/peripheral adapter or QEMU device adapter; typed request/completion
+    records
+  calibration:
+    status: unavailable
+    requirement: Physical MMIO/interrupt traces; driver regression tests; emulator
+      differential checks
+  validation_gate: Register side effects; reset values; queue bounds; completion matching;
+    backpressure; malformed requests
+  sources:
+  - https://renode.readthedocs.io/en/latest/execution-tracing/execution-tracing.html
+  - https://docs.oasis-open.org/virtio/virtio/v1.2/cs01/virtio-v1.2-cs01.html
+  - https://pcisig.com/specifications
+  limitations:
+  - A functional virtual bus is not electrical/link-layer fidelity; full PCIe standards
+    were not inspected
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

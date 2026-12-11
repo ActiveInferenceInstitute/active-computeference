@@ -1,0 +1,539 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "Exact collector fields for independent pre-collection protocol admission; this file grants no qualification.",
+  "measurement_implementation": "src/active_computeference/native/os_runtime/collector.py",
+  "independent_oracle_implementations": [
+    "src/active_computeference/native/os_runtime/contracts.py",
+    "src/active_computeference/native/os_runtime/languages.py",
+    "src/active_computeference/native/os_runtime/official_wasm.py",
+    "src/active_computeference/native/os_runtime/storage.py"
+  ],
+  "profiles": {
+    "H09": {
+      "observed_fields": [
+        "observations[case_id=badfd-return].value",
+        "observations[case_id=badfd-errno].value",
+        "additional.ltp.cases[].execution",
+        "observations[case_id=signal-interrupt-blocked-read].value"
+      ],
+      "kind": "sint",
+      "width_bits": 64,
+      "units": "Linux ABI return/status codes",
+      "reference": "read(-1) returns -1 and EBADF=9; directed signal interrupts a blocked read with EINTR; unmodified upstream LTP expected results",
+      "projection": "Native errno classification must use signed return first; positive read return does not make residual errno an error",
+      "clause": "POSIX.1-2024 read RETURN VALUE and ERRORS EBADF/EINTR; wait RETURN VALUE; Linux sigaction SA_RESTART",
+      "primary_query_mapping": {
+        "schema_version": "active-computeference.trial-mapping.v1",
+        "mapping_id": "H09-native-query-v4",
+        "profile_id": "H09",
+        "query_description": "H09 native workload-conditioned event query",
+        "native_clause": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/read.html; https://pubs.opengroup.org/onlinepubs/9799919799/functions/wait.html; https://man7.org/linux/man-pages/man2/sigaction.2.html",
+        "event_kind": "H09.native.query",
+        "source": "H09.native-observer",
+        "destination": "H09.gnn-query",
+        "semantics": "syscall_errno_v1",
+        "field": "errno",
+        "value_kind": "uint",
+        "width_bits": 32,
+        "units": "POSIX errno",
+        "address_space": null,
+        "endianness": null,
+        "reference_field": null,
+        "return_field": "return_value",
+        "return_width_bits": 64,
+        "return_units": "bytes",
+        "selected_errnos": [
+          9
+        ],
+        "positive_values": [],
+        "negative_values": [],
+        "allowed_clock_kinds": [
+          "empirical"
+        ],
+        "missing_outcomes": [
+          "missing",
+          "censored"
+        ],
+        "assumptions": [
+          "Independent reference roles and native process semantics remain separate; no probe verdict supplies an event",
+          "Shared runtime, boot and stimulus induce dependence; this bounded model is workload-conditioned and does not certify production incidence"
+        ]
+      },
+      "clauses": [
+        "https://pubs.opengroup.org/onlinepubs/9799919799/functions/read.html",
+        "https://pubs.opengroup.org/onlinepubs/9799919799/functions/wait.html",
+        "https://man7.org/linux/man-pages/man2/sigaction.2.html"
+      ],
+      "target_kind": "virtual"
+    },
+    "H10": {
+      "observed_fields": [
+        "observations[case_id=yield-latency-ns].value",
+        "observations[case_id=futex-timeout-duration-ns].value",
+        "observations[case_id=timerfd-duration-ns].value",
+        "additional.trace.per_cpu",
+        "additional.trace.recorded_loss"
+      ],
+      "kind": "uint",
+      "width_bits": 64,
+      "units": "ns",
+      "reference": "same-clock observed durations; futex mismatch EAGAIN=11 and timeout ETIMEDOUT=110; timerfd returns exact uint64 expiry count; retained ftrace per-CPU overrun/commit-overrun/dropped counters",
+      "projection": "Each fixed sched_yield call supplies one bounded interval; compare to separately prespecified deadline, reject missing/lost clock evidence; no fabricated reference latency or pass-bit rate",
+      "clause": "Linux futex FUTEX_WAIT EAGAIN/ETIMEDOUT; timerfd read uint64 expirations; ftrace per_cpu stats loss counters",
+      "primary_query_mapping": {
+        "schema_version": "active-computeference.trial-mapping.v1",
+        "mapping_id": "H10-native-query-v4",
+        "profile_id": "H10",
+        "query_description": "H10 native workload-conditioned event query",
+        "native_clause": "https://man7.org/linux/man-pages/man2/futex.2.html; https://man7.org/linux/man-pages/man2/timerfd_create.2.html; https://www.kernel.org/doc/html/latest/trace/ftrace.html",
+        "event_kind": "H10.native.query",
+        "source": "H10.native-observer",
+        "destination": "H10.gnn-query",
+        "semantics": "integer_classes_v1",
+        "field": "deadline_exceeded",
+        "value_kind": "uint",
+        "width_bits": 8,
+        "units": "binary deadline exceedance",
+        "address_space": null,
+        "endianness": null,
+        "reference_field": null,
+        "return_field": null,
+        "return_width_bits": null,
+        "return_units": null,
+        "selected_errnos": [],
+        "positive_values": [
+          1
+        ],
+        "negative_values": [
+          0
+        ],
+        "allowed_clock_kinds": [
+          "empirical"
+        ],
+        "missing_outcomes": [
+          "missing",
+          "censored"
+        ],
+        "assumptions": [
+          "Independent reference roles and native process semantics remain separate; no probe verdict supplies an event",
+          "Shared runtime, boot and stimulus induce dependence; this bounded model is workload-conditioned and does not certify production incidence"
+        ]
+      },
+      "clauses": [
+        "https://man7.org/linux/man-pages/man2/futex.2.html",
+        "https://man7.org/linux/man-pages/man2/timerfd_create.2.html",
+        "https://www.kernel.org/doc/html/latest/trace/ftrace.html"
+      ],
+      "target_kind": "emulated"
+    },
+    "H11": {
+      "observed_fields": [
+        "observations[case_id=protection-write-signal].value",
+        "observations[case_id=revoked-read-signal].value",
+        "observations[case_id=minor-fault-delta].value",
+        "observations[case_id=cow-parent-byte].value",
+        "observations[case_id=shared-alias-byte].value"
+      ],
+      "kind": "sint",
+      "width_bits": 64,
+      "units": "Linux child status or byte/fault counts, each separate query",
+      "reference": "Group-specific parent byte49/50/51 and shared-alias byte97/98/99; 128/192/256 fresh page touches, aggregate ru_minflt in its own counter query; denied writes and revoked reads produce SIGSEGV11.",
+      "projection": "Protection-fault observations are causally tied to each child access; aggregate ru_minflt remains a separate counter and cannot label every unrelated access",
+      "clause": "Linux mmap MAP_PRIVATE/MAP_SHARED; mprotect PROT_NONE/PROT_READ SIGSEGV; getrusage ru_minflt",
+      "primary_query_mapping": {
+        "schema_version": "active-computeference.trial-mapping.v1",
+        "mapping_id": "H11-native-query-v4",
+        "profile_id": "H11",
+        "query_description": "H11 native workload-conditioned event query",
+        "native_clause": "https://man7.org/linux/man-pages/man2/mmap.2.html; https://man7.org/linux/man-pages/man2/mprotect.2.html",
+        "event_kind": "H11.native.query",
+        "source": "H11.native-observer",
+        "destination": "H11.gnn-query",
+        "semantics": "integer_classes_v1",
+        "field": "child_status",
+        "value_kind": "sint",
+        "width_bits": 32,
+        "units": "Linux wait status encoding signal as negative",
+        "address_space": null,
+        "endianness": null,
+        "reference_field": null,
+        "return_field": null,
+        "return_width_bits": null,
+        "return_units": null,
+        "selected_errnos": [],
+        "positive_values": [
+          -11
+        ],
+        "negative_values": [
+          0
+        ],
+        "allowed_clock_kinds": [
+          "empirical"
+        ],
+        "missing_outcomes": [
+          "missing",
+          "censored"
+        ],
+        "assumptions": [
+          "Independent reference roles and native process semantics remain separate; no probe verdict supplies an event",
+          "Shared runtime, boot and stimulus induce dependence; this bounded model is workload-conditioned and does not certify production incidence"
+        ]
+      },
+      "clauses": [
+        "https://man7.org/linux/man-pages/man2/mmap.2.html",
+        "https://man7.org/linux/man-pages/man2/mprotect.2.html"
+      ],
+      "target_kind": "emulated"
+    },
+    "H12": {
+      "observed_fields": [
+        "cases[].write.checkpoint",
+        "cases[].native_witness.selected_calls",
+        "cases[].replay.observed_bytes",
+        "cases[].replay.observed_sha256",
+        "cases[].recovery.recovery.observed_bytes",
+        "cases[].recovery.recovery.observed_sha256"
+      ],
+      "kind": "uint",
+      "width_bits": 64,
+      "units": "bytes",
+      "reference": "independently prepared group-specific bytes and SHA-256; independent e2fsck/debugfs and separate Linux recovery must agree; original crash image unchanged",
+      "projection": "Lost-acknowledged-write labels derive from actual recovered bytes under an explicit ACK persistence contract; intentionally incomplete chain is a separate fault context, and omitted fsync never implies inevitable loss",
+      "clause": "Linux fsync file contents and separate directory fsync for directory entry; ext4 ordered journal crash recovery",
+      "primary_query_mapping": {
+        "schema_version": "active-computeference.trial-mapping.v1",
+        "mapping_id": "H12-native-query-v4",
+        "profile_id": "H12",
+        "query_description": "H12 native workload-conditioned event query",
+        "native_clause": "https://www.kernel.org/doc/html/latest/filesystems/ext4/journal.html; https://man7.org/linux/man-pages/man2/fsync.2.html",
+        "event_kind": "H12.native.query",
+        "source": "H12.native-observer",
+        "destination": "H12.gnn-query",
+        "semantics": "text_classes_v1",
+        "field": "recovery_relation",
+        "value_kind": "text",
+        "width_bits": null,
+        "units": "exact acknowledged payload recovery relation",
+        "address_space": null,
+        "endianness": null,
+        "reference_field": null,
+        "return_field": null,
+        "return_width_bits": null,
+        "return_units": null,
+        "selected_errnos": [],
+        "positive_values": [
+          "missing",
+          "different"
+        ],
+        "negative_values": [
+          "exact"
+        ],
+        "allowed_clock_kinds": [
+          "empirical"
+        ],
+        "missing_outcomes": [
+          "missing",
+          "censored"
+        ],
+        "assumptions": [
+          "Independent reference roles and native process semantics remain separate; no probe verdict supplies an event",
+          "Shared runtime, boot and stimulus induce dependence; this bounded model is workload-conditioned and does not certify production incidence"
+        ]
+      },
+      "clauses": [
+        "https://www.kernel.org/doc/html/latest/filesystems/ext4/journal.html",
+        "https://man7.org/linux/man-pages/man2/fsync.2.html"
+      ],
+      "target_kind": "emulated"
+    },
+    "H13": {
+      "observed_fields": [
+        "observations.verify.jobs[].write.io_bytes",
+        "observations.verify.jobs[].read.io_bytes",
+        "observations.verify.jobs[].error",
+        "observations.error.jobs[].error",
+        "block_stat",
+        "native_identity"
+      ],
+      "kind": "uint",
+      "width_bits": 64,
+      "units": "bytes or commands, each separate query",
+      "reference": "Actual NVMe invalid opcode completion status1 or16385 (DNR retained), errno0; actual flush completion0 and completed flush counter; 8MiB per job CRC32C verified with nonoverlapping offsets, numjobs1/2/4 and requested depth4; misaligned direct read offset1 must produce fio exit nonzero, EINVAL22 and zero successful bytes. Earlier beyond-end no-op and parser failures remain retained.",
+      "projection": "Command errors and byte counts must use actual fio JSON; CRC verification, flush and queue counts are separate obligations; no duration oracle manufactured",
+      "clause": "fio verify=crc32c, do_verify=1, fsync_on_close; Linux block stat fields; QEMU NVMe raw writeback identity",
+      "primary_query_mapping": {
+        "schema_version": "active-computeference.trial-mapping.v1",
+        "mapping_id": "H13-native-query-v4",
+        "profile_id": "H13",
+        "query_description": "H13 native workload-conditioned event query",
+        "native_clause": "https://www.qemu.org/docs/master/system/devices/nvme.html; https://fio.readthedocs.io/en/latest/fio_doc.html",
+        "event_kind": "H13.native.query",
+        "source": "H13.native-observer",
+        "destination": "H13.gnn-query",
+        "semantics": "integer_classes_v1",
+        "field": "command_status",
+        "value_kind": "sint",
+        "width_bits": 32,
+        "units": "NVMe ioctl completion status",
+        "address_space": null,
+        "endianness": null,
+        "reference_field": null,
+        "return_field": null,
+        "return_width_bits": null,
+        "return_units": null,
+        "selected_errnos": [],
+        "positive_values": [
+          1,
+          16385
+        ],
+        "negative_values": [
+          0
+        ],
+        "allowed_clock_kinds": [
+          "empirical"
+        ],
+        "missing_outcomes": [
+          "missing",
+          "censored"
+        ],
+        "assumptions": [
+          "Independent reference roles and native process semantics remain separate; no probe verdict supplies an event",
+          "Shared runtime, boot and stimulus induce dependence; this bounded model is workload-conditioned and does not certify production incidence"
+        ]
+      },
+      "clauses": [
+        "https://www.qemu.org/docs/master/system/devices/nvme.html",
+        "https://fio.readthedocs.io/en/latest/fio_doc.html"
+      ],
+      "target_kind": "emulated"
+    },
+    "H14": {
+      "observed_fields": [
+        "observations[case_id=dac-denial].value",
+        "observations[case_id=capability-drop-dac].value",
+        "observations[case_id=owner-allow-bytes].value",
+        "observations[case_id=uts-namespace-isolation].value",
+        "observations[case_id=pid-namespace-init].value"
+      ],
+      "kind": "sint",
+      "width_bits": 64,
+      "units": "Linux child status or bytes, each separate query",
+      "reference": "Mode000 denies group-specific unprivileged UID65530/65529/65528 and root after both CAP_DAC_OVERRIDE and CAP_DAC_READ_SEARCH are dropped; mode0600 owner reads7/9/11 bytes; private UTS hostname and PID1 namespaces.",
+      "projection": "Policy false-accept requires actual forbidden resource access count under named credentials, not a capabilities mask or test verdict",
+      "clause": "Linux capabilities CAP_DAC_OVERRIDE and CAP_DAC_READ_SEARCH; namespaces UTS/PID; open EACCES",
+      "primary_query_mapping": {
+        "schema_version": "active-computeference.trial-mapping.v1",
+        "mapping_id": "H14-native-query-v4",
+        "profile_id": "H14",
+        "query_description": "H14 native workload-conditioned event query",
+        "native_clause": "https://man7.org/linux/man-pages/man7/capabilities.7.html; https://man7.org/linux/man-pages/man7/namespaces.7.html",
+        "event_kind": "H14.native.query",
+        "source": "H14.native-observer",
+        "destination": "H14.gnn-query",
+        "semantics": "integer_classes_v1",
+        "field": "forbidden_resource_accessed",
+        "value_kind": "uint",
+        "width_bits": 8,
+        "units": "binary forbidden resource open",
+        "address_space": null,
+        "endianness": null,
+        "reference_field": null,
+        "return_field": null,
+        "return_width_bits": null,
+        "return_units": null,
+        "selected_errnos": [],
+        "positive_values": [
+          1
+        ],
+        "negative_values": [
+          0
+        ],
+        "allowed_clock_kinds": [
+          "empirical"
+        ],
+        "missing_outcomes": [
+          "missing",
+          "censored"
+        ],
+        "assumptions": [
+          "Independent reference roles and native process semantics remain separate; no probe verdict supplies an event",
+          "Shared runtime, boot and stimulus induce dependence; this bounded model is workload-conditioned and does not certify production incidence"
+        ]
+      },
+      "clauses": [
+        "https://man7.org/linux/man-pages/man7/capabilities.7.html",
+        "https://man7.org/linux/man-pages/man7/namespaces.7.html"
+      ],
+      "target_kind": "emulated"
+    },
+    "S01": {
+      "observed_fields": [
+        "families.abi.trials[].observed[].uint64",
+        "families.abi.trials[].observed[].uint32",
+        "families.csmith.trials[].executions[].observed_checksum",
+        "families.alive2.trials[].observed_classification"
+      ],
+      "kind": "uint",
+      "width_bits": 64,
+      "units": "dimensionless",
+      "reference": "independent exact modulo64/32 integer evaluator for separately compiled struct returns across GCC/Clang callers/callees; actual Csmith compiler checksums; bounded Alive2 proof/refutation compared to independent exhaustive256-input i8 reference",
+      "projection": "Compiler divergence uses actual distinct output checksums/values; disjoint group seeds and separate oracle roles; Csmith agreement alone cannot exclude shared compiler faults",
+      "clause": "C unsigned integer modulo arithmetic, aggregate return by value; Linux AArch64 LP64 ABI; Csmith2.3.0; bounded Alive2 defined i8 refinements",
+      "primary_query_mapping": {
+        "schema_version": "active-computeference.trial-mapping.v1",
+        "mapping_id": "S01-native-query-v4",
+        "profile_id": "S01",
+        "query_description": "S01 native workload-conditioned event query",
+        "native_clause": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf; https://github.com/csmith-project/csmith; https://github.com/AliveToolkit/alive2",
+        "event_kind": "S01.native.query",
+        "source": "S01.native-observer",
+        "destination": "S01.gnn-query",
+        "semantics": "integer_reference_difference_v1",
+        "field": "native_uint64",
+        "value_kind": "uint",
+        "width_bits": 64,
+        "units": "dimensionless",
+        "address_space": null,
+        "endianness": null,
+        "reference_field": "reference_uint64",
+        "return_field": null,
+        "return_width_bits": null,
+        "return_units": null,
+        "selected_errnos": [],
+        "positive_values": [],
+        "negative_values": [],
+        "allowed_clock_kinds": [
+          "empirical"
+        ],
+        "missing_outcomes": [
+          "missing",
+          "censored"
+        ],
+        "assumptions": [
+          "Independent reference roles and native process semantics remain separate; no probe verdict supplies an event",
+          "Shared runtime, boot and stimulus induce dependence; this bounded model is workload-conditioned and does not certify production incidence"
+        ]
+      },
+      "clauses": [
+        "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf",
+        "https://github.com/csmith-project/csmith",
+        "https://github.com/AliveToolkit/alive2"
+      ],
+      "target_kind": "virtual"
+    },
+    "S02": {
+      "observed_fields": [
+        "trials[].jfr.gc_pauses[].duration_ns",
+        "trials[].phases[].duration_ns",
+        "trials[].phases[].checksum",
+        "trials[].jfr.compilations"
+      ],
+      "kind": "uint",
+      "width_bits": 64,
+      "units": "ns",
+      "reference": "independent exact arithmetic checksum and JFR ISO duration reader; separate G1/32MiB and Serial/64MiB fresh-process recording-on/off repeats with group-specific iteration counts",
+      "projection": "GC deadline exceedance from actual JFR pause duration against100ms; non-recorded events are unknown, not zero; warmup excluded from measurement; no affine wallclock/nanoTime mapping invented",
+      "clause": "OpenJDK25 JFR GCPhasePause duration and Compilation events; System.nanoTime elapsed-time contract",
+      "primary_query_mapping": {
+        "schema_version": "active-computeference.trial-mapping.v1",
+        "mapping_id": "S02-native-query-v4",
+        "profile_id": "S02",
+        "query_description": "S02 native workload-conditioned event query",
+        "native_clause": "https://docs.oracle.com/en/java/javase/25/docs/api/jdk.jfr/jdk/jfr/Recording.html",
+        "event_kind": "S02.native.query",
+        "source": "S02.native-observer",
+        "destination": "S02.gnn-query",
+        "semantics": "integer_classes_v1",
+        "field": "deadline_exceeded",
+        "value_kind": "uint",
+        "width_bits": 8,
+        "units": "binary GC pause deadline exceedance",
+        "address_space": null,
+        "endianness": null,
+        "reference_field": null,
+        "return_field": null,
+        "return_width_bits": null,
+        "return_units": null,
+        "selected_errnos": [],
+        "positive_values": [
+          1
+        ],
+        "negative_values": [
+          0
+        ],
+        "allowed_clock_kinds": [
+          "empirical"
+        ],
+        "missing_outcomes": [
+          "missing",
+          "censored"
+        ],
+        "assumptions": [
+          "Independent reference roles and native process semantics remain separate; no probe verdict supplies an event",
+          "Shared runtime, boot and stimulus induce dependence; this bounded model is workload-conditioned and does not certify production incidence"
+        ]
+      },
+      "clauses": [
+        "https://docs.oracle.com/en/java/javase/25/docs/api/jdk.jfr/jdk/jfr/Recording.html"
+      ],
+      "target_kind": "virtual"
+    },
+    "S03": {
+      "observed_fields": [
+        "core.trials[].observed.int32",
+        "core.trials[].observed.returncode",
+        "wasi.trials[].observed_returncode"
+      ],
+      "kind": "sint",
+      "width_bits": 32,
+      "units": "Core i32 or process status, separate queries",
+      "reference": "Unaltered official Core i32 expected-value/trap assertions; separately pinned Preview1 self-checking binaries and source JSON stdout contract hello for fd_write-to-stdout; 128 reserved generated i32 inputs with independent integer oracle.",
+      "projection": "Core return/trap classification requires exact attributed Wasmtime trap; WASI host stdout/clocks/random/descriptor outcomes separate; arbitrary process failure is never relabelled a trap",
+      "clause": "Official WebAssembly Core i32.wast pinned9b9fbf82; official WASI testsuite compiled branch pinnedd552798a",
+      "primary_query_mapping": {
+        "schema_version": "active-computeference.trial-mapping.v1",
+        "mapping_id": "S03-native-query-v4",
+        "profile_id": "S03",
+        "query_description": "S03 native workload-conditioned event query",
+        "native_clause": "https://github.com/WebAssembly/testsuite; https://github.com/WebAssembly/wasi-testsuite",
+        "event_kind": "S03.native.query",
+        "source": "S03.native-observer",
+        "destination": "S03.gnn-query",
+        "semantics": "text_classes_v1",
+        "field": "native_core_outcome",
+        "value_kind": "text",
+        "width_bits": null,
+        "units": "attributed Core execution outcome",
+        "address_space": null,
+        "endianness": null,
+        "reference_field": null,
+        "return_field": null,
+        "return_width_bits": null,
+        "return_units": null,
+        "selected_errnos": [],
+        "positive_values": [
+          "trap"
+        ],
+        "negative_values": [
+          "value"
+        ],
+        "allowed_clock_kinds": [
+          "empirical"
+        ],
+        "missing_outcomes": [
+          "missing",
+          "censored"
+        ],
+        "assumptions": [
+          "Independent reference roles and native process semantics remain separate; no probe verdict supplies an event",
+          "Shared runtime, boot and stimulus induce dependence; this bounded model is workload-conditioned and does not certify production incidence"
+        ]
+      },
+      "clauses": [
+        "https://github.com/WebAssembly/testsuite",
+        "https://github.com/WebAssembly/wasi-testsuite"
+      ],
+      "target_kind": "virtual"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: database_high.gnn.md
+  gnn_sha256: 6d445db2e1d624640e04d58f06d9bc510f86364d238c5a0218183ed6960bf90f
+  family: beta_bernoulli
+  layer_id: S11
+  model_id: authored_database_high_regime
+  role: empirical
+  status: synthetic_mathematical_composition_control
+  executable: true
+  description: Authored mathematical conditional rate; not an active selected query
+    or fitted native model.
+  interface:
+    units: dimensionless
+    observable_id: transaction_abort
+  calibration:
+    status: not_calibrated
+    prior: Authored Beta(9.0,1.0); no fitted parameters.
+    trial: One supplied binary mathematical input in one fixed hypothetical workload
+      population; not a native trial.
+    event_one: The synthetic input labels the declared transaction_abort event present.
+    event_zero: The synthetic input labels the declared transaction_abort event absent.
+    required_context: Explicit authored single-population mathematical control; active
+      selected native context queries are unchanged.
+    retained_observable: The supplied binary mathematical value and explicit component
+      identity.
+    discarded_native_state: No native state was generated or measured in this mathematical
+      control.
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+  limitations:
+  - Mathematical illustration only; profile mapping supplies no native data or qualification.
+  - Conditional independence and shared-regime meaning are explicit authored assumptions.
+  - native_contract is a profile-domain reference only, not native conformance or
+    qualification.
+  native_contract: Selected SQL dialect; PostgreSQL17 documented isolation as implementation-specific
+    example
+  contracts:
+  - mathematical_shared_regime_control
+  - profile_domain_reference_only
+  - no_native_observations
+  - no_qualification_transfer

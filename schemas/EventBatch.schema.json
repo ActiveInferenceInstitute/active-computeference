@@ -1,0 +1,124 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "active-computeference.native-trials.v1",
+      "default": "active-computeference.native-trials.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "batch_id": {
+      "title": "Batch Id",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "target_id": {
+      "title": "Target Id",
+      "type": "string"
+    },
+    "target_kind": {
+      "enum": [
+        "virtual",
+        "emulated"
+      ],
+      "title": "Target Kind",
+      "type": "string"
+    },
+    "boot_id": {
+      "title": "Boot Id",
+      "type": "string"
+    },
+    "workload_id": {
+      "title": "Workload Id",
+      "type": "string"
+    },
+    "workload_configuration_sha256": {
+      "title": "Workload Configuration Sha256",
+      "type": "string"
+    },
+    "group": {
+      "title": "Group",
+      "type": "string"
+    },
+    "protocol_sha256": {
+      "title": "Protocol Sha256",
+      "type": "string"
+    },
+    "started_at": {
+      "title": "Started At",
+      "type": "string"
+    },
+    "completed_at": {
+      "title": "Completed At",
+      "type": "string"
+    },
+    "collector_id": {
+      "title": "Collector Id",
+      "type": "string"
+    },
+    "collector_source_sha256": {
+      "title": "Collector Source Sha256",
+      "type": "string"
+    },
+    "raw_artifacts": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "maxProperties": 128,
+      "minProperties": 1,
+      "title": "Raw Artifacts",
+      "type": "object"
+    },
+    "expected_counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "maxProperties": 128,
+      "minProperties": 1,
+      "title": "Expected Counts",
+      "type": "object"
+    },
+    "trace_complete": {
+      "title": "Trace Complete",
+      "type": "boolean"
+    },
+    "events": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "maxItems": 100000,
+      "title": "Events",
+      "type": "array"
+    },
+    "metadata": {
+      "additionalProperties": true,
+      "title": "Metadata",
+      "type": "object"
+    }
+  },
+  "required": [
+    "batch_id",
+    "run_id",
+    "target_id",
+    "target_kind",
+    "boot_id",
+    "workload_id",
+    "workload_configuration_sha256",
+    "group",
+    "protocol_sha256",
+    "started_at",
+    "completed_at",
+    "collector_id",
+    "collector_source_sha256",
+    "raw_artifacts",
+    "expected_counts",
+    "trace_complete",
+    "events"
+  ],
+  "title": "EventBatch",
+  "type": "object"
+}

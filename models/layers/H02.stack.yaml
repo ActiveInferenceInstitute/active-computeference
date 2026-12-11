@@ -1,0 +1,34 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H02.gnn.md
+  gnn_sha256: aa6e80b3a1d134a35bb1104ff88c8187b68227ea5878baae4640224e1bbac75d
+  family: semantic_projection
+  layer_id: H02
+  role: normative
+  status: projection_only
+  executable: false
+  interface: x86 instruction/exception interfaces; Arm A-profile instructions and
+    system registers
+  state: Architecture-specific registers; privilege; translations; feature discovery
+  native_contract: Intel SDM or Arm DDI0487 plus implementation-specific feature/errata
+    profile
+  adapter: Separate architecture adapter; do not silently translate RV semantics to
+    other ISAs
+  calibration:
+    status: unavailable
+    requirement: Native instruction tests and target silicon observations
+  validation_gate: Feature-specific semantics and fault conformance before cross-ISA
+    comparison
+  sources:
+  - https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html?wapkw=Manuals
+  - https://developer.arm.com/documentation/ddi0487/latest
+  limitations:
+  - Cross-architecture semantic equivalence is not guaranteed; vendor-specific behavior
+    and errata remain
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

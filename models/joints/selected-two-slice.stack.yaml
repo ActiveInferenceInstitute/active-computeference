@@ -1,0 +1,9 @@
+{
+  "active_computeference_joint": {
+    "schema_version": "active-computeference.gnn-joint-sidecar.v1",
+    "gnn_file": "selected-two-slice.gnn.md",
+    "gnn_sha256": "8d49946790c05d862d1e4fd3f4fa9577cf2799edbc9868e6bb4e23bcf276bf6e",
+    "adapter": "active-computeference.gnn-joint-contract.v1",
+    "upstream_commit": "574a43ed25670d52e1e6c0a8418ab25cb2f47041"
+  }
+}

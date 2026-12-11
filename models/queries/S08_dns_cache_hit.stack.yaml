@@ -1,0 +1,62 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S08_dns_cache_hit.gnn.md
+  gnn_sha256: fe7152eea35d69aa0a53b3c152384f91319d781fde921bd0377d70d5b588c1b1
+  family: beta_bernoulli
+  layer_id: S08
+  model_id: S08_dns_cache_hit
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'S08 Naming and time services: estimate dns cache hit only from independently
+    supplied, context-bound binary observations. Uniform prior is an explicit research
+    assumption.'
+  native_contract: DNS RFC1035 plus update set; NTPv4 RFC5905 plus chosen security/profile
+  sources:
+  - https://www.rfc-editor.org/rfc/rfc1035.html
+  - https://www.rfc-editor.org/rfc/rfc5905.html
+  - https://github.com/RIPE-NCC/ripe-atlas-tools
+  contracts:
+  - binary_observation_dns_cache_hit
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: resolver revision/cache tier, authoritative fixture, query name/class/type,
+      record/TTL age and transport policy
+    trial: one instrumented resolver query with independently classified cache service
+    event_one: the selected resolver serves a valid answer from the declared cache
+      under its TTL/negative-cache policy
+    event_zero: the selected resolver performs the verified upstream lookup classified
+      as a miss
+    retained_observable: query identity, freshness check and native cache-hit/miss
+      evidence
+    discarded_native_state: full cache contents, unrelated DNS traffic and trust assumptions
+      outside the selected resolver
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_software.csv
+    inventory_sha256: b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - A hit is a positive service event, not an error. Fast latency alone cannot establish
+    a hit; stale or invalid answers remain separate correctness discrepancies.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - dns_cache_hit
+  - uniform-prior-assumption
+  - unfitted

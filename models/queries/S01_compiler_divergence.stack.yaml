@@ -1,0 +1,62 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S01_compiler_divergence.gnn.md
+  gnn_sha256: 35f1cbfa93ad2840adc5448aaf118e877adc5492fe175fb7cd39f02457e172e5
+  family: beta_bernoulli
+  layer_id: S01
+  model_id: S01_compiler_divergence
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'S01 Compiler and language semantics: estimate compiler divergence
+    only from independently supplied, context-bound binary observations. Uniform prior
+    is an explicit research assumption.'
+  native_contract: Selected language edition and target ABI; LLVM LangRef is an LLVM
+    contract, not the C language standard
+  sources:
+  - https://users.cs.utah.edu/~regehr/papers/pldi11-preprint.pdf
+  - https://llvm.org/docs/LangRef.html
+  - https://github.com/AliveToolkit/alive2
+  - https://compcert.org/
+  contracts:
+  - binary_observation_compiler_divergence
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: language edition, definedness analysis, compiler/options/target
+      triple, reference semantics and observable comparison map
+    trial: one completed comparison for a defined-behavior source program and pinned
+      compiler/ABI
+    event_one: the selected program observables disagree with the independent reference
+    event_zero: the declared observables agree
+    retained_observable: program/build identities and exact output or exception comparison
+    discarded_native_state: uncompared program state, full compiler proof and arbitrary
+      loops
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_software.csv
+    inventory_sha256: b662b025729b6c7b222da5297e26da680907e48252fc99098715e5445e0df5c9
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - Undefined/poison behavior and unavailable or bounded-unknown references stay explicitly
+    outside admitted trials; agreement is not a compiler proof.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - compiler_divergence
+  - uniform-prior-assumption
+  - unfitted

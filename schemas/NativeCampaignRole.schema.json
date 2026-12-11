@@ -1,0 +1,34 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "role_id": {
+      "title": "Role Id",
+      "type": "string"
+    },
+    "implementation_sha256": {
+      "title": "Implementation Sha256",
+      "type": "string"
+    },
+    "method": {
+      "title": "Method",
+      "type": "string"
+    },
+    "independence_limitations": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Independence Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "role_id",
+    "implementation_sha256",
+    "method",
+    "independence_limitations"
+  ],
+  "title": "Role",
+  "type": "object"
+}

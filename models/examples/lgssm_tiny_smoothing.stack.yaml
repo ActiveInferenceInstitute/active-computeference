@@ -1,0 +1,21 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: lgssm_tiny_smoothing.gnn.md
+  gnn_sha256: 79724d43526e0519f5be1eb979867e1cbb4026eabba2986d43ec3bd96afe9c91
+  family: lgssm
+  role: normative
+  status: synthetic_reference
+  executable: true
+  calibration:
+    status: not_calibrated
+    source: Constructed mathematical fixture; not measured target evidence
+  contracts:
+  - family_shape
+  - finite_parameters
+  - independent_data_input
+  limitations:
+  - Executable mathematical reference only; does not implement a computing-stack layer.
+  - The empirical candidate is distinct from the normative model; discrepancies require
+    review.
+  - A native runtime may explicitly report unsupported numerical precision; no posterior
+    or backend substitution is permitted.

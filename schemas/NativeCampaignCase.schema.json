@@ -1,0 +1,306 @@
+{
+  "$defs": {
+    "ArtifactReference": {
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "role": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sha256",
+        "role"
+      ],
+      "title": "ArtifactReference",
+      "type": "object"
+    },
+    "FileReference": {
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "role": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Role",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "bytes": {
+          "maximum": 33554432,
+          "minimum": 0,
+          "title": "Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sha256",
+        "role",
+        "path",
+        "bytes"
+      ],
+      "title": "FileReference",
+      "type": "object"
+    },
+    "ReferenceSet": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "artifacts": {
+          "items": {
+            "$ref": "#/$defs/ArtifactReference"
+          },
+          "maxItems": 4096,
+          "title": "Artifacts",
+          "type": "array"
+        },
+        "files": {
+          "items": {
+            "$ref": "#/$defs/FileReference"
+          },
+          "maxItems": 4096,
+          "title": "Files",
+          "type": "array"
+        }
+      },
+      "title": "ReferenceSet",
+      "type": "object"
+    },
+    "Value": {
+      "additionalProperties": false,
+      "description": "The existing exact event wire type, including explicit units and widths.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "uint",
+            "sint",
+            "bytes",
+            "bool",
+            "text",
+            "rational"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value"
+        },
+        "width_bits": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width Bits"
+        },
+        "units": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Units"
+        },
+        "address_space": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Address Space"
+        },
+        "endianness": {
+          "anyOf": [
+            {
+              "enum": [
+                "little",
+                "big"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Endianness"
+        }
+      },
+      "required": [
+        "kind",
+        "value"
+      ],
+      "title": "Value",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "active-computeference.layer-case.v1",
+      "default": "active-computeference.layer-case.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "query_id": {
+      "title": "Query Id",
+      "type": "string"
+    },
+    "group_id": {
+      "title": "Group Id",
+      "type": "string"
+    },
+    "repetition": {
+      "maximum": 31,
+      "minimum": 0,
+      "title": "Repetition",
+      "type": "integer"
+    },
+    "protocol_sha256": {
+      "title": "Protocol Sha256",
+      "type": "string"
+    },
+    "workload_configuration_sha256": {
+      "title": "Workload Configuration Sha256",
+      "type": "string"
+    },
+    "source_sha256": {
+      "title": "Source Sha256",
+      "type": "string"
+    },
+    "native_lock_sha256": {
+      "title": "Native Lock Sha256",
+      "type": "string"
+    },
+    "target": {
+      "title": "Target",
+      "type": "string"
+    },
+    "boot_id": {
+      "title": "Boot Id",
+      "type": "string"
+    },
+    "started_at": {
+      "title": "Started At",
+      "type": "string"
+    },
+    "completed_at": {
+      "title": "Completed At",
+      "type": "string"
+    },
+    "outcome": {
+      "enum": [
+        "completed",
+        "failed",
+        "unavailable",
+        "unsupported",
+        "timed-out",
+        "inconclusive"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "observed": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Value"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reference": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Value"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "measurement_role": {
+      "title": "Measurement Role",
+      "type": "string"
+    },
+    "reference_role": {
+      "title": "Reference Role",
+      "type": "string"
+    },
+    "missing_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Missing Reason"
+    },
+    "evidence_references": {
+      "$ref": "#/$defs/ReferenceSet"
+    }
+  },
+  "required": [
+    "case_id",
+    "query_id",
+    "group_id",
+    "repetition",
+    "protocol_sha256",
+    "workload_configuration_sha256",
+    "source_sha256",
+    "native_lock_sha256",
+    "target",
+    "boot_id",
+    "started_at",
+    "completed_at",
+    "outcome",
+    "observed",
+    "reference",
+    "measurement_role",
+    "reference_role",
+    "evidence_references"
+  ],
+  "title": "CaseResult",
+  "type": "object"
+}

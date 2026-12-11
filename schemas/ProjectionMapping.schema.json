@@ -1,0 +1,269 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "active-computeference.trial-mapping.v1",
+      "default": "active-computeference.trial-mapping.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "mapping_id": {
+      "title": "Mapping Id",
+      "type": "string"
+    },
+    "profile_id": {
+      "title": "Profile Id",
+      "type": "string"
+    },
+    "query_description": {
+      "title": "Query Description",
+      "type": "string"
+    },
+    "native_clause": {
+      "title": "Native Clause",
+      "type": "string"
+    },
+    "event_kind": {
+      "title": "Event Kind",
+      "type": "string"
+    },
+    "source": {
+      "title": "Source",
+      "type": "string"
+    },
+    "destination": {
+      "title": "Destination",
+      "type": "string"
+    },
+    "semantics": {
+      "enum": [
+        "syscall_errno_v1",
+        "integer_classes_v1",
+        "text_classes_v1",
+        "integer_reference_difference_v1"
+      ],
+      "title": "Semantics",
+      "type": "string"
+    },
+    "field": {
+      "title": "Field",
+      "type": "string"
+    },
+    "value_kind": {
+      "enum": [
+        "uint",
+        "sint",
+        "text"
+      ],
+      "title": "Value Kind",
+      "type": "string"
+    },
+    "width_bits": {
+      "anyOf": [
+        {
+          "maximum": 4096,
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Width Bits"
+    },
+    "units": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Units"
+    },
+    "address_space": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Address Space"
+    },
+    "endianness": {
+      "anyOf": [
+        {
+          "enum": [
+            "little",
+            "big"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Endianness"
+    },
+    "reference_field": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reference Field"
+    },
+    "context_field": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Context Field"
+    },
+    "contexts": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 32,
+      "title": "Contexts",
+      "type": "array"
+    },
+    "return_field": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Return Field"
+    },
+    "return_width_bits": {
+      "anyOf": [
+        {
+          "maximum": 4096,
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Return Width Bits"
+    },
+    "return_units": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Return Units"
+    },
+    "selected_errnos": {
+      "items": {
+        "type": "integer"
+      },
+      "maxItems": 128,
+      "title": "Selected Errnos",
+      "type": "array"
+    },
+    "positive_values": {
+      "items": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "maxItems": 256,
+      "title": "Positive Values",
+      "type": "array"
+    },
+    "negative_values": {
+      "items": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "maxItems": 256,
+      "title": "Negative Values",
+      "type": "array"
+    },
+    "allowed_clock_kinds": {
+      "items": {
+        "enum": [
+          "empirical",
+          "simulation"
+        ],
+        "type": "string"
+      },
+      "maxItems": 2,
+      "minItems": 1,
+      "title": "Allowed Clock Kinds",
+      "type": "array"
+    },
+    "missing_outcomes": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 16,
+      "title": "Missing Outcomes",
+      "type": "array"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Assumptions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "mapping_id",
+    "profile_id",
+    "query_description",
+    "native_clause",
+    "event_kind",
+    "source",
+    "destination",
+    "semantics",
+    "field",
+    "value_kind",
+    "assumptions"
+  ],
+  "title": "ProjectionMapping",
+  "type": "object"
+}

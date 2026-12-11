@@ -1,0 +1,163 @@
+{
+  "$defs": {
+    "Outcome": {
+      "enum": [
+        "not-run",
+        "passed",
+        "failed",
+        "unsupported",
+        "unavailable",
+        "skipped",
+        "timed-out",
+        "inconclusive",
+        "completed"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "evidence_id": {
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "claim_id": {
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "assertion": {
+      "title": "Assertion",
+      "type": "string"
+    },
+    "plane": {
+      "enum": [
+        "source-inspection",
+        "formal-proof",
+        "bounded-model-check",
+        "semantic-test",
+        "numerical-witness",
+        "simulator-comparison",
+        "empirical-calibration",
+        "timing-measurement",
+        "security-assessment",
+        "execution-receipt"
+      ],
+      "title": "Plane",
+      "type": "string"
+    },
+    "target_kind": {
+      "enum": [
+        "physical",
+        "virtual",
+        "emulated",
+        "reference"
+      ],
+      "title": "Target Kind",
+      "type": "string"
+    },
+    "scope": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Scope",
+      "type": "array"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "identities": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Identities",
+      "type": "object"
+    },
+    "method": {
+      "title": "Method",
+      "type": "string"
+    },
+    "outcome": {
+      "$ref": "#/$defs/Outcome"
+    },
+    "artifacts": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Artifacts",
+      "type": "array"
+    },
+    "metrics": {
+      "additionalProperties": true,
+      "title": "Metrics",
+      "type": "object"
+    },
+    "thresholds": {
+      "additionalProperties": true,
+      "title": "Thresholds",
+      "type": "object"
+    },
+    "sample_size": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sample Size"
+    },
+    "uncertainty": {
+      "additionalProperties": true,
+      "title": "Uncertainty",
+      "type": "object"
+    },
+    "independence_limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Independence Limitations",
+      "type": "array"
+    },
+    "invalidation_triggers": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Invalidation Triggers",
+      "type": "array"
+    },
+    "timestamp": {
+      "title": "Timestamp",
+      "type": "string"
+    }
+  },
+  "required": [
+    "evidence_id",
+    "claim_id",
+    "assertion",
+    "plane",
+    "target_kind",
+    "scope",
+    "assumptions",
+    "identities",
+    "method",
+    "outcome",
+    "artifacts",
+    "timestamp"
+  ],
+  "title": "EvidenceRecord",
+  "type": "object"
+}

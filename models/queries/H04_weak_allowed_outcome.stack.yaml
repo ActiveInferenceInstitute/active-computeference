@@ -1,0 +1,62 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H04_weak_allowed_outcome.gnn.md
+  gnn_sha256: 4d75a0175efe61fd87ccae248f44777d40dfdc42b337c6c3642b50541dd974fc
+  family: beta_bernoulli
+  layer_id: H04
+  model_id: H04_weak_allowed_outcome
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'H04 Caches coherence and shared-memory ordering: estimate weak allowed
+    outcome only from independently supplied, context-bound binary observations. Uniform
+    prior is an explicit research assumption.'
+  native_contract: ISA memory model distinct from cache-coherence protocol and language/kernel
+    memory model
+  sources:
+  - https://docs.riscv.org/reference/isa/unpriv/rvwmo.html
+  - https://github.com/herd/herdtools7
+  - https://docs.kernel.org/dev-tools/lkmm/index.html
+  - https://arxiv.org/abs/1308.6810
+  contracts:
+  - binary_observation_weak_allowed_outcome
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: exact litmus bytes, .cat/native memory-model revision, ordering
+      assumptions, topology and reset/initialization
+    trial: one completed instance of a named memory-model litmus on a declared target
+    event_one: the prespecified weak but model-allowed outcome predicate is observed
+    event_zero: another classified model-allowed outcome is observed
+    retained_observable: the completed litmus outcome and independently classified
+      allowed-outcome label
+    discarded_native_state: complete coherence histories, speculation and all unobserved
+      outcomes
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_hardware.csv
+    inventory_sha256: a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - Forbidden outcomes remain separate normative discrepancies, never silently normal
+    observations. Failure to observe an allowed outcome cannot prove impossibility.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - weak_allowed_outcome
+  - uniform-prior-assumption
+  - unfitted

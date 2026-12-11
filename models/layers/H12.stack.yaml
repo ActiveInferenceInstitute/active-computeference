@@ -1,0 +1,34 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H12.gnn.md
+  gnn_sha256: e6aa4a5100a110eb6ffbb88a7439761428c01d60647aa25f223cd8a52a71a2bf
+  family: semantic_projection
+  layer_id: H12
+  role: normative
+  status: projection_only
+  executable: false
+  interface: open/read/write/rename/link/unlink; fsync; directory sync; recovery
+  state: Names/inodes; descriptors/offsets; page cache; journal; durable contents
+  native_contract: POSIX plus filesystem-specific persistence/recovery contract and
+    mount options
+  adapter: fstests/fsstress/fsx stimuli/assertions; application crash-state adapter
+  calibration:
+    status: unavailable
+    requirement: Regression fixtures and power/crash-recovery tests on disposable
+      volumes
+  validation_gate: Namespace/content conformance separately from crash-consistency
+    invariants and recovery
+  sources:
+  - https://github.com/kdave/xfstests
+  - https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai
+  - https://www.usenix.org/conference/osdi18/presentation/mohan
+  limitations:
+  - Filesystem/mount/device persistence differs; tests can destroy scratch data; successful
+    fsync timing alone is not a crash proof
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

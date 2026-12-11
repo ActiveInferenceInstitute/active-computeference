@@ -1,0 +1,2373 @@
+{
+  "profiles": {
+    "empirical": false,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "Empty",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "describe": {
+    "empirical": false,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "profile_id": {
+          "title": "Profile Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "profile_id"
+      ],
+      "title": "ProfileArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "validate-model": {
+    "empirical": false,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "title": "Model",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model"
+      ],
+      "title": "ModelArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "validate-record": {
+    "empirical": false,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "title": "Record Type",
+          "type": "string"
+        },
+        "record": {
+          "additionalProperties": true,
+          "title": "Record",
+          "type": "object"
+        }
+      },
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "title": "RecordArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "infer": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "data": {
+          "items": {},
+          "title": "Data",
+          "type": "array"
+        },
+        "backend": {
+          "default": "analytic",
+          "title": "Backend",
+          "type": "string"
+        },
+        "seed": {
+          "default": 0,
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "configuration": {
+          "additionalProperties": true,
+          "title": "Configuration",
+          "type": "object"
+        }
+      },
+      "required": [
+        "model",
+        "data"
+      ],
+      "title": "InferArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "diagnose": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "models": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Models",
+          "type": "object"
+        },
+        "data": {
+          "items": {},
+          "title": "Data",
+          "type": "array"
+        },
+        "priors": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Priors"
+        },
+        "unknown_hypotheses": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Unknown Hypotheses",
+          "type": "array"
+        }
+      },
+      "required": [
+        "models",
+        "data"
+      ],
+      "title": "DiagnoseArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "plan": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "preferences": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preferences"
+        },
+        "horizon": {
+          "default": 2,
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Horizon",
+          "type": "integer"
+        },
+        "initial_belief": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Initial Belief"
+        },
+        "allowed_actions": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "maxItems": 16,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Allowed Actions"
+        },
+        "precision": {
+          "default": 1.0,
+          "exclusiveMinimum": 0,
+          "maximum": 1000000.0,
+          "title": "Precision",
+          "type": "number"
+        },
+        "max_policies": {
+          "default": 65536,
+          "maximum": 100000,
+          "minimum": 1,
+          "title": "Max Policies",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "model"
+      ],
+      "title": "PlanArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "run-profile": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "profile_id": {
+          "title": "Profile Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "profile_id"
+      ],
+      "title": "ProfileArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "run-campaign": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "campaign": {
+          "title": "Campaign",
+          "type": "string"
+        }
+      },
+      "required": [
+        "campaign"
+      ],
+      "title": "CampaignArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "qualify": {
+    "empirical": false,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "results": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Results",
+          "type": "array"
+        }
+      },
+      "required": [
+        "results"
+      ],
+      "title": "QualifyArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "calibrate": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "protocol": {
+          "additionalProperties": true,
+          "title": "Protocol",
+          "type": "object"
+        },
+        "observations": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Observations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "protocol",
+        "observations"
+      ],
+      "title": "CalibrateArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "initialize": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpoint": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Checkpoint"
+        },
+        "program_hex": {
+          "default": "",
+          "title": "Program Hex",
+          "type": "string"
+        },
+        "memory_size": {
+          "default": 4096,
+          "maximum": 1048576,
+          "minimum": 4,
+          "title": "Memory Size",
+          "type": "integer"
+        },
+        "steps": {
+          "default": 0,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Steps",
+          "type": "integer"
+        }
+      },
+      "title": "CPUArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "step": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpoint": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Checkpoint"
+        },
+        "program_hex": {
+          "default": "",
+          "title": "Program Hex",
+          "type": "string"
+        },
+        "memory_size": {
+          "default": 4096,
+          "maximum": 1048576,
+          "minimum": 4,
+          "title": "Memory Size",
+          "type": "integer"
+        },
+        "steps": {
+          "default": 1,
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Steps",
+          "type": "integer"
+        },
+        "expected_trace_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Trace Sha256"
+        }
+      },
+      "title": "StepArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "observe": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpoint": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Checkpoint"
+        },
+        "program_hex": {
+          "default": "",
+          "title": "Program Hex",
+          "type": "string"
+        },
+        "memory_size": {
+          "default": 4096,
+          "maximum": 1048576,
+          "minimum": 4,
+          "title": "Memory Size",
+          "type": "integer"
+        },
+        "steps": {
+          "default": 0,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Steps",
+          "type": "integer"
+        }
+      },
+      "title": "CPUArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "checkpoint": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpoint": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Checkpoint"
+        },
+        "program_hex": {
+          "default": "",
+          "title": "Program Hex",
+          "type": "string"
+        },
+        "memory_size": {
+          "default": 4096,
+          "maximum": 1048576,
+          "minimum": 4,
+          "title": "Memory Size",
+          "type": "integer"
+        },
+        "steps": {
+          "default": 0,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Steps",
+          "type": "integer"
+        }
+      },
+      "title": "CPUArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "restore": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpoint": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Checkpoint"
+        },
+        "program_hex": {
+          "default": "",
+          "title": "Program Hex",
+          "type": "string"
+        },
+        "memory_size": {
+          "default": 4096,
+          "maximum": 1048576,
+          "minimum": 4,
+          "title": "Memory Size",
+          "type": "integer"
+        },
+        "steps": {
+          "default": 0,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Steps",
+          "type": "integer"
+        }
+      },
+      "title": "CPUArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "replay": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpoint": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Checkpoint"
+        },
+        "program_hex": {
+          "default": "",
+          "title": "Program Hex",
+          "type": "string"
+        },
+        "memory_size": {
+          "default": 4096,
+          "maximum": 1048576,
+          "minimum": 4,
+          "title": "Memory Size",
+          "type": "integer"
+        },
+        "steps": {
+          "default": 1,
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Steps",
+          "type": "integer"
+        },
+        "expected_trace_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Trace Sha256"
+        }
+      },
+      "title": "StepArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "record": {
+    "empirical": false,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "title": "Record Type",
+          "type": "string"
+        },
+        "record": {
+          "additionalProperties": true,
+          "title": "Record",
+          "type": "object"
+        }
+      },
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "title": "RecordArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "review-discrepancy": {
+    "empirical": false,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "title": "Record Id",
+          "type": "string"
+        },
+        "adoption": {
+          "enum": [
+            "adopt",
+            "decline",
+            "defer"
+          ],
+          "title": "Adoption",
+          "type": "string"
+        },
+        "reviewer": {
+          "title": "Reviewer",
+          "type": "string"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "adoption",
+        "reviewer",
+        "rationale"
+      ],
+      "title": "ReviewArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "inspect-evidence": {
+    "empirical": false,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "title": "Artifact Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id"
+      ],
+      "title": "ArtifactArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "admit": {
+    "empirical": false,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "title": "Model",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model"
+      ],
+      "title": "ModelArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "run-suite": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "Empty",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "control": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "process_model": {
+          "title": "Process Model",
+          "type": "string"
+        },
+        "backend": {
+          "default": "analytic",
+          "enum": [
+            "analytic",
+            "numpyro",
+            "rxinfer"
+          ],
+          "title": "Backend",
+          "type": "string"
+        },
+        "steps": {
+          "default": 4,
+          "maximum": 32,
+          "minimum": 1,
+          "title": "Steps",
+          "type": "integer"
+        },
+        "horizon": {
+          "default": 2,
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Horizon",
+          "type": "integer"
+        },
+        "seed": {
+          "default": 0,
+          "maximum": 4294967263,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "allowed_actions": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "maxItems": 16,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Allowed Actions"
+        }
+      },
+      "required": [
+        "model",
+        "process_model"
+      ],
+      "title": "ControlArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "compare": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "data": {
+          "items": {},
+          "title": "Data",
+          "type": "array"
+        },
+        "backends": {
+          "items": {
+            "enum": [
+              "analytic",
+              "numpyro",
+              "rxinfer"
+            ],
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 2,
+          "title": "Backends",
+          "type": "array"
+        },
+        "seed": {
+          "default": 0,
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "configuration": {
+          "additionalProperties": true,
+          "title": "Configuration",
+          "type": "object"
+        }
+      },
+      "required": [
+        "model",
+        "data"
+      ],
+      "title": "CompareArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "qualify-evidence": {
+    "empirical": false,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "plan_record_id": {
+          "title": "Plan Record Id",
+          "type": "string"
+        },
+        "evidence_record_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 1000,
+          "minItems": 1,
+          "title": "Evidence Record Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "plan_record_id",
+        "evidence_record_ids"
+      ],
+      "title": "EvidenceQualificationArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "export-bundle": {
+    "empirical": false,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "destination": {
+          "title": "Destination",
+          "type": "string"
+        },
+        "run_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 1000,
+          "title": "Run Ids",
+          "type": "array"
+        },
+        "record_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 1000,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Record Ids"
+        },
+        "include_source": {
+          "default": true,
+          "title": "Include Source",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "destination"
+      ],
+      "title": "ExportArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "verify-bundle": {
+    "empirical": false,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "BundleArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "verify-provenance": {
+    "empirical": false,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "Empty",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "inspect": {
+    "empirical": false,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id"
+      ],
+      "title": "IdentifierArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "cancel": {
+    "empirical": false,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id"
+      ],
+      "title": "IdentifierArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "inspect-record": {
+    "empirical": false,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "title": "Record Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id"
+      ],
+      "title": "RecordIdentifier",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "records": {
+    "empirical": false,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kind"
+        },
+        "limit": {
+          "default": 100,
+          "maximum": 1000,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "title": "RecordsArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "run": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "profile_id": {
+          "title": "Profile Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "profile_id"
+      ],
+      "title": "ProfileArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "run-language-trials": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "enum": [
+            "compiler",
+            "wasm",
+            "jvm",
+            "csmith",
+            "alive2"
+          ],
+          "title": "Family",
+          "type": "string"
+        }
+      },
+      "required": [
+        "family"
+      ],
+      "title": "LanguageTrialsArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "trial-project": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "batches": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "maxItems": 256,
+          "minItems": 1,
+          "title": "Batches",
+          "type": "array"
+        },
+        "mapping": {
+          "additionalProperties": true,
+          "title": "Mapping",
+          "type": "object"
+        }
+      },
+      "required": [
+        "batches",
+        "mapping"
+      ],
+      "title": "TrialProjectionArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "trial-fit": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "projected": {
+          "additionalProperties": true,
+          "title": "Projected",
+          "type": "object"
+        },
+        "plan": {
+          "additionalProperties": true,
+          "title": "Plan",
+          "type": "object"
+        },
+        "backend": {
+          "default": "analytic",
+          "enum": [
+            "analytic",
+            "rxinfer",
+            "numpyro"
+          ],
+          "title": "Backend",
+          "type": "string"
+        },
+        "seed": {
+          "default": 0,
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "configuration": {
+          "additionalProperties": true,
+          "title": "Configuration",
+          "type": "object"
+        }
+      },
+      "required": [
+        "model",
+        "projected",
+        "plan"
+      ],
+      "title": "TrialFitArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "trial-evaluate": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "fit": {
+          "additionalProperties": true,
+          "title": "Fit",
+          "type": "object"
+        },
+        "projected": {
+          "additionalProperties": true,
+          "title": "Projected",
+          "type": "object"
+        },
+        "plan": {
+          "additionalProperties": true,
+          "title": "Plan",
+          "type": "object"
+        },
+        "partition": {
+          "default": "validation",
+          "enum": [
+            "validation",
+            "test"
+          ],
+          "title": "Partition",
+          "type": "string"
+        },
+        "validation_receipt": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Validation Receipt"
+        }
+      },
+      "required": [
+        "fit",
+        "projected",
+        "plan"
+      ],
+      "title": "TrialEvaluationArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "trial-drift": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "fit": {
+          "additionalProperties": true,
+          "title": "Fit",
+          "type": "object"
+        },
+        "projected": {
+          "additionalProperties": true,
+          "title": "Projected",
+          "type": "object"
+        },
+        "plan": {
+          "additionalProperties": true,
+          "title": "Plan",
+          "type": "object"
+        }
+      },
+      "required": [
+        "fit",
+        "projected",
+        "plan"
+      ],
+      "title": "TrialDriftArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "collect-syscall-trials": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "plan": {
+          "additionalProperties": true,
+          "title": "Plan",
+          "type": "object"
+        },
+        "mapping": {
+          "additionalProperties": true,
+          "title": "Mapping",
+          "type": "object"
+        },
+        "group": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Group",
+          "type": "string"
+        },
+        "trials": {
+          "default": 64,
+          "maximum": 4096,
+          "minimum": 1,
+          "title": "Trials",
+          "type": "integer"
+        },
+        "seed": {
+          "default": 0,
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "configuration": {
+          "additionalProperties": true,
+          "title": "Configuration",
+          "type": "object"
+        }
+      },
+      "required": [
+        "plan",
+        "mapping",
+        "group"
+      ],
+      "title": "SyscallTrialsArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "run-native-composition": {
+    "empirical": true,
+    "parameters": {
+      "$defs": {
+        "DriftRule": {
+          "additionalProperties": false,
+          "properties": {
+            "family_wise_alpha": {
+              "exclusiveMaximum": 1,
+              "exclusiveMinimum": 0,
+              "title": "Family Wise Alpha",
+              "type": "number"
+            },
+            "minimum_observed_per_group": {
+              "description": "Minimum independently for every group and, for contextual GNN queries, every declared context; samples in another context never compensate",
+              "maximum": 4096,
+              "minimum": 1,
+              "title": "Minimum Observed Per Group",
+              "type": "integer"
+            },
+            "maximum_excluded_fraction": {
+              "maximum": 1,
+              "minimum": 0,
+              "title": "Maximum Excluded Fraction",
+              "type": "number"
+            },
+            "maximum_age_seconds": {
+              "exclusiveMinimum": 0,
+              "title": "Maximum Age Seconds",
+              "type": "number"
+            },
+            "action_on_drift": {
+              "const": "mark_stale_refit_required",
+              "default": "mark_stale_refit_required",
+              "title": "Action On Drift",
+              "type": "string"
+            }
+          },
+          "required": [
+            "family_wise_alpha",
+            "minimum_observed_per_group",
+            "maximum_excluded_fraction",
+            "maximum_age_seconds"
+          ],
+          "title": "DriftRule",
+          "type": "object"
+        },
+        "TrialPlan": {
+          "additionalProperties": false,
+          "properties": {
+            "schema_version": {
+              "const": "active-computeference.trial-calibration.v1",
+              "default": "active-computeference.trial-calibration.v1",
+              "title": "Schema Version",
+              "type": "string"
+            },
+            "plan_id": {
+              "title": "Plan Id",
+              "type": "string"
+            },
+            "admitted_at": {
+              "title": "Admitted At",
+              "type": "string"
+            },
+            "model_semantic_sha256": {
+              "title": "Model Semantic Sha256",
+              "type": "string"
+            },
+            "mapping_sha256": {
+              "title": "Mapping Sha256",
+              "type": "string"
+            },
+            "target_id": {
+              "title": "Target Id",
+              "type": "string"
+            },
+            "target_kind": {
+              "enum": [
+                "virtual",
+                "emulated"
+              ],
+              "title": "Target Kind",
+              "type": "string"
+            },
+            "boot_id": {
+              "title": "Boot Id",
+              "type": "string"
+            },
+            "workload_id": {
+              "title": "Workload Id",
+              "type": "string"
+            },
+            "workload_configuration_sha256": {
+              "title": "Workload Configuration Sha256",
+              "type": "string"
+            },
+            "collector_id": {
+              "title": "Collector Id",
+              "type": "string"
+            },
+            "collector_source_sha256": {
+              "title": "Collector Source Sha256",
+              "type": "string"
+            },
+            "fit_groups": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "title": "Fit Groups",
+              "type": "array"
+            },
+            "validation_groups": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "title": "Validation Groups",
+              "type": "array"
+            },
+            "test_groups": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "title": "Test Groups",
+              "type": "array"
+            },
+            "minimum_observed_per_group": {
+              "description": "Minimum independently for every group and every GNN-declared context; samples in another context never compensate",
+              "maximum": 4096,
+              "minimum": 1,
+              "title": "Minimum Observed Per Group",
+              "type": "integer"
+            },
+            "maximum_excluded_fraction": {
+              "maximum": 1,
+              "minimum": 0,
+              "title": "Maximum Excluded Fraction",
+              "type": "number"
+            },
+            "predictive_interval_mass": {
+              "exclusiveMaximum": 1,
+              "exclusiveMinimum": 0,
+              "title": "Predictive Interval Mass",
+              "type": "number"
+            },
+            "thresholds": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "maxProperties": 6,
+              "minProperties": 1,
+              "title": "Thresholds",
+              "type": "object"
+            },
+            "measurement_role": {
+              "title": "Measurement Role",
+              "type": "string"
+            },
+            "oracle_role": {
+              "title": "Oracle Role",
+              "type": "string"
+            },
+            "independence_assumptions": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "title": "Independence Assumptions",
+              "type": "array"
+            },
+            "observation_overhead": {
+              "title": "Observation Overhead",
+              "type": "string"
+            },
+            "drift": {
+              "$ref": "#/$defs/DriftRule"
+            }
+          },
+          "required": [
+            "plan_id",
+            "admitted_at",
+            "model_semantic_sha256",
+            "mapping_sha256",
+            "target_id",
+            "target_kind",
+            "boot_id",
+            "workload_id",
+            "workload_configuration_sha256",
+            "collector_id",
+            "collector_source_sha256",
+            "fit_groups",
+            "validation_groups",
+            "test_groups",
+            "minimum_observed_per_group",
+            "maximum_excluded_fraction",
+            "predictive_interval_mass",
+            "thresholds",
+            "measurement_role",
+            "oracle_role",
+            "independence_assumptions",
+            "observation_overhead",
+            "drift"
+          ],
+          "title": "TrialPlan",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "admission_record_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Admission Record Id"
+        },
+        "calibration_plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TrialPlan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "campaign": {
+          "enum": [
+            "request",
+            "storage",
+            "dma",
+            "boot",
+            "retry"
+          ],
+          "title": "Campaign",
+          "type": "string"
+        },
+        "group": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group"
+        }
+      },
+      "required": [
+        "campaign"
+      ],
+      "title": "NativeCompositionArgs",
+      "type": "object"
+    },
+    "execution_seconds": {
+      "request": 180,
+      "storage": 1800,
+      "dma": 600,
+      "boot": 1200,
+      "retry": 240
+    }
+  },
+  "profile-runtime": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "workload": {
+          "enum": [
+            "gnn_compile",
+            "layer_gnn_compile",
+            "hmm_smoothing",
+            "active_policy",
+            "rv32i_transition",
+            "causal_replay"
+          ],
+          "title": "Workload",
+          "type": "string"
+        },
+        "iterations": {
+          "default": 100,
+          "maximum": 1000,
+          "minimum": 1,
+          "title": "Iterations",
+          "type": "integer"
+        },
+        "repetitions": {
+          "default": 5,
+          "maximum": 15,
+          "minimum": 3,
+          "title": "Repetitions",
+          "type": "integer"
+        },
+        "sample_seconds": {
+          "default": 2,
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Sample Seconds",
+          "type": "integer"
+        },
+        "sampling_rate": {
+          "default": 1000,
+          "enum": [
+            250,
+            1000
+          ],
+          "title": "Sampling Rate",
+          "type": "integer"
+        },
+        "sampling_consistency": {
+          "default": "blocking",
+          "enum": [
+            "blocking",
+            "nonblocking"
+          ],
+          "title": "Sampling Consistency",
+          "type": "string"
+        },
+        "cpu_sampling_consistency": {
+          "default": "nonblocking",
+          "enum": [
+            "blocking",
+            "nonblocking"
+          ],
+          "title": "Cpu Sampling Consistency",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workload"
+      ],
+      "title": "RuntimeProfileArgs",
+      "type": "object"
+    },
+    "execution_seconds": 600
+  },
+  "collect-layer-campaign": {
+    "empirical": true,
+    "parameters": {
+      "$defs": {
+        "DriftRule": {
+          "additionalProperties": false,
+          "properties": {
+            "family_wise_alpha": {
+              "exclusiveMaximum": 1,
+              "exclusiveMinimum": 0,
+              "title": "Family Wise Alpha",
+              "type": "number"
+            },
+            "minimum_observed_per_group": {
+              "description": "Minimum independently for every group and, for contextual GNN queries, every declared context; samples in another context never compensate",
+              "maximum": 4096,
+              "minimum": 1,
+              "title": "Minimum Observed Per Group",
+              "type": "integer"
+            },
+            "maximum_excluded_fraction": {
+              "maximum": 1,
+              "minimum": 0,
+              "title": "Maximum Excluded Fraction",
+              "type": "number"
+            },
+            "maximum_age_seconds": {
+              "exclusiveMinimum": 0,
+              "title": "Maximum Age Seconds",
+              "type": "number"
+            },
+            "action_on_drift": {
+              "const": "mark_stale_refit_required",
+              "default": "mark_stale_refit_required",
+              "title": "Action On Drift",
+              "type": "string"
+            }
+          },
+          "required": [
+            "family_wise_alpha",
+            "minimum_observed_per_group",
+            "maximum_excluded_fraction",
+            "maximum_age_seconds"
+          ],
+          "title": "DriftRule",
+          "type": "object"
+        },
+        "TrialPlan": {
+          "additionalProperties": false,
+          "properties": {
+            "schema_version": {
+              "const": "active-computeference.trial-calibration.v1",
+              "default": "active-computeference.trial-calibration.v1",
+              "title": "Schema Version",
+              "type": "string"
+            },
+            "plan_id": {
+              "title": "Plan Id",
+              "type": "string"
+            },
+            "admitted_at": {
+              "title": "Admitted At",
+              "type": "string"
+            },
+            "model_semantic_sha256": {
+              "title": "Model Semantic Sha256",
+              "type": "string"
+            },
+            "mapping_sha256": {
+              "title": "Mapping Sha256",
+              "type": "string"
+            },
+            "target_id": {
+              "title": "Target Id",
+              "type": "string"
+            },
+            "target_kind": {
+              "enum": [
+                "virtual",
+                "emulated"
+              ],
+              "title": "Target Kind",
+              "type": "string"
+            },
+            "boot_id": {
+              "title": "Boot Id",
+              "type": "string"
+            },
+            "workload_id": {
+              "title": "Workload Id",
+              "type": "string"
+            },
+            "workload_configuration_sha256": {
+              "title": "Workload Configuration Sha256",
+              "type": "string"
+            },
+            "collector_id": {
+              "title": "Collector Id",
+              "type": "string"
+            },
+            "collector_source_sha256": {
+              "title": "Collector Source Sha256",
+              "type": "string"
+            },
+            "fit_groups": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "title": "Fit Groups",
+              "type": "array"
+            },
+            "validation_groups": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "title": "Validation Groups",
+              "type": "array"
+            },
+            "test_groups": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "title": "Test Groups",
+              "type": "array"
+            },
+            "minimum_observed_per_group": {
+              "description": "Minimum independently for every group and every GNN-declared context; samples in another context never compensate",
+              "maximum": 4096,
+              "minimum": 1,
+              "title": "Minimum Observed Per Group",
+              "type": "integer"
+            },
+            "maximum_excluded_fraction": {
+              "maximum": 1,
+              "minimum": 0,
+              "title": "Maximum Excluded Fraction",
+              "type": "number"
+            },
+            "predictive_interval_mass": {
+              "exclusiveMaximum": 1,
+              "exclusiveMinimum": 0,
+              "title": "Predictive Interval Mass",
+              "type": "number"
+            },
+            "thresholds": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "maxProperties": 6,
+              "minProperties": 1,
+              "title": "Thresholds",
+              "type": "object"
+            },
+            "measurement_role": {
+              "title": "Measurement Role",
+              "type": "string"
+            },
+            "oracle_role": {
+              "title": "Oracle Role",
+              "type": "string"
+            },
+            "independence_assumptions": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "title": "Independence Assumptions",
+              "type": "array"
+            },
+            "observation_overhead": {
+              "title": "Observation Overhead",
+              "type": "string"
+            },
+            "drift": {
+              "$ref": "#/$defs/DriftRule"
+            }
+          },
+          "required": [
+            "plan_id",
+            "admitted_at",
+            "model_semantic_sha256",
+            "mapping_sha256",
+            "target_id",
+            "target_kind",
+            "boot_id",
+            "workload_id",
+            "workload_configuration_sha256",
+            "collector_id",
+            "collector_source_sha256",
+            "fit_groups",
+            "validation_groups",
+            "test_groups",
+            "minimum_observed_per_group",
+            "maximum_excluded_fraction",
+            "predictive_interval_mass",
+            "thresholds",
+            "measurement_role",
+            "oracle_role",
+            "independence_assumptions",
+            "observation_overhead",
+            "drift"
+          ],
+          "title": "TrialPlan",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "profile_id": {
+          "pattern": "^(H(0[1-9]|1[0-4])|S(0[1-9]|1[0-6]))$",
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "group": {
+          "enum": [
+            "fit",
+            "validation",
+            "heldout"
+          ],
+          "title": "Group",
+          "type": "string"
+        },
+        "repetitions": {
+          "default": 1,
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Repetitions",
+          "type": "integer"
+        },
+        "calibration_plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TrialPlan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "profile_id",
+        "group"
+      ],
+      "title": "LayerCollectionArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "assess-native-pairs": {
+    "empirical": false,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "protocol": {
+          "additionalProperties": true,
+          "title": "Protocol",
+          "type": "object"
+        },
+        "cases": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "maxItems": 4096,
+          "title": "Cases",
+          "type": "array"
+        }
+      },
+      "required": [
+        "protocol",
+        "cases"
+      ],
+      "title": "NativePairArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "provision-network-tools": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "jobs": {
+          "default": 2,
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Jobs",
+          "type": "integer"
+        }
+      },
+      "title": "NativeProvisionArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "prepare-native-cohort": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "cohort_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cohort Id"
+        }
+      },
+      "title": "NativeCohortArgs",
+      "type": "object"
+    },
+    "execution_seconds": 300
+  },
+  "run-cohort-layer": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "admission_record_id": {
+          "title": "Admission Record Id",
+          "type": "string"
+        },
+        "profile_id": {
+          "pattern": "^(H(0[1-9]|1[0-4])|S(0[1-9]|1[0-6]))$",
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "phase": {
+          "enum": [
+            "fit",
+            "validation",
+            "heldout"
+          ],
+          "title": "Phase",
+          "type": "string"
+        }
+      },
+      "required": [
+        "admission_record_id",
+        "profile_id",
+        "phase"
+      ],
+      "title": "NativeCohortLayerArgs",
+      "type": "object"
+    },
+    "execution_seconds": 3600
+  },
+  "assess-cohort": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "admission_record_id": {
+          "title": "Admission Record Id",
+          "type": "string"
+        },
+        "composition_record_ids": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "propertyNames": {
+                "enum": [
+                  "request",
+                  "storage",
+                  "dma",
+                  "boot",
+                  "retry"
+                ]
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Composition Record Ids"
+        },
+        "coverage_record_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coverage Record Id"
+        }
+      },
+      "required": [
+        "admission_record_id"
+      ],
+      "title": "NativeCohortAssessmentArgs",
+      "type": "object"
+    },
+    "execution_seconds": 900
+  },
+  "retain-source-coverage": {
+    "empirical": false,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "receipts": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Receipts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "receipts"
+      ],
+      "title": "CoverageRetentionArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "profile-network-collector": {
+    "empirical": true,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "profile_id": {
+          "enum": [
+            "S04",
+            "S05",
+            "S06",
+            "S07",
+            "S08",
+            "S11",
+            "S12",
+            "S13",
+            "S14",
+            "S16"
+          ],
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "group": {
+          "default": "fit-01",
+          "enum": [
+            "fit-01",
+            "fit-02"
+          ],
+          "title": "Group",
+          "type": "string"
+        },
+        "mode": {
+          "default": "trace",
+          "enum": [
+            "baseline",
+            "trace",
+            "memory",
+            "wall",
+            "cpu",
+            "flamegraph"
+          ],
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "profile_id"
+      ],
+      "title": "NetworkProfileArgs",
+      "type": "object"
+    },
+    "execution_seconds": 420
+  },
+  "model-catalog": {
+    "empirical": false,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "Empty",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "validate-model-catalog": {
+    "empirical": false,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "catalog": {
+          "additionalProperties": true,
+          "title": "Catalog",
+          "type": "object"
+        }
+      },
+      "required": [
+        "catalog"
+      ],
+      "title": "CatalogValidationArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  },
+  "compose-models": {
+    "empirical": true,
+    "parameters": {
+      "$defs": {
+        "ComponentSpec": {
+          "additionalProperties": false,
+          "properties": {
+            "component_id": {
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+              "title": "Component Id",
+              "type": "string"
+            },
+            "profile_id": {
+              "anyOf": [
+                {
+                  "pattern": "^(H(0[1-9]|1[0-4])|S(0[1-9]|1[0-6]))$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Profile Id"
+            },
+            "mathematical_control": {
+              "anyOf": [
+                {
+                  "maxLength": 4096,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Mathematical Control"
+            },
+            "observable_id": {
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+              "title": "Observable Id",
+              "type": "string"
+            },
+            "units": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "title": "Units",
+              "type": "string"
+            },
+            "model_refs": {
+              "maxProperties": 8,
+              "minProperties": 1,
+              "patternProperties": {
+                "^[A-Za-z][A-Za-z0-9_.-]{0,63}$": {
+                  "type": "string"
+                }
+              },
+              "title": "Model Refs",
+              "type": "object"
+            },
+            "observations": {
+              "items": {},
+              "maxItems": 4096,
+              "title": "Observations",
+              "type": "array"
+            }
+          },
+          "required": [
+            "component_id",
+            "observable_id",
+            "units",
+            "model_refs",
+            "observations"
+          ],
+          "title": "ComponentSpec",
+          "type": "object"
+        },
+        "CompositionSpec": {
+          "additionalProperties": false,
+          "properties": {
+            "schema_version": {
+              "const": "active-computeference.finite-regime-composition.v1",
+              "title": "Schema Version",
+              "type": "string"
+            },
+            "composition_id": {
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+              "title": "Composition Id",
+              "type": "string"
+            },
+            "scope": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "title": "Scope",
+              "type": "string"
+            },
+            "assumptions": {
+              "items": {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "title": "Assumptions",
+              "type": "array"
+            },
+            "regimes": {
+              "items": {
+                "$ref": "#/$defs/RegimeSpec"
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "title": "Regimes",
+              "type": "array"
+            },
+            "components": {
+              "items": {
+                "$ref": "#/$defs/ComponentSpec"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "title": "Components",
+              "type": "array"
+            }
+          },
+          "required": [
+            "schema_version",
+            "composition_id",
+            "scope",
+            "assumptions",
+            "regimes",
+            "components"
+          ],
+          "title": "CompositionSpec",
+          "type": "object"
+        },
+        "RegimeSpec": {
+          "additionalProperties": false,
+          "properties": {
+            "regime_id": {
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+              "title": "Regime Id",
+              "type": "string"
+            },
+            "prior": {
+              "exclusiveMinimum": 0,
+              "maximum": 1,
+              "title": "Prior",
+              "type": "number"
+            }
+          },
+          "required": [
+            "regime_id",
+            "prior"
+          ],
+          "title": "RegimeSpec",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "specification": {
+          "$ref": "#/$defs/CompositionSpec"
+        }
+      },
+      "required": [
+        "specification"
+      ],
+      "title": "ComposeModelsArgs",
+      "type": "object"
+    },
+    "execution_seconds": 300
+  },
+  "model-explorer": {
+    "empirical": false,
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "destination": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Destination",
+          "type": "string"
+        },
+        "composition": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Composition"
+        }
+      },
+      "required": [
+        "destination"
+      ],
+      "title": "ModelExplorerArgs",
+      "type": "object"
+    },
+    "execution_seconds": 1800
+  }
+}

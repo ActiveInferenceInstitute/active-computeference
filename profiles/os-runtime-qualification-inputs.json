@@ -1,0 +1,1165 @@
+{
+  "schema_version": "active-computeference.os-runtime-admission-inputs.v1",
+  "scope": "Pure source/configuration metadata for original pre-collection admission; no empirical or qualification assertion",
+  "profiles": {
+    "H09": {
+      "identity": {
+        "collector_id": "H09-native-os-runtime-v4",
+        "collector_source_sha256": "e9508678577e1b896b53a4e1a61548f40acd6ec7bdaa17abf4c01235a48ee6c8",
+        "collector_sources": {
+          "src/active_computeference/native/os_runtime/__init__.py": "478c5add2580c728609e01b58eea9e65e6404ae13b59743a6fac70e6b2d4d7e9",
+          "src/active_computeference/native/os_runtime/artifacts.py": "4777eefcc1b0c14c793e47bc7be21c693e0902f05bbf9da205ffd747a390768c",
+          "src/active_computeference/native/os_runtime/calibration.py": "22d62ca419e91fdcf749e66549c42610094a4ff9bf853f36c507ad1ec4a98eea",
+          "src/active_computeference/native/os_runtime/collector.py": "a4a5db9abdac28f31ae7cbc9e56c1a681e134c7c41a0b8b1709bca1ed21c658d",
+          "src/active_computeference/native/os_runtime/conformance.py": "9ce64c163a96ac58ef4b66bb4df673cf84019897d93b0e27374ed62a874f666d",
+          "src/active_computeference/native/os_runtime/contracts.py": "43908d7499cf2f244d618fe9212d665153025cbb83bbd381172e9b269e809364",
+          "src/active_computeference/native/os_runtime/inner.py": "cbc5d0d42adff762db0f46a65160c2e709c09ae0ed3a2e389cb95fe0386bbdbb",
+          "src/active_computeference/native/os_runtime/jfr_clock.py": "3466fd58b7343d727fee2b0c7b9436de9b41c7a30a2b19ab21e94d457b17bab3",
+          "src/active_computeference/native/os_runtime/languages.py": "249f7e603711ccea191ac9dd8520773d208bda125079ce1735ea4584bb886d06",
+          "src/active_computeference/native/os_runtime/ltp.py": "509e8a071c964c82f8a87f517b2a2555487013175c67fcb7e774f71a1e239843",
+          "src/active_computeference/native/os_runtime/official_wasm.py": "5a84a1ddf1debee222fab9e5e1776a424626f213114b6f6d0e801fa82f091ba4",
+          "src/active_computeference/native/os_runtime/retry_actor.py": "f0d8eb5de89a86f1d060fb52c5cccf0dbb15155ea32a9376ddfdf4b1fe4f2f6e",
+          "src/active_computeference/native/os_runtime/storage.py": "22c63354534e237f3a7321df1101db69853cafa2702d81c4edaf1b1b5b254acb",
+          "src/active_computeference/native/os_runtime/storage_campaign.py": "527dbc2c6d7ad3420de24433acc22d5e24689d5458d05667f69876dc23921d00",
+          "lab/native-assets/os-runtime/init": "495a2cef2d16b136c1025e9b9f0c9be6ebbea0c64d1cc80e5f2a95c3669f81a2",
+          "lab/native-assets/os-runtime/os_matrix.c": "033fecb21534e3caae4a622821e18cd2329392e1da2d9bacb9a69fa31a49d86a",
+          "profiles/os-runtime-native-pins.json": "8b836eeb29af98c20f9f44a7b1d3557e037850da528d6a2c955e466c9ca1fa17",
+          "src/active_computeference/native/kernel_fixture.py": "6159b57528a05f986a908bb4ddcf946b12c67aaf56612678525a08c321ce497e",
+          "src/active_computeference/native/storage_composition.py": "69d01fbfb90757187d78a2885392ff93c2fce0432466ad571f08bfab9bfc55d4",
+          "src/active_computeference/native/language_trials.py": "564e86d5d56d73c15d01774da3a624755e305d490b93604dc90c5e6deabf54e9",
+          "src/active_computeference/native/compiler_refinement.py": "6f46d40f1dcfa75114ef91011bd611876c7a1c7beceea498c84588ffedc7c443"
+        },
+        "workload_id": "H09-reserved-native-query-v4",
+        "target_kind": "virtual"
+      },
+      "configuration": {
+        "configuration": {
+          "schema_version": "active-computeference.os-runtime-configuration.v4",
+          "profile_id": "H09",
+          "workload_id": "H09-reserved-native-query-v4",
+          "groups": {
+            "fit": {
+              "seed": 1009,
+              "native_trials": 128,
+              "success_errno_adversary": "EBADF9 deliberately remains stale after successful read; classify return contract before errno",
+              "pipe_byte": 89,
+              "blocking_byte": 74,
+              "exit_status": 31
+            },
+            "validation": {
+              "seed": 2009,
+              "native_trials": 128,
+              "success_errno_adversary": "EBADF9 deliberately remains stale after successful read; classify return contract before errno",
+              "pipe_byte": 90,
+              "blocking_byte": 75,
+              "exit_status": 32
+            },
+            "heldout": {
+              "seed": 3009,
+              "native_trials": 128,
+              "success_errno_adversary": "EBADF9 deliberately remains stale after successful read; classify return contract before errno",
+              "pipe_byte": 91,
+              "blocking_byte": 76,
+              "exit_status": 33
+            }
+          },
+          "configuration_scope": "whole prespecified group schedule; individual configuration differences remain explicit and never erased",
+          "unsupported": "Physical timing/power loss and unadmitted features are outside this virtual/emulated profile"
+        },
+        "workload_configuration_sha256": "16a0aa6110670a8b2c7c3b419426d159c003074d834356c53741cdf5811feb62"
+      },
+      "mapping": {
+        "schema_version": "active-computeference.trial-mapping.v1",
+        "mapping_id": "H09-native-query-v4",
+        "profile_id": "H09",
+        "query_description": "H09 native workload-conditioned event query",
+        "native_clause": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/read.html; https://pubs.opengroup.org/onlinepubs/9799919799/functions/wait.html; https://man7.org/linux/man-pages/man2/sigaction.2.html",
+        "event_kind": "H09.native.query",
+        "source": "H09.native-observer",
+        "destination": "H09.gnn-query",
+        "semantics": "syscall_errno_v1",
+        "field": "errno",
+        "value_kind": "uint",
+        "width_bits": 32,
+        "units": "POSIX errno",
+        "address_space": null,
+        "endianness": null,
+        "reference_field": null,
+        "return_field": "return_value",
+        "return_width_bits": 64,
+        "return_units": "bytes",
+        "selected_errnos": [
+          9
+        ],
+        "positive_values": [],
+        "negative_values": [],
+        "allowed_clock_kinds": [
+          "empirical"
+        ],
+        "missing_outcomes": [
+          "missing",
+          "censored"
+        ],
+        "assumptions": [
+          "Independent reference roles and native process semantics remain separate; no probe verdict supplies an event",
+          "Shared runtime, boot and stimulus induce dependence; this bounded model is workload-conditioned and does not certify production incidence"
+        ]
+      },
+      "normative_model_ref": "models/layers/H09.gnn.md",
+      "model_sha256": "c01e756012267b91bb867ab462917cbaa80134db69a9d2de6b54409b6659a5b5",
+      "empirical_model_ref": "models/queries/H09_syscall_errno.gnn.md",
+      "empirical_model_sha256": "3a9d45ed1981a2fd2ee438ade9118173ef152dadad71375ef2395400a1d1b473",
+      "source_clauses": [
+        "https://pubs.opengroup.org/onlinepubs/9799919799/functions/read.html",
+        "https://pubs.opengroup.org/onlinepubs/9799919799/functions/wait.html",
+        "https://man7.org/linux/man-pages/man2/sigaction.2.html"
+      ],
+      "oracle_implementation_hashes": {
+        "src/active_computeference/native/os_runtime/storage.py": "22c63354534e237f3a7321df1101db69853cafa2702d81c4edaf1b1b5b254acb",
+        "src/active_computeference/native/os_runtime/contracts.py": "43908d7499cf2f244d618fe9212d665153025cbb83bbd381172e9b269e809364",
+        "src/active_computeference/native/os_runtime/conformance.py": "9ce64c163a96ac58ef4b66bb4df673cf84019897d93b0e27374ed62a874f666d",
+        "src/active_computeference/native/os_runtime/jfr_clock.py": "3466fd58b7343d727fee2b0c7b9436de9b41c7a30a2b19ab21e94d457b17bab3",
+        "src/active_computeference/native/os_runtime/languages.py": "249f7e603711ccea191ac9dd8520773d208bda125079ce1735ea4584bb886d06",
+        "src/active_computeference/native/os_runtime/official_wasm.py": "5a84a1ddf1debee222fab9e5e1776a424626f213114b6f6d0e801fa82f091ba4"
+      }
+    },
+    "H10": {
+      "identity": {
+        "collector_id": "H10-native-os-runtime-v4",
+        "collector_source_sha256": "e9508678577e1b896b53a4e1a61548f40acd6ec7bdaa17abf4c01235a48ee6c8",
+        "collector_sources": {
+          "src/active_computeference/native/os_runtime/__init__.py": "478c5add2580c728609e01b58eea9e65e6404ae13b59743a6fac70e6b2d4d7e9",
+          "src/active_computeference/native/os_runtime/artifacts.py": "4777eefcc1b0c14c793e47bc7be21c693e0902f05bbf9da205ffd747a390768c",
+          "src/active_computeference/native/os_runtime/calibration.py": "22d62ca419e91fdcf749e66549c42610094a4ff9bf853f36c507ad1ec4a98eea",
+          "src/active_computeference/native/os_runtime/collector.py": "a4a5db9abdac28f31ae7cbc9e56c1a681e134c7c41a0b8b1709bca1ed21c658d",
+          "src/active_computeference/native/os_runtime/conformance.py": "9ce64c163a96ac58ef4b66bb4df673cf84019897d93b0e27374ed62a874f666d",
+          "src/active_computeference/native/os_runtime/contracts.py": "43908d7499cf2f244d618fe9212d665153025cbb83bbd381172e9b269e809364",
+          "src/active_computeference/native/os_runtime/inner.py": "cbc5d0d42adff762db0f46a65160c2e709c09ae0ed3a2e389cb95fe0386bbdbb",
+          "src/active_computeference/native/os_runtime/jfr_clock.py": "3466fd58b7343d727fee2b0c7b9436de9b41c7a30a2b19ab21e94d457b17bab3",
+          "src/active_computeference/native/os_runtime/languages.py": "249f7e603711ccea191ac9dd8520773d208bda125079ce1735ea4584bb886d06",
+          "src/active_computeference/native/os_runtime/ltp.py": "509e8a071c964c82f8a87f517b2a2555487013175c67fcb7e774f71a1e239843",
+          "src/active_computeference/native/os_runtime/official_wasm.py": "5a84a1ddf1debee222fab9e5e1776a424626f213114b6f6d0e801fa82f091ba4",
+          "src/active_computeference/native/os_runtime/retry_actor.py": "f0d8eb5de89a86f1d060fb52c5cccf0dbb15155ea32a9376ddfdf4b1fe4f2f6e",
+          "src/active_computeference/native/os_runtime/storage.py": "22c63354534e237f3a7321df1101db69853cafa2702d81c4edaf1b1b5b254acb",
+          "src/active_computeference/native/os_runtime/storage_campaign.py": "527dbc2c6d7ad3420de24433acc22d5e24689d5458d05667f69876dc23921d00",
+          "lab/native-assets/os-runtime/init": "495a2cef2d16b136c1025e9b9f0c9be6ebbea0c64d1cc80e5f2a95c3669f81a2",
+          "lab/native-assets/os-runtime/os_matrix.c": "033fecb21534e3caae4a622821e18cd2329392e1da2d9bacb9a69fa31a49d86a",
+          "profiles/os-runtime-native-pins.json": "8b836eeb29af98c20f9f44a7b1d3557e037850da528d6a2c955e466c9ca1fa17",
+          "src/active_computeference/native/kernel_fixture.py": "6159b57528a05f986a908bb4ddcf946b12c67aaf56612678525a08c321ce497e",
+          "src/active_computeference/native/storage_composition.py": "69d01fbfb90757187d78a2885392ff93c2fce0432466ad571f08bfab9bfc55d4",
+          "src/active_computeference/native/language_trials.py": "564e86d5d56d73c15d01774da3a624755e305d490b93604dc90c5e6deabf54e9",
+          "src/active_computeference/native/compiler_refinement.py": "6f46d40f1dcfa75114ef91011bd611876c7a1c7beceea498c84588ffedc7c443"
+        },
+        "workload_id": "H10-reserved-native-query-v4",
+        "target_kind": "emulated"
+      },
+      "configuration": {
+        "configuration": {
+          "schema_version": "active-computeference.os-runtime-configuration.v4",
+          "profile_id": "H10",
+          "workload_id": "H10-reserved-native-query-v4",
+          "groups": {
+            "fit": {
+              "seed": 1009,
+              "yield_trials": 32,
+              "deadline_ns": 1000000,
+              "futex_timeout_ns": 2000000,
+              "timer_expiry_ns": 6000000,
+              "tracing": "sched_switch enabled; missing/lost trace rejects attribution; observer overhead included"
+            },
+            "validation": {
+              "seed": 2009,
+              "yield_trials": 48,
+              "deadline_ns": 1000000,
+              "futex_timeout_ns": 4000000,
+              "timer_expiry_ns": 12000000,
+              "tracing": "sched_switch enabled; missing/lost trace rejects attribution; observer overhead included"
+            },
+            "heldout": {
+              "seed": 3009,
+              "yield_trials": 64,
+              "deadline_ns": 1000000,
+              "futex_timeout_ns": 6000000,
+              "timer_expiry_ns": 18000000,
+              "tracing": "sched_switch enabled; missing/lost trace rejects attribution; observer overhead included"
+            }
+          },
+          "configuration_scope": "whole prespecified group schedule; individual configuration differences remain explicit and never erased",
+          "unsupported": "Physical timing/power loss and unadmitted features are outside this virtual/emulated profile"
+        },
+        "workload_configuration_sha256": "dda50b9c0896248b55357367915641c447faebc41242f0a45088462b5a5576c6"
+      },
+      "mapping": {
+        "schema_version": "active-computeference.trial-mapping.v1",
+        "mapping_id": "H10-native-query-v4",
+        "profile_id": "H10",
+        "query_description": "H10 native workload-conditioned event query",
+        "native_clause": "https://man7.org/linux/man-pages/man2/futex.2.html; https://man7.org/linux/man-pages/man2/timerfd_create.2.html; https://www.kernel.org/doc/html/latest/trace/ftrace.html",
+        "event_kind": "H10.native.query",
+        "source": "H10.native-observer",
+        "destination": "H10.gnn-query",
+        "semantics": "integer_classes_v1",
+        "field": "deadline_exceeded",
+        "value_kind": "uint",
+        "width_bits": 8,
+        "units": "binary deadline exceedance",
+        "address_space": null,
+        "endianness": null,
+        "reference_field": null,
+        "return_field": null,
+        "return_width_bits": null,
+        "return_units": null,
+        "selected_errnos": [],
+        "positive_values": [
+          1
+        ],
+        "negative_values": [
+          0
+        ],
+        "allowed_clock_kinds": [
+          "empirical"
+        ],
+        "missing_outcomes": [
+          "missing",
+          "censored"
+        ],
+        "assumptions": [
+          "Independent reference roles and native process semantics remain separate; no probe verdict supplies an event",
+          "Shared runtime, boot and stimulus induce dependence; this bounded model is workload-conditioned and does not certify production incidence"
+        ]
+      },
+      "normative_model_ref": "models/layers/H10.gnn.md",
+      "model_sha256": "bc506b0d9f6743e6564c4d3981e6f19e7911c949691c18e96cf07b981733c85c",
+      "empirical_model_ref": "models/queries/H10_deadline_exceedance.gnn.md",
+      "empirical_model_sha256": "b23b5016565f3ecd024dd84ecb24a7d679a17c690ce25a17445d72a8e7fbe737",
+      "source_clauses": [
+        "https://man7.org/linux/man-pages/man2/futex.2.html",
+        "https://man7.org/linux/man-pages/man2/timerfd_create.2.html",
+        "https://www.kernel.org/doc/html/latest/trace/ftrace.html"
+      ],
+      "oracle_implementation_hashes": {
+        "src/active_computeference/native/os_runtime/storage.py": "22c63354534e237f3a7321df1101db69853cafa2702d81c4edaf1b1b5b254acb",
+        "src/active_computeference/native/os_runtime/contracts.py": "43908d7499cf2f244d618fe9212d665153025cbb83bbd381172e9b269e809364",
+        "src/active_computeference/native/os_runtime/conformance.py": "9ce64c163a96ac58ef4b66bb4df673cf84019897d93b0e27374ed62a874f666d",
+        "src/active_computeference/native/os_runtime/jfr_clock.py": "3466fd58b7343d727fee2b0c7b9436de9b41c7a30a2b19ab21e94d457b17bab3",
+        "src/active_computeference/native/os_runtime/languages.py": "249f7e603711ccea191ac9dd8520773d208bda125079ce1735ea4584bb886d06",
+        "src/active_computeference/native/os_runtime/official_wasm.py": "5a84a1ddf1debee222fab9e5e1776a424626f213114b6f6d0e801fa82f091ba4"
+      }
+    },
+    "H11": {
+      "identity": {
+        "collector_id": "H11-native-os-runtime-v4",
+        "collector_source_sha256": "e9508678577e1b896b53a4e1a61548f40acd6ec7bdaa17abf4c01235a48ee6c8",
+        "collector_sources": {
+          "src/active_computeference/native/os_runtime/__init__.py": "478c5add2580c728609e01b58eea9e65e6404ae13b59743a6fac70e6b2d4d7e9",
+          "src/active_computeference/native/os_runtime/artifacts.py": "4777eefcc1b0c14c793e47bc7be21c693e0902f05bbf9da205ffd747a390768c",
+          "src/active_computeference/native/os_runtime/calibration.py": "22d62ca419e91fdcf749e66549c42610094a4ff9bf853f36c507ad1ec4a98eea",
+          "src/active_computeference/native/os_runtime/collector.py": "a4a5db9abdac28f31ae7cbc9e56c1a681e134c7c41a0b8b1709bca1ed21c658d",
+          "src/active_computeference/native/os_runtime/conformance.py": "9ce64c163a96ac58ef4b66bb4df673cf84019897d93b0e27374ed62a874f666d",
+          "src/active_computeference/native/os_runtime/contracts.py": "43908d7499cf2f244d618fe9212d665153025cbb83bbd381172e9b269e809364",
+          "src/active_computeference/native/os_runtime/inner.py": "cbc5d0d42adff762db0f46a65160c2e709c09ae0ed3a2e389cb95fe0386bbdbb",
+          "src/active_computeference/native/os_runtime/jfr_clock.py": "3466fd58b7343d727fee2b0c7b9436de9b41c7a30a2b19ab21e94d457b17bab3",
+          "src/active_computeference/native/os_runtime/languages.py": "249f7e603711ccea191ac9dd8520773d208bda125079ce1735ea4584bb886d06",
+          "src/active_computeference/native/os_runtime/ltp.py": "509e8a071c964c82f8a87f517b2a2555487013175c67fcb7e774f71a1e239843",
+          "src/active_computeference/native/os_runtime/official_wasm.py": "5a84a1ddf1debee222fab9e5e1776a424626f213114b6f6d0e801fa82f091ba4",
+          "src/active_computeference/native/os_runtime/retry_actor.py": "f0d8eb5de89a86f1d060fb52c5cccf0dbb15155ea32a9376ddfdf4b1fe4f2f6e",
+          "src/active_computeference/native/os_runtime/storage.py": "22c63354534e237f3a7321df1101db69853cafa2702d81c4edaf1b1b5b254acb",
+          "src/active_computeference/native/os_runtime/storage_campaign.py": "527dbc2c6d7ad3420de24433acc22d5e24689d5458d05667f69876dc23921d00",
+          "lab/native-assets/os-runtime/init": "495a2cef2d16b136c1025e9b9f0c9be6ebbea0c64d1cc80e5f2a95c3669f81a2",
+          "lab/native-assets/os-runtime/os_matrix.c": "033fecb21534e3caae4a622821e18cd2329392e1da2d9bacb9a69fa31a49d86a",
+          "profiles/os-runtime-native-pins.json": "8b836eeb29af98c20f9f44a7b1d3557e037850da528d6a2c955e466c9ca1fa17",
+          "src/active_computeference/native/kernel_fixture.py": "6159b57528a05f986a908bb4ddcf946b12c67aaf56612678525a08c321ce497e",
+          "src/active_computeference/native/storage_composition.py": "69d01fbfb90757187d78a2885392ff93c2fce0432466ad571f08bfab9bfc55d4",
+          "src/active_computeference/native/language_trials.py": "564e86d5d56d73c15d01774da3a624755e305d490b93604dc90c5e6deabf54e9",
+          "src/active_computeference/native/compiler_refinement.py": "6f46d40f1dcfa75114ef91011bd611876c7a1c7beceea498c84588ffedc7c443"
+        },
+        "workload_id": "H11-reserved-native-query-v4",
+        "target_kind": "emulated"
+      },
+      "configuration": {
+        "configuration": {
+          "schema_version": "active-computeference.os-runtime-configuration.v4",
+          "profile_id": "H11",
+          "workload_id": "H11-reserved-native-query-v4",
+          "groups": {
+            "fit": {
+              "seed": 1009,
+              "native_trials": 128,
+              "fresh_pages": 128,
+              "private_parent_byte": 49,
+              "alias_byte": 97
+            },
+            "validation": {
+              "seed": 2009,
+              "native_trials": 128,
+              "fresh_pages": 192,
+              "private_parent_byte": 50,
+              "alias_byte": 98
+            },
+            "heldout": {
+              "seed": 3009,
+              "native_trials": 128,
+              "fresh_pages": 256,
+              "private_parent_byte": 51,
+              "alias_byte": 99
+            }
+          },
+          "configuration_scope": "whole prespecified group schedule; individual configuration differences remain explicit and never erased",
+          "unsupported": "Physical timing/power loss and unadmitted features are outside this virtual/emulated profile"
+        },
+        "workload_configuration_sha256": "c372fd24fe8bfb8c8e704d6a5b70ace18ceec1810a05d0c8b0e9f6bdea8c997c"
+      },
+      "mapping": {
+        "schema_version": "active-computeference.trial-mapping.v1",
+        "mapping_id": "H11-native-query-v4",
+        "profile_id": "H11",
+        "query_description": "H11 native workload-conditioned event query",
+        "native_clause": "https://man7.org/linux/man-pages/man2/mmap.2.html; https://man7.org/linux/man-pages/man2/mprotect.2.html",
+        "event_kind": "H11.native.query",
+        "source": "H11.native-observer",
+        "destination": "H11.gnn-query",
+        "semantics": "integer_classes_v1",
+        "field": "child_status",
+        "value_kind": "sint",
+        "width_bits": 32,
+        "units": "Linux wait status encoding signal as negative",
+        "address_space": null,
+        "endianness": null,
+        "reference_field": null,
+        "return_field": null,
+        "return_width_bits": null,
+        "return_units": null,
+        "selected_errnos": [],
+        "positive_values": [
+          -11
+        ],
+        "negative_values": [
+          0
+        ],
+        "allowed_clock_kinds": [
+          "empirical"
+        ],
+        "missing_outcomes": [
+          "missing",
+          "censored"
+        ],
+        "assumptions": [
+          "Independent reference roles and native process semantics remain separate; no probe verdict supplies an event",
+          "Shared runtime, boot and stimulus induce dependence; this bounded model is workload-conditioned and does not certify production incidence"
+        ]
+      },
+      "normative_model_ref": "models/layers/H11.gnn.md",
+      "model_sha256": "082ab171205d9dedda35a0d8c0304b9f015f402b93c61baab16a0fa34bd3663d",
+      "empirical_model_ref": "models/queries/H11_page_fault.gnn.md",
+      "empirical_model_sha256": "c3e333316e5f4f2f585a76747a9dfb029712b40e1d29b927fdac5b5f4cccd945",
+      "source_clauses": [
+        "https://man7.org/linux/man-pages/man2/mmap.2.html",
+        "https://man7.org/linux/man-pages/man2/mprotect.2.html"
+      ],
+      "oracle_implementation_hashes": {
+        "src/active_computeference/native/os_runtime/storage.py": "22c63354534e237f3a7321df1101db69853cafa2702d81c4edaf1b1b5b254acb",
+        "src/active_computeference/native/os_runtime/contracts.py": "43908d7499cf2f244d618fe9212d665153025cbb83bbd381172e9b269e809364",
+        "src/active_computeference/native/os_runtime/conformance.py": "9ce64c163a96ac58ef4b66bb4df673cf84019897d93b0e27374ed62a874f666d",
+        "src/active_computeference/native/os_runtime/jfr_clock.py": "3466fd58b7343d727fee2b0c7b9436de9b41c7a30a2b19ab21e94d457b17bab3",
+        "src/active_computeference/native/os_runtime/languages.py": "249f7e603711ccea191ac9dd8520773d208bda125079ce1735ea4584bb886d06",
+        "src/active_computeference/native/os_runtime/official_wasm.py": "5a84a1ddf1debee222fab9e5e1776a424626f213114b6f6d0e801fa82f091ba4"
+      }
+    },
+    "H12": {
+      "identity": {
+        "collector_id": "H12-native-os-runtime-v4",
+        "collector_source_sha256": "e9508678577e1b896b53a4e1a61548f40acd6ec7bdaa17abf4c01235a48ee6c8",
+        "collector_sources": {
+          "src/active_computeference/native/os_runtime/__init__.py": "478c5add2580c728609e01b58eea9e65e6404ae13b59743a6fac70e6b2d4d7e9",
+          "src/active_computeference/native/os_runtime/artifacts.py": "4777eefcc1b0c14c793e47bc7be21c693e0902f05bbf9da205ffd747a390768c",
+          "src/active_computeference/native/os_runtime/calibration.py": "22d62ca419e91fdcf749e66549c42610094a4ff9bf853f36c507ad1ec4a98eea",
+          "src/active_computeference/native/os_runtime/collector.py": "a4a5db9abdac28f31ae7cbc9e56c1a681e134c7c41a0b8b1709bca1ed21c658d",
+          "src/active_computeference/native/os_runtime/conformance.py": "9ce64c163a96ac58ef4b66bb4df673cf84019897d93b0e27374ed62a874f666d",
+          "src/active_computeference/native/os_runtime/contracts.py": "43908d7499cf2f244d618fe9212d665153025cbb83bbd381172e9b269e809364",
+          "src/active_computeference/native/os_runtime/inner.py": "cbc5d0d42adff762db0f46a65160c2e709c09ae0ed3a2e389cb95fe0386bbdbb",
+          "src/active_computeference/native/os_runtime/jfr_clock.py": "3466fd58b7343d727fee2b0c7b9436de9b41c7a30a2b19ab21e94d457b17bab3",
+          "src/active_computeference/native/os_runtime/languages.py": "249f7e603711ccea191ac9dd8520773d208bda125079ce1735ea4584bb886d06",
+          "src/active_computeference/native/os_runtime/ltp.py": "509e8a071c964c82f8a87f517b2a2555487013175c67fcb7e774f71a1e239843",
+          "src/active_computeference/native/os_runtime/official_wasm.py": "5a84a1ddf1debee222fab9e5e1776a424626f213114b6f6d0e801fa82f091ba4",
+          "src/active_computeference/native/os_runtime/retry_actor.py": "f0d8eb5de89a86f1d060fb52c5cccf0dbb15155ea32a9376ddfdf4b1fe4f2f6e",
+          "src/active_computeference/native/os_runtime/storage.py": "22c63354534e237f3a7321df1101db69853cafa2702d81c4edaf1b1b5b254acb",
+          "src/active_computeference/native/os_runtime/storage_campaign.py": "527dbc2c6d7ad3420de24433acc22d5e24689d5458d05667f69876dc23921d00",
+          "lab/native-assets/os-runtime/init": "495a2cef2d16b136c1025e9b9f0c9be6ebbea0c64d1cc80e5f2a95c3669f81a2",
+          "lab/native-assets/os-runtime/os_matrix.c": "033fecb21534e3caae4a622821e18cd2329392e1da2d9bacb9a69fa31a49d86a",
+          "profiles/os-runtime-native-pins.json": "8b836eeb29af98c20f9f44a7b1d3557e037850da528d6a2c955e466c9ca1fa17",
+          "src/active_computeference/native/kernel_fixture.py": "6159b57528a05f986a908bb4ddcf946b12c67aaf56612678525a08c321ce497e",
+          "src/active_computeference/native/storage_composition.py": "69d01fbfb90757187d78a2885392ff93c2fce0432466ad571f08bfab9bfc55d4",
+          "src/active_computeference/native/language_trials.py": "564e86d5d56d73c15d01774da3a624755e305d490b93604dc90c5e6deabf54e9",
+          "src/active_computeference/native/compiler_refinement.py": "6f46d40f1dcfa75114ef91011bd611876c7a1c7beceea498c84588ffedc7c443"
+        },
+        "workload_id": "H12-reserved-native-query-v4",
+        "target_kind": "emulated"
+      },
+      "configuration": {
+        "configuration": {
+          "schema_version": "active-computeference.os-runtime-configuration.v4",
+          "profile_id": "H12",
+          "workload_id": "H12-reserved-native-query-v4",
+          "groups": {
+            "fit": {
+              "seed": 1009,
+              "payload_bytes": 512,
+              "pattern_offset": 0,
+              "negative_completed_calls": 0,
+              "fresh_crash_pairs": 8,
+              "query_context": "durably acknowledged complete-chain writes only; early ACK faults remain separate native negative controls"
+            },
+            "validation": {
+              "seed": 2009,
+              "payload_bytes": 4096,
+              "pattern_offset": 17,
+              "negative_completed_calls": 1,
+              "fresh_crash_pairs": 4,
+              "query_context": "durably acknowledged complete-chain writes only; early ACK faults remain separate native negative controls"
+            },
+            "heldout": {
+              "seed": 3009,
+              "payload_bytes": 8192,
+              "pattern_offset": 101,
+              "negative_completed_calls": 3,
+              "fresh_crash_pairs": 4,
+              "query_context": "durably acknowledged complete-chain writes only; early ACK faults remain separate native negative controls"
+            }
+          },
+          "configuration_scope": "whole prespecified group schedule; individual configuration differences remain explicit and never erased",
+          "unsupported": "Physical timing/power loss and unadmitted features are outside this virtual/emulated profile"
+        },
+        "workload_configuration_sha256": "855701a566c43d8e23fcf96ff06ee6ed4ee7b9bd62e1828b580028dc53e993b2"
+      },
+      "mapping": {
+        "schema_version": "active-computeference.trial-mapping.v1",
+        "mapping_id": "H12-native-query-v4",
+        "profile_id": "H12",
+        "query_description": "H12 native workload-conditioned event query",
+        "native_clause": "https://www.kernel.org/doc/html/latest/filesystems/ext4/journal.html; https://man7.org/linux/man-pages/man2/fsync.2.html",
+        "event_kind": "H12.native.query",
+        "source": "H12.native-observer",
+        "destination": "H12.gnn-query",
+        "semantics": "text_classes_v1",
+        "field": "recovery_relation",
+        "value_kind": "text",
+        "width_bits": null,
+        "units": "exact acknowledged payload recovery relation",
+        "address_space": null,
+        "endianness": null,
+        "reference_field": null,
+        "return_field": null,
+        "return_width_bits": null,
+        "return_units": null,
+        "selected_errnos": [],
+        "positive_values": [
+          "missing",
+          "different"
+        ],
+        "negative_values": [
+          "exact"
+        ],
+        "allowed_clock_kinds": [
+          "empirical"
+        ],
+        "missing_outcomes": [
+          "missing",
+          "censored"
+        ],
+        "assumptions": [
+          "Independent reference roles and native process semantics remain separate; no probe verdict supplies an event",
+          "Shared runtime, boot and stimulus induce dependence; this bounded model is workload-conditioned and does not certify production incidence"
+        ]
+      },
+      "normative_model_ref": "models/layers/H12.gnn.md",
+      "model_sha256": "00982a24e0a31c4243a51123acdc3f52cb47049d88af476ac09a55b52af903be",
+      "empirical_model_ref": "models/queries/H12_lost_acknowledged_write.gnn.md",
+      "empirical_model_sha256": "bffaf5bd006dfc9035dd1c473dcd9ca6d8a63b3cd9b25c9282676821d44786b5",
+      "source_clauses": [
+        "https://www.kernel.org/doc/html/latest/filesystems/ext4/journal.html",
+        "https://man7.org/linux/man-pages/man2/fsync.2.html"
+      ],
+      "oracle_implementation_hashes": {
+        "src/active_computeference/native/os_runtime/storage.py": "22c63354534e237f3a7321df1101db69853cafa2702d81c4edaf1b1b5b254acb",
+        "src/active_computeference/native/os_runtime/contracts.py": "43908d7499cf2f244d618fe9212d665153025cbb83bbd381172e9b269e809364",
+        "src/active_computeference/native/os_runtime/conformance.py": "9ce64c163a96ac58ef4b66bb4df673cf84019897d93b0e27374ed62a874f666d",
+        "src/active_computeference/native/os_runtime/jfr_clock.py": "3466fd58b7343d727fee2b0c7b9436de9b41c7a30a2b19ab21e94d457b17bab3",
+        "src/active_computeference/native/os_runtime/languages.py": "249f7e603711ccea191ac9dd8520773d208bda125079ce1735ea4584bb886d06",
+        "src/active_computeference/native/os_runtime/official_wasm.py": "5a84a1ddf1debee222fab9e5e1776a424626f213114b6f6d0e801fa82f091ba4"
+      }
+    },
+    "H13": {
+      "identity": {
+        "collector_id": "H13-native-os-runtime-v4",
+        "collector_source_sha256": "e9508678577e1b896b53a4e1a61548f40acd6ec7bdaa17abf4c01235a48ee6c8",
+        "collector_sources": {
+          "src/active_computeference/native/os_runtime/__init__.py": "478c5add2580c728609e01b58eea9e65e6404ae13b59743a6fac70e6b2d4d7e9",
+          "src/active_computeference/native/os_runtime/artifacts.py": "4777eefcc1b0c14c793e47bc7be21c693e0902f05bbf9da205ffd747a390768c",
+          "src/active_computeference/native/os_runtime/calibration.py": "22d62ca419e91fdcf749e66549c42610094a4ff9bf853f36c507ad1ec4a98eea",
+          "src/active_computeference/native/os_runtime/collector.py": "a4a5db9abdac28f31ae7cbc9e56c1a681e134c7c41a0b8b1709bca1ed21c658d",
+          "src/active_computeference/native/os_runtime/conformance.py": "9ce64c163a96ac58ef4b66bb4df673cf84019897d93b0e27374ed62a874f666d",
+          "src/active_computeference/native/os_runtime/contracts.py": "43908d7499cf2f244d618fe9212d665153025cbb83bbd381172e9b269e809364",
+          "src/active_computeference/native/os_runtime/inner.py": "cbc5d0d42adff762db0f46a65160c2e709c09ae0ed3a2e389cb95fe0386bbdbb",
+          "src/active_computeference/native/os_runtime/jfr_clock.py": "3466fd58b7343d727fee2b0c7b9436de9b41c7a30a2b19ab21e94d457b17bab3",
+          "src/active_computeference/native/os_runtime/languages.py": "249f7e603711ccea191ac9dd8520773d208bda125079ce1735ea4584bb886d06",
+          "src/active_computeference/native/os_runtime/ltp.py": "509e8a071c964c82f8a87f517b2a2555487013175c67fcb7e774f71a1e239843",
+          "src/active_computeference/native/os_runtime/official_wasm.py": "5a84a1ddf1debee222fab9e5e1776a424626f213114b6f6d0e801fa82f091ba4",
+          "src/active_computeference/native/os_runtime/retry_actor.py": "f0d8eb5de89a86f1d060fb52c5cccf0dbb15155ea32a9376ddfdf4b1fe4f2f6e",
+          "src/active_computeference/native/os_runtime/storage.py": "22c63354534e237f3a7321df1101db69853cafa2702d81c4edaf1b1b5b254acb",
+          "src/active_computeference/native/os_runtime/storage_campaign.py": "527dbc2c6d7ad3420de24433acc22d5e24689d5458d05667f69876dc23921d00",
+          "lab/native-assets/os-runtime/init": "495a2cef2d16b136c1025e9b9f0c9be6ebbea0c64d1cc80e5f2a95c3669f81a2",
+          "lab/native-assets/os-runtime/os_matrix.c": "033fecb21534e3caae4a622821e18cd2329392e1da2d9bacb9a69fa31a49d86a",
+          "profiles/os-runtime-native-pins.json": "8b836eeb29af98c20f9f44a7b1d3557e037850da528d6a2c955e466c9ca1fa17",
+          "src/active_computeference/native/kernel_fixture.py": "6159b57528a05f986a908bb4ddcf946b12c67aaf56612678525a08c321ce497e",
+          "src/active_computeference/native/storage_composition.py": "69d01fbfb90757187d78a2885392ff93c2fce0432466ad571f08bfab9bfc55d4",
+          "src/active_computeference/native/language_trials.py": "564e86d5d56d73c15d01774da3a624755e305d490b93604dc90c5e6deabf54e9",
+          "src/active_computeference/native/compiler_refinement.py": "6f46d40f1dcfa75114ef91011bd611876c7a1c7beceea498c84588ffedc7c443"
+        },
+        "workload_id": "H13-reserved-native-query-v4",
+        "target_kind": "emulated"
+      },
+      "configuration": {
+        "configuration": {
+          "schema_version": "active-computeference.os-runtime-configuration.v4",
+          "profile_id": "H13",
+          "workload_id": "H13-reserved-native-query-v4",
+          "groups": {
+            "fit": {
+              "seed": 1009,
+              "native_command_trials": 128,
+              "fio_numjobs": 1,
+              "fio_iodepth": 4,
+              "fio_bytes_per_job": 8388608,
+              "fio_offset_increment_bytes": 8388608,
+              "negative_direct_read_offset_bytes": 1,
+              "negative_direct_read_errno": 22,
+              "cache": "QEMU NVMe raw writeback"
+            },
+            "validation": {
+              "seed": 2009,
+              "native_command_trials": 128,
+              "fio_numjobs": 2,
+              "fio_iodepth": 4,
+              "fio_bytes_per_job": 8388608,
+              "fio_offset_increment_bytes": 8388608,
+              "negative_direct_read_offset_bytes": 1,
+              "negative_direct_read_errno": 22,
+              "cache": "QEMU NVMe raw writeback"
+            },
+            "heldout": {
+              "seed": 3009,
+              "native_command_trials": 128,
+              "fio_numjobs": 4,
+              "fio_iodepth": 4,
+              "fio_bytes_per_job": 8388608,
+              "fio_offset_increment_bytes": 8388608,
+              "negative_direct_read_offset_bytes": 1,
+              "negative_direct_read_errno": 22,
+              "cache": "QEMU NVMe raw writeback"
+            }
+          },
+          "configuration_scope": "whole prespecified group schedule; individual configuration differences remain explicit and never erased",
+          "unsupported": "Physical timing/power loss and unadmitted features are outside this virtual/emulated profile"
+        },
+        "workload_configuration_sha256": "0fbf1d2e763f7e87e6229ff0fab05403ecd67b8d3bddb981b017389b86985df6"
+      },
+      "mapping": {
+        "schema_version": "active-computeference.trial-mapping.v1",
+        "mapping_id": "H13-native-query-v4",
+        "profile_id": "H13",
+        "query_description": "H13 native workload-conditioned event query",
+        "native_clause": "https://www.qemu.org/docs/master/system/devices/nvme.html; https://fio.readthedocs.io/en/latest/fio_doc.html",
+        "event_kind": "H13.native.query",
+        "source": "H13.native-observer",
+        "destination": "H13.gnn-query",
+        "semantics": "integer_classes_v1",
+        "field": "command_status",
+        "value_kind": "sint",
+        "width_bits": 32,
+        "units": "NVMe ioctl completion status",
+        "address_space": null,
+        "endianness": null,
+        "reference_field": null,
+        "return_field": null,
+        "return_width_bits": null,
+        "return_units": null,
+        "selected_errnos": [],
+        "positive_values": [
+          1,
+          16385
+        ],
+        "negative_values": [
+          0
+        ],
+        "allowed_clock_kinds": [
+          "empirical"
+        ],
+        "missing_outcomes": [
+          "missing",
+          "censored"
+        ],
+        "assumptions": [
+          "Independent reference roles and native process semantics remain separate; no probe verdict supplies an event",
+          "Shared runtime, boot and stimulus induce dependence; this bounded model is workload-conditioned and does not certify production incidence"
+        ]
+      },
+      "normative_model_ref": "models/layers/H13.gnn.md",
+      "model_sha256": "e6fce4ac2981012abb8676f6440a89c91199c5bbd6052664613413412ffa429a",
+      "empirical_model_ref": "models/queries/H13_command_error.gnn.md",
+      "empirical_model_sha256": "1bb15aced83181ead3bd46c338c4afd34570761b84ea0bfe979d8f41d84474a6",
+      "source_clauses": [
+        "https://www.qemu.org/docs/master/system/devices/nvme.html",
+        "https://fio.readthedocs.io/en/latest/fio_doc.html"
+      ],
+      "oracle_implementation_hashes": {
+        "src/active_computeference/native/os_runtime/storage.py": "22c63354534e237f3a7321df1101db69853cafa2702d81c4edaf1b1b5b254acb",
+        "src/active_computeference/native/os_runtime/contracts.py": "43908d7499cf2f244d618fe9212d665153025cbb83bbd381172e9b269e809364",
+        "src/active_computeference/native/os_runtime/conformance.py": "9ce64c163a96ac58ef4b66bb4df673cf84019897d93b0e27374ed62a874f666d",
+        "src/active_computeference/native/os_runtime/jfr_clock.py": "3466fd58b7343d727fee2b0c7b9436de9b41c7a30a2b19ab21e94d457b17bab3",
+        "src/active_computeference/native/os_runtime/languages.py": "249f7e603711ccea191ac9dd8520773d208bda125079ce1735ea4584bb886d06",
+        "src/active_computeference/native/os_runtime/official_wasm.py": "5a84a1ddf1debee222fab9e5e1776a424626f213114b6f6d0e801fa82f091ba4"
+      }
+    },
+    "H14": {
+      "identity": {
+        "collector_id": "H14-native-os-runtime-v4",
+        "collector_source_sha256": "e9508678577e1b896b53a4e1a61548f40acd6ec7bdaa17abf4c01235a48ee6c8",
+        "collector_sources": {
+          "src/active_computeference/native/os_runtime/__init__.py": "478c5add2580c728609e01b58eea9e65e6404ae13b59743a6fac70e6b2d4d7e9",
+          "src/active_computeference/native/os_runtime/artifacts.py": "4777eefcc1b0c14c793e47bc7be21c693e0902f05bbf9da205ffd747a390768c",
+          "src/active_computeference/native/os_runtime/calibration.py": "22d62ca419e91fdcf749e66549c42610094a4ff9bf853f36c507ad1ec4a98eea",
+          "src/active_computeference/native/os_runtime/collector.py": "a4a5db9abdac28f31ae7cbc9e56c1a681e134c7c41a0b8b1709bca1ed21c658d",
+          "src/active_computeference/native/os_runtime/conformance.py": "9ce64c163a96ac58ef4b66bb4df673cf84019897d93b0e27374ed62a874f666d",
+          "src/active_computeference/native/os_runtime/contracts.py": "43908d7499cf2f244d618fe9212d665153025cbb83bbd381172e9b269e809364",
+          "src/active_computeference/native/os_runtime/inner.py": "cbc5d0d42adff762db0f46a65160c2e709c09ae0ed3a2e389cb95fe0386bbdbb",
+          "src/active_computeference/native/os_runtime/jfr_clock.py": "3466fd58b7343d727fee2b0c7b9436de9b41c7a30a2b19ab21e94d457b17bab3",
+          "src/active_computeference/native/os_runtime/languages.py": "249f7e603711ccea191ac9dd8520773d208bda125079ce1735ea4584bb886d06",
+          "src/active_computeference/native/os_runtime/ltp.py": "509e8a071c964c82f8a87f517b2a2555487013175c67fcb7e774f71a1e239843",
+          "src/active_computeference/native/os_runtime/official_wasm.py": "5a84a1ddf1debee222fab9e5e1776a424626f213114b6f6d0e801fa82f091ba4",
+          "src/active_computeference/native/os_runtime/retry_actor.py": "f0d8eb5de89a86f1d060fb52c5cccf0dbb15155ea32a9376ddfdf4b1fe4f2f6e",
+          "src/active_computeference/native/os_runtime/storage.py": "22c63354534e237f3a7321df1101db69853cafa2702d81c4edaf1b1b5b254acb",
+          "src/active_computeference/native/os_runtime/storage_campaign.py": "527dbc2c6d7ad3420de24433acc22d5e24689d5458d05667f69876dc23921d00",
+          "lab/native-assets/os-runtime/init": "495a2cef2d16b136c1025e9b9f0c9be6ebbea0c64d1cc80e5f2a95c3669f81a2",
+          "lab/native-assets/os-runtime/os_matrix.c": "033fecb21534e3caae4a622821e18cd2329392e1da2d9bacb9a69fa31a49d86a",
+          "profiles/os-runtime-native-pins.json": "8b836eeb29af98c20f9f44a7b1d3557e037850da528d6a2c955e466c9ca1fa17",
+          "src/active_computeference/native/kernel_fixture.py": "6159b57528a05f986a908bb4ddcf946b12c67aaf56612678525a08c321ce497e",
+          "src/active_computeference/native/storage_composition.py": "69d01fbfb90757187d78a2885392ff93c2fce0432466ad571f08bfab9bfc55d4",
+          "src/active_computeference/native/language_trials.py": "564e86d5d56d73c15d01774da3a624755e305d490b93604dc90c5e6deabf54e9",
+          "src/active_computeference/native/compiler_refinement.py": "6f46d40f1dcfa75114ef91011bd611876c7a1c7beceea498c84588ffedc7c443"
+        },
+        "workload_id": "H14-reserved-native-query-v4",
+        "target_kind": "emulated"
+      },
+      "configuration": {
+        "configuration": {
+          "schema_version": "active-computeference.os-runtime-configuration.v4",
+          "profile_id": "H14",
+          "workload_id": "H14-reserved-native-query-v4",
+          "groups": {
+            "fit": {
+              "seed": 1009,
+              "native_policy_trials": 128,
+              "denied_uid": 65530,
+              "fixture_bytes": 7,
+              "dropped_bypass_caps": [
+                "CAP_DAC_OVERRIDE",
+                "CAP_DAC_READ_SEARCH"
+              ]
+            },
+            "validation": {
+              "seed": 2009,
+              "native_policy_trials": 128,
+              "denied_uid": 65529,
+              "fixture_bytes": 9,
+              "dropped_bypass_caps": [
+                "CAP_DAC_OVERRIDE",
+                "CAP_DAC_READ_SEARCH"
+              ]
+            },
+            "heldout": {
+              "seed": 3009,
+              "native_policy_trials": 128,
+              "denied_uid": 65528,
+              "fixture_bytes": 11,
+              "dropped_bypass_caps": [
+                "CAP_DAC_OVERRIDE",
+                "CAP_DAC_READ_SEARCH"
+              ]
+            }
+          },
+          "configuration_scope": "whole prespecified group schedule; individual configuration differences remain explicit and never erased",
+          "unsupported": "Physical timing/power loss and unadmitted features are outside this virtual/emulated profile"
+        },
+        "workload_configuration_sha256": "2d22935858a03153f1a34089fd96de3c56be4a2a71865dbb298ba6b1795a4393"
+      },
+      "mapping": {
+        "schema_version": "active-computeference.trial-mapping.v1",
+        "mapping_id": "H14-native-query-v4",
+        "profile_id": "H14",
+        "query_description": "H14 native workload-conditioned event query",
+        "native_clause": "https://man7.org/linux/man-pages/man7/capabilities.7.html; https://man7.org/linux/man-pages/man7/namespaces.7.html",
+        "event_kind": "H14.native.query",
+        "source": "H14.native-observer",
+        "destination": "H14.gnn-query",
+        "semantics": "integer_classes_v1",
+        "field": "forbidden_resource_accessed",
+        "value_kind": "uint",
+        "width_bits": 8,
+        "units": "binary forbidden resource open",
+        "address_space": null,
+        "endianness": null,
+        "reference_field": null,
+        "return_field": null,
+        "return_width_bits": null,
+        "return_units": null,
+        "selected_errnos": [],
+        "positive_values": [
+          1
+        ],
+        "negative_values": [
+          0
+        ],
+        "allowed_clock_kinds": [
+          "empirical"
+        ],
+        "missing_outcomes": [
+          "missing",
+          "censored"
+        ],
+        "assumptions": [
+          "Independent reference roles and native process semantics remain separate; no probe verdict supplies an event",
+          "Shared runtime, boot and stimulus induce dependence; this bounded model is workload-conditioned and does not certify production incidence"
+        ]
+      },
+      "normative_model_ref": "models/layers/H14.gnn.md",
+      "model_sha256": "85f161bf9d6237f670a3faee1b5f53efd4975d57390b117e3e16544789677648",
+      "empirical_model_ref": "models/queries/H14_policy_false_accept.gnn.md",
+      "empirical_model_sha256": "185dc196668a538f2247ed3e7b7c94f63c6de8fb883c7eae5033df570ef4afcc",
+      "source_clauses": [
+        "https://man7.org/linux/man-pages/man7/capabilities.7.html",
+        "https://man7.org/linux/man-pages/man7/namespaces.7.html"
+      ],
+      "oracle_implementation_hashes": {
+        "src/active_computeference/native/os_runtime/storage.py": "22c63354534e237f3a7321df1101db69853cafa2702d81c4edaf1b1b5b254acb",
+        "src/active_computeference/native/os_runtime/contracts.py": "43908d7499cf2f244d618fe9212d665153025cbb83bbd381172e9b269e809364",
+        "src/active_computeference/native/os_runtime/conformance.py": "9ce64c163a96ac58ef4b66bb4df673cf84019897d93b0e27374ed62a874f666d",
+        "src/active_computeference/native/os_runtime/jfr_clock.py": "3466fd58b7343d727fee2b0c7b9436de9b41c7a30a2b19ab21e94d457b17bab3",
+        "src/active_computeference/native/os_runtime/languages.py": "249f7e603711ccea191ac9dd8520773d208bda125079ce1735ea4584bb886d06",
+        "src/active_computeference/native/os_runtime/official_wasm.py": "5a84a1ddf1debee222fab9e5e1776a424626f213114b6f6d0e801fa82f091ba4"
+      }
+    },
+    "S01": {
+      "identity": {
+        "collector_id": "S01-native-os-runtime-v4",
+        "collector_source_sha256": "e9508678577e1b896b53a4e1a61548f40acd6ec7bdaa17abf4c01235a48ee6c8",
+        "collector_sources": {
+          "src/active_computeference/native/os_runtime/__init__.py": "478c5add2580c728609e01b58eea9e65e6404ae13b59743a6fac70e6b2d4d7e9",
+          "src/active_computeference/native/os_runtime/artifacts.py": "4777eefcc1b0c14c793e47bc7be21c693e0902f05bbf9da205ffd747a390768c",
+          "src/active_computeference/native/os_runtime/calibration.py": "22d62ca419e91fdcf749e66549c42610094a4ff9bf853f36c507ad1ec4a98eea",
+          "src/active_computeference/native/os_runtime/collector.py": "a4a5db9abdac28f31ae7cbc9e56c1a681e134c7c41a0b8b1709bca1ed21c658d",
+          "src/active_computeference/native/os_runtime/conformance.py": "9ce64c163a96ac58ef4b66bb4df673cf84019897d93b0e27374ed62a874f666d",
+          "src/active_computeference/native/os_runtime/contracts.py": "43908d7499cf2f244d618fe9212d665153025cbb83bbd381172e9b269e809364",
+          "src/active_computeference/native/os_runtime/inner.py": "cbc5d0d42adff762db0f46a65160c2e709c09ae0ed3a2e389cb95fe0386bbdbb",
+          "src/active_computeference/native/os_runtime/jfr_clock.py": "3466fd58b7343d727fee2b0c7b9436de9b41c7a30a2b19ab21e94d457b17bab3",
+          "src/active_computeference/native/os_runtime/languages.py": "249f7e603711ccea191ac9dd8520773d208bda125079ce1735ea4584bb886d06",
+          "src/active_computeference/native/os_runtime/ltp.py": "509e8a071c964c82f8a87f517b2a2555487013175c67fcb7e774f71a1e239843",
+          "src/active_computeference/native/os_runtime/official_wasm.py": "5a84a1ddf1debee222fab9e5e1776a424626f213114b6f6d0e801fa82f091ba4",
+          "src/active_computeference/native/os_runtime/retry_actor.py": "f0d8eb5de89a86f1d060fb52c5cccf0dbb15155ea32a9376ddfdf4b1fe4f2f6e",
+          "src/active_computeference/native/os_runtime/storage.py": "22c63354534e237f3a7321df1101db69853cafa2702d81c4edaf1b1b5b254acb",
+          "src/active_computeference/native/os_runtime/storage_campaign.py": "527dbc2c6d7ad3420de24433acc22d5e24689d5458d05667f69876dc23921d00",
+          "lab/native-assets/os-runtime/init": "495a2cef2d16b136c1025e9b9f0c9be6ebbea0c64d1cc80e5f2a95c3669f81a2",
+          "lab/native-assets/os-runtime/os_matrix.c": "033fecb21534e3caae4a622821e18cd2329392e1da2d9bacb9a69fa31a49d86a",
+          "profiles/os-runtime-native-pins.json": "8b836eeb29af98c20f9f44a7b1d3557e037850da528d6a2c955e466c9ca1fa17",
+          "src/active_computeference/native/kernel_fixture.py": "6159b57528a05f986a908bb4ddcf946b12c67aaf56612678525a08c321ce497e",
+          "src/active_computeference/native/storage_composition.py": "69d01fbfb90757187d78a2885392ff93c2fce0432466ad571f08bfab9bfc55d4",
+          "src/active_computeference/native/language_trials.py": "564e86d5d56d73c15d01774da3a624755e305d490b93604dc90c5e6deabf54e9",
+          "src/active_computeference/native/compiler_refinement.py": "6f46d40f1dcfa75114ef91011bd611876c7a1c7beceea498c84588ffedc7c443"
+        },
+        "workload_id": "S01-reserved-native-query-v4",
+        "target_kind": "virtual"
+      },
+      "configuration": {
+        "configuration": {
+          "schema_version": "active-computeference.os-runtime-configuration.v4",
+          "profile_id": "S01",
+          "workload_id": "S01-reserved-native-query-v4",
+          "groups": {
+            "fit": {
+              "seed": 1009,
+              "abi_seed_base": 1001,
+              "csmith_seeds": [
+                1001,
+                1002,
+                1003
+              ],
+              "csmith_max_block_depth": 1,
+              "csmith_max_block_size": 2,
+              "csmith_max_expr_complexity": 3,
+              "abi_native_uint64_observations": 48
+            },
+            "validation": {
+              "seed": 2009,
+              "abi_seed_base": 2001,
+              "csmith_seeds": [
+                2001,
+                2002,
+                2003
+              ],
+              "csmith_max_block_depth": 1,
+              "csmith_max_block_size": 2,
+              "csmith_max_expr_complexity": 3,
+              "abi_native_uint64_observations": 48
+            },
+            "heldout": {
+              "seed": 3009,
+              "abi_seed_base": 3001,
+              "csmith_seeds": [
+                3001,
+                3002,
+                3003
+              ],
+              "csmith_max_block_depth": 1,
+              "csmith_max_block_size": 2,
+              "csmith_max_expr_complexity": 3,
+              "abi_native_uint64_observations": 48
+            }
+          },
+          "configuration_scope": "whole prespecified group schedule; individual configuration differences remain explicit and never erased",
+          "unsupported": "Physical timing/power loss and unadmitted features are outside this virtual/emulated profile"
+        },
+        "workload_configuration_sha256": "61824a603677bbd5f17861b344f1da2a96e515a71aec5588f57212657bd79d69"
+      },
+      "mapping": {
+        "schema_version": "active-computeference.trial-mapping.v1",
+        "mapping_id": "S01-native-query-v4",
+        "profile_id": "S01",
+        "query_description": "S01 native workload-conditioned event query",
+        "native_clause": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf; https://github.com/csmith-project/csmith; https://github.com/AliveToolkit/alive2",
+        "event_kind": "S01.native.query",
+        "source": "S01.native-observer",
+        "destination": "S01.gnn-query",
+        "semantics": "integer_reference_difference_v1",
+        "field": "native_uint64",
+        "value_kind": "uint",
+        "width_bits": 64,
+        "units": "dimensionless",
+        "address_space": null,
+        "endianness": null,
+        "reference_field": "reference_uint64",
+        "return_field": null,
+        "return_width_bits": null,
+        "return_units": null,
+        "selected_errnos": [],
+        "positive_values": [],
+        "negative_values": [],
+        "allowed_clock_kinds": [
+          "empirical"
+        ],
+        "missing_outcomes": [
+          "missing",
+          "censored"
+        ],
+        "assumptions": [
+          "Independent reference roles and native process semantics remain separate; no probe verdict supplies an event",
+          "Shared runtime, boot and stimulus induce dependence; this bounded model is workload-conditioned and does not certify production incidence"
+        ]
+      },
+      "normative_model_ref": "models/layers/S01.gnn.md",
+      "model_sha256": "d6f39cc348687587672d270be35c2b248bbe52db665e7d284dff7d45bb7f15e1",
+      "empirical_model_ref": "models/queries/S01_compiler_divergence.gnn.md",
+      "empirical_model_sha256": "4560d9d2bff19e30bcb1a48e7b8879ac4836306090619b8f07a2da347a33eca1",
+      "source_clauses": [
+        "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf",
+        "https://github.com/csmith-project/csmith",
+        "https://github.com/AliveToolkit/alive2"
+      ],
+      "oracle_implementation_hashes": {
+        "src/active_computeference/native/os_runtime/storage.py": "22c63354534e237f3a7321df1101db69853cafa2702d81c4edaf1b1b5b254acb",
+        "src/active_computeference/native/os_runtime/contracts.py": "43908d7499cf2f244d618fe9212d665153025cbb83bbd381172e9b269e809364",
+        "src/active_computeference/native/os_runtime/conformance.py": "9ce64c163a96ac58ef4b66bb4df673cf84019897d93b0e27374ed62a874f666d",
+        "src/active_computeference/native/os_runtime/jfr_clock.py": "3466fd58b7343d727fee2b0c7b9436de9b41c7a30a2b19ab21e94d457b17bab3",
+        "src/active_computeference/native/os_runtime/languages.py": "249f7e603711ccea191ac9dd8520773d208bda125079ce1735ea4584bb886d06",
+        "src/active_computeference/native/os_runtime/official_wasm.py": "5a84a1ddf1debee222fab9e5e1776a424626f213114b6f6d0e801fa82f091ba4"
+      }
+    },
+    "S02": {
+      "identity": {
+        "collector_id": "S02-native-os-runtime-v4",
+        "collector_source_sha256": "e9508678577e1b896b53a4e1a61548f40acd6ec7bdaa17abf4c01235a48ee6c8",
+        "collector_sources": {
+          "src/active_computeference/native/os_runtime/__init__.py": "478c5add2580c728609e01b58eea9e65e6404ae13b59743a6fac70e6b2d4d7e9",
+          "src/active_computeference/native/os_runtime/artifacts.py": "4777eefcc1b0c14c793e47bc7be21c693e0902f05bbf9da205ffd747a390768c",
+          "src/active_computeference/native/os_runtime/calibration.py": "22d62ca419e91fdcf749e66549c42610094a4ff9bf853f36c507ad1ec4a98eea",
+          "src/active_computeference/native/os_runtime/collector.py": "a4a5db9abdac28f31ae7cbc9e56c1a681e134c7c41a0b8b1709bca1ed21c658d",
+          "src/active_computeference/native/os_runtime/conformance.py": "9ce64c163a96ac58ef4b66bb4df673cf84019897d93b0e27374ed62a874f666d",
+          "src/active_computeference/native/os_runtime/contracts.py": "43908d7499cf2f244d618fe9212d665153025cbb83bbd381172e9b269e809364",
+          "src/active_computeference/native/os_runtime/inner.py": "cbc5d0d42adff762db0f46a65160c2e709c09ae0ed3a2e389cb95fe0386bbdbb",
+          "src/active_computeference/native/os_runtime/jfr_clock.py": "3466fd58b7343d727fee2b0c7b9436de9b41c7a30a2b19ab21e94d457b17bab3",
+          "src/active_computeference/native/os_runtime/languages.py": "249f7e603711ccea191ac9dd8520773d208bda125079ce1735ea4584bb886d06",
+          "src/active_computeference/native/os_runtime/ltp.py": "509e8a071c964c82f8a87f517b2a2555487013175c67fcb7e774f71a1e239843",
+          "src/active_computeference/native/os_runtime/official_wasm.py": "5a84a1ddf1debee222fab9e5e1776a424626f213114b6f6d0e801fa82f091ba4",
+          "src/active_computeference/native/os_runtime/retry_actor.py": "f0d8eb5de89a86f1d060fb52c5cccf0dbb15155ea32a9376ddfdf4b1fe4f2f6e",
+          "src/active_computeference/native/os_runtime/storage.py": "22c63354534e237f3a7321df1101db69853cafa2702d81c4edaf1b1b5b254acb",
+          "src/active_computeference/native/os_runtime/storage_campaign.py": "527dbc2c6d7ad3420de24433acc22d5e24689d5458d05667f69876dc23921d00",
+          "lab/native-assets/os-runtime/init": "495a2cef2d16b136c1025e9b9f0c9be6ebbea0c64d1cc80e5f2a95c3669f81a2",
+          "lab/native-assets/os-runtime/os_matrix.c": "033fecb21534e3caae4a622821e18cd2329392e1da2d9bacb9a69fa31a49d86a",
+          "profiles/os-runtime-native-pins.json": "8b836eeb29af98c20f9f44a7b1d3557e037850da528d6a2c955e466c9ca1fa17",
+          "src/active_computeference/native/kernel_fixture.py": "6159b57528a05f986a908bb4ddcf946b12c67aaf56612678525a08c321ce497e",
+          "src/active_computeference/native/storage_composition.py": "69d01fbfb90757187d78a2885392ff93c2fce0432466ad571f08bfab9bfc55d4",
+          "src/active_computeference/native/language_trials.py": "564e86d5d56d73c15d01774da3a624755e305d490b93604dc90c5e6deabf54e9",
+          "src/active_computeference/native/compiler_refinement.py": "6f46d40f1dcfa75114ef91011bd611876c7a1c7beceea498c84588ffedc7c443"
+        },
+        "workload_id": "S02-reserved-native-query-v4",
+        "target_kind": "virtual"
+      },
+      "configuration": {
+        "configuration": {
+          "schema_version": "active-computeference.os-runtime-configuration.v4",
+          "profile_id": "S02",
+          "workload_id": "S02-reserved-native-query-v4",
+          "groups": {
+            "fit": {
+              "seed": 1009,
+              "work_iterations": 3100,
+              "regimes": [
+                "G1-32MiB",
+                "Serial-64MiB"
+              ],
+              "recording": [
+                false,
+                true
+              ],
+              "deadline_ns": 100000000,
+              "warmup_phases": 1,
+              "measurement_phases": 2
+            },
+            "validation": {
+              "seed": 2009,
+              "work_iterations": 3700,
+              "regimes": [
+                "G1-32MiB",
+                "Serial-64MiB"
+              ],
+              "recording": [
+                false,
+                true
+              ],
+              "deadline_ns": 100000000,
+              "warmup_phases": 1,
+              "measurement_phases": 2
+            },
+            "heldout": {
+              "seed": 3009,
+              "work_iterations": 4300,
+              "regimes": [
+                "G1-32MiB",
+                "Serial-64MiB"
+              ],
+              "recording": [
+                false,
+                true
+              ],
+              "deadline_ns": 100000000,
+              "warmup_phases": 1,
+              "measurement_phases": 2
+            }
+          },
+          "configuration_scope": "whole prespecified group schedule; individual configuration differences remain explicit and never erased",
+          "unsupported": "Physical timing/power loss and unadmitted features are outside this virtual/emulated profile"
+        },
+        "workload_configuration_sha256": "60416e51463ebb594c88791278b502b1bff6ea21ce35cd2199b1d5950e91434d"
+      },
+      "mapping": {
+        "schema_version": "active-computeference.trial-mapping.v1",
+        "mapping_id": "S02-native-query-v4",
+        "profile_id": "S02",
+        "query_description": "S02 native workload-conditioned event query",
+        "native_clause": "https://docs.oracle.com/en/java/javase/25/docs/api/jdk.jfr/jdk/jfr/Recording.html",
+        "event_kind": "S02.native.query",
+        "source": "S02.native-observer",
+        "destination": "S02.gnn-query",
+        "semantics": "integer_classes_v1",
+        "field": "deadline_exceeded",
+        "value_kind": "uint",
+        "width_bits": 8,
+        "units": "binary GC pause deadline exceedance",
+        "address_space": null,
+        "endianness": null,
+        "reference_field": null,
+        "return_field": null,
+        "return_width_bits": null,
+        "return_units": null,
+        "selected_errnos": [],
+        "positive_values": [
+          1
+        ],
+        "negative_values": [
+          0
+        ],
+        "allowed_clock_kinds": [
+          "empirical"
+        ],
+        "missing_outcomes": [
+          "missing",
+          "censored"
+        ],
+        "assumptions": [
+          "Independent reference roles and native process semantics remain separate; no probe verdict supplies an event",
+          "Shared runtime, boot and stimulus induce dependence; this bounded model is workload-conditioned and does not certify production incidence"
+        ]
+      },
+      "normative_model_ref": "models/layers/S02.gnn.md",
+      "model_sha256": "4a87a8b15cf330e2fb53215a392586872c41a9ed0252404e5396ea4ffcb65094",
+      "empirical_model_ref": "models/queries/S02_gc_deadline_exceedance.gnn.md",
+      "empirical_model_sha256": "97770bd69957488bcf9e15731729c77017c2483a5038599b74bd4f25a717173a",
+      "source_clauses": [
+        "https://docs.oracle.com/en/java/javase/25/docs/api/jdk.jfr/jdk/jfr/Recording.html"
+      ],
+      "oracle_implementation_hashes": {
+        "src/active_computeference/native/os_runtime/storage.py": "22c63354534e237f3a7321df1101db69853cafa2702d81c4edaf1b1b5b254acb",
+        "src/active_computeference/native/os_runtime/contracts.py": "43908d7499cf2f244d618fe9212d665153025cbb83bbd381172e9b269e809364",
+        "src/active_computeference/native/os_runtime/conformance.py": "9ce64c163a96ac58ef4b66bb4df673cf84019897d93b0e27374ed62a874f666d",
+        "src/active_computeference/native/os_runtime/jfr_clock.py": "3466fd58b7343d727fee2b0c7b9436de9b41c7a30a2b19ab21e94d457b17bab3",
+        "src/active_computeference/native/os_runtime/languages.py": "249f7e603711ccea191ac9dd8520773d208bda125079ce1735ea4584bb886d06",
+        "src/active_computeference/native/os_runtime/official_wasm.py": "5a84a1ddf1debee222fab9e5e1776a424626f213114b6f6d0e801fa82f091ba4"
+      }
+    },
+    "S03": {
+      "identity": {
+        "collector_id": "S03-native-os-runtime-v4",
+        "collector_source_sha256": "e9508678577e1b896b53a4e1a61548f40acd6ec7bdaa17abf4c01235a48ee6c8",
+        "collector_sources": {
+          "src/active_computeference/native/os_runtime/__init__.py": "478c5add2580c728609e01b58eea9e65e6404ae13b59743a6fac70e6b2d4d7e9",
+          "src/active_computeference/native/os_runtime/artifacts.py": "4777eefcc1b0c14c793e47bc7be21c693e0902f05bbf9da205ffd747a390768c",
+          "src/active_computeference/native/os_runtime/calibration.py": "22d62ca419e91fdcf749e66549c42610094a4ff9bf853f36c507ad1ec4a98eea",
+          "src/active_computeference/native/os_runtime/collector.py": "a4a5db9abdac28f31ae7cbc9e56c1a681e134c7c41a0b8b1709bca1ed21c658d",
+          "src/active_computeference/native/os_runtime/conformance.py": "9ce64c163a96ac58ef4b66bb4df673cf84019897d93b0e27374ed62a874f666d",
+          "src/active_computeference/native/os_runtime/contracts.py": "43908d7499cf2f244d618fe9212d665153025cbb83bbd381172e9b269e809364",
+          "src/active_computeference/native/os_runtime/inner.py": "cbc5d0d42adff762db0f46a65160c2e709c09ae0ed3a2e389cb95fe0386bbdbb",
+          "src/active_computeference/native/os_runtime/jfr_clock.py": "3466fd58b7343d727fee2b0c7b9436de9b41c7a30a2b19ab21e94d457b17bab3",
+          "src/active_computeference/native/os_runtime/languages.py": "249f7e603711ccea191ac9dd8520773d208bda125079ce1735ea4584bb886d06",
+          "src/active_computeference/native/os_runtime/ltp.py": "509e8a071c964c82f8a87f517b2a2555487013175c67fcb7e774f71a1e239843",
+          "src/active_computeference/native/os_runtime/official_wasm.py": "5a84a1ddf1debee222fab9e5e1776a424626f213114b6f6d0e801fa82f091ba4",
+          "src/active_computeference/native/os_runtime/retry_actor.py": "f0d8eb5de89a86f1d060fb52c5cccf0dbb15155ea32a9376ddfdf4b1fe4f2f6e",
+          "src/active_computeference/native/os_runtime/storage.py": "22c63354534e237f3a7321df1101db69853cafa2702d81c4edaf1b1b5b254acb",
+          "src/active_computeference/native/os_runtime/storage_campaign.py": "527dbc2c6d7ad3420de24433acc22d5e24689d5458d05667f69876dc23921d00",
+          "lab/native-assets/os-runtime/init": "495a2cef2d16b136c1025e9b9f0c9be6ebbea0c64d1cc80e5f2a95c3669f81a2",
+          "lab/native-assets/os-runtime/os_matrix.c": "033fecb21534e3caae4a622821e18cd2329392e1da2d9bacb9a69fa31a49d86a",
+          "profiles/os-runtime-native-pins.json": "8b836eeb29af98c20f9f44a7b1d3557e037850da528d6a2c955e466c9ca1fa17",
+          "src/active_computeference/native/kernel_fixture.py": "6159b57528a05f986a908bb4ddcf946b12c67aaf56612678525a08c321ce497e",
+          "src/active_computeference/native/storage_composition.py": "69d01fbfb90757187d78a2885392ff93c2fce0432466ad571f08bfab9bfc55d4",
+          "src/active_computeference/native/language_trials.py": "564e86d5d56d73c15d01774da3a624755e305d490b93604dc90c5e6deabf54e9",
+          "src/active_computeference/native/compiler_refinement.py": "6f46d40f1dcfa75114ef91011bd611876c7a1c7beceea498c84588ffedc7c443"
+        },
+        "workload_id": "S03-reserved-native-query-v4",
+        "target_kind": "virtual"
+      },
+      "configuration": {
+        "configuration": {
+          "schema_version": "active-computeference.os-runtime-configuration.v4",
+          "profile_id": "S03",
+          "workload_id": "S03-reserved-native-query-v4",
+          "groups": {
+            "fit": {
+              "seed": 1009,
+              "native_integer_inputs": 128,
+              "integer_seed": 1117,
+              "operations": [
+                "add",
+                "mul",
+                "xor",
+                "div_u"
+              ],
+              "official_core_reference": "pinned i32.wast full first-module assertions",
+              "official_wasi_reference": "nine pinned Preview1 no-preopen tests"
+            },
+            "validation": {
+              "seed": 2009,
+              "native_integer_inputs": 128,
+              "integer_seed": 2117,
+              "operations": [
+                "add",
+                "mul",
+                "xor",
+                "div_u"
+              ],
+              "official_core_reference": "pinned i32.wast full first-module assertions",
+              "official_wasi_reference": "nine pinned Preview1 no-preopen tests"
+            },
+            "heldout": {
+              "seed": 3009,
+              "native_integer_inputs": 128,
+              "integer_seed": 3117,
+              "operations": [
+                "add",
+                "mul",
+                "xor",
+                "div_u"
+              ],
+              "official_core_reference": "pinned i32.wast full first-module assertions",
+              "official_wasi_reference": "nine pinned Preview1 no-preopen tests"
+            }
+          },
+          "configuration_scope": "whole prespecified group schedule; individual configuration differences remain explicit and never erased",
+          "unsupported": "Physical timing/power loss and unadmitted features are outside this virtual/emulated profile"
+        },
+        "workload_configuration_sha256": "81be43c0d0427c523d7f92a451ee21bfdc3df3cb45af5ff96fbf0dbf75ac22f5"
+      },
+      "mapping": {
+        "schema_version": "active-computeference.trial-mapping.v1",
+        "mapping_id": "S03-native-query-v4",
+        "profile_id": "S03",
+        "query_description": "S03 native workload-conditioned event query",
+        "native_clause": "https://github.com/WebAssembly/testsuite; https://github.com/WebAssembly/wasi-testsuite",
+        "event_kind": "S03.native.query",
+        "source": "S03.native-observer",
+        "destination": "S03.gnn-query",
+        "semantics": "text_classes_v1",
+        "field": "native_core_outcome",
+        "value_kind": "text",
+        "width_bits": null,
+        "units": "attributed Core execution outcome",
+        "address_space": null,
+        "endianness": null,
+        "reference_field": null,
+        "return_field": null,
+        "return_width_bits": null,
+        "return_units": null,
+        "selected_errnos": [],
+        "positive_values": [
+          "trap"
+        ],
+        "negative_values": [
+          "value"
+        ],
+        "allowed_clock_kinds": [
+          "empirical"
+        ],
+        "missing_outcomes": [
+          "missing",
+          "censored"
+        ],
+        "assumptions": [
+          "Independent reference roles and native process semantics remain separate; no probe verdict supplies an event",
+          "Shared runtime, boot and stimulus induce dependence; this bounded model is workload-conditioned and does not certify production incidence"
+        ]
+      },
+      "normative_model_ref": "models/layers/S03.gnn.md",
+      "model_sha256": "64526b985ed7c5901d85d8905324aeea4d74a511e1ee5a762f7c7634be54f6f2",
+      "empirical_model_ref": "models/queries/S03_wasm_trap.gnn.md",
+      "empirical_model_sha256": "376cffa59e5d79200fa0c94df03db979cc146311734d4401242a3176e83197e5",
+      "source_clauses": [
+        "https://github.com/WebAssembly/testsuite",
+        "https://github.com/WebAssembly/wasi-testsuite"
+      ],
+      "oracle_implementation_hashes": {
+        "src/active_computeference/native/os_runtime/storage.py": "22c63354534e237f3a7321df1101db69853cafa2702d81c4edaf1b1b5b254acb",
+        "src/active_computeference/native/os_runtime/contracts.py": "43908d7499cf2f244d618fe9212d665153025cbb83bbd381172e9b269e809364",
+        "src/active_computeference/native/os_runtime/conformance.py": "9ce64c163a96ac58ef4b66bb4df673cf84019897d93b0e27374ed62a874f666d",
+        "src/active_computeference/native/os_runtime/jfr_clock.py": "3466fd58b7343d727fee2b0c7b9436de9b41c7a30a2b19ab21e94d457b17bab3",
+        "src/active_computeference/native/os_runtime/languages.py": "249f7e603711ccea191ac9dd8520773d208bda125079ce1735ea4584bb886d06",
+        "src/active_computeference/native/os_runtime/official_wasm.py": "5a84a1ddf1debee222fab9e5e1776a424626f213114b6f6d0e801fa82f091ba4"
+      }
+    }
+  }
+}

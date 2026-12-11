@@ -1,0 +1,36 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H04.gnn.md
+  gnn_sha256: 29c73cd11fbe2f8f637c591f9bdcf0966a85cc3a581e69429c84fa2218b51ae5
+  family: semantic_projection
+  layer_id: H04
+  role: normative
+  status: projection_only
+  executable: false
+  interface: Read/write/atomic/fence events; coherence messages; eviction/writeback
+  state: Cache tags/data; ownership states; store buffers; per-location coherence
+    order
+  native_contract: ISA memory model distinct from cache-coherence protocol and language/kernel
+    memory model
+  adapter: gem5 Ruby for protocol model; herdtools7 litmus adapter for allowed outcomes
+  calibration:
+    status: unavailable
+    requirement: Litmus tests on target hardware plus reference .cat model; cache
+      stress microbenchmarks
+  validation_gate: No forbidden outcomes under the selected model; coherence invariants;
+    ordering across adapters
+  sources:
+  - https://docs.riscv.org/reference/isa/unpriv/rvwmo.html
+  - https://github.com/herd/herdtools7
+  - https://docs.kernel.org/dev-tools/lkmm/index.html
+  - https://arxiv.org/abs/1308.6810
+  limitations:
+  - Not observing an allowed weak outcome does not prove it impossible; coherence
+    is not consistency; LKMM is not ISA or C/C++ semantics
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

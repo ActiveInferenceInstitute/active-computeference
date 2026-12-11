@@ -1,0 +1,61 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H07_dma_permission_fault.gnn.md
+  gnn_sha256: 105d16de3dfe0addd82a88c1c09ca9c532dd85af30e876ba6ede60110ee35ca1
+  family: beta_bernoulli
+  layer_id: H07
+  model_id: H07_dma_permission_fault
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'H07 Interrupts DMA and IOMMU: estimate dma permission fault only from
+    independently supplied, context-bound binary observations. Uniform prior is an
+    explicit research assumption.'
+  native_contract: Architecture interrupt-controller specification; Linux DMA API;
+    bus/device ordering
+  sources:
+  - https://docs.kernel.org/core-api/dma-api-howto.html
+  - https://cdn.kernel.org/doc/html/latest/core-api/wrappers/memory-barriers.html
+  - https://docs.riscv.org/
+  contracts:
+  - binary_observation_dma_permission_fault
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: device/IOMMU/controller revisions, IOVA and physical address
+      spaces, mapping permissions, ownership epoch and fault-injection policy
+    trial: one classified DMA attempt through a selected mapping/protection configuration
+    event_one: an independently attributed DMA translation or permission fault occurs
+    event_zero: the permitted DMA completes without that fault
+    retained_observable: DMA request identity, mapping identity and attributed permission-fault/completion
+      outcome
+    discarded_native_state: physical bus timing, cache-coherency state, unrelated
+      interrupts and unobserved translations
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_hardware.csv
+    inventory_sha256: a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - A virtual descriptor completion or readable interrupt counter cannot establish
+    physical IOMMU permission behavior; unavailable fault instrumentation is missing.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - dma_permission_fault
+  - uniform-prior-assumption
+  - unfitted

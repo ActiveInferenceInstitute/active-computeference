@@ -1,0 +1,34 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S12.gnn.md
+  gnn_sha256: fd66d06c94f8bd61a664726dca9c13bc4ac7e841a0d0b8ded3f3f38321efd0e4
+  family: semantic_projection
+  layer_id: S12
+  role: normative
+  status: projection_only
+  executable: false
+  interface: Get/put/delete; scan; cache lookup; batch
+  state: Keys/versions; TTLs; cache admission/eviction; LSM levels; compaction queues
+  native_contract: Chosen store API and consistency/durability promises; RocksDB trace
+    semantics implementation-specific
+  adapter: Operation and cache/block trace mapping with explicit lost/internal state
+  calibration:
+    status: unavailable
+    requirement: Popularity skew; object/key sizes; miss-ratio curve; compaction stalls;
+      latency tails
+  validation_gate: Returned values, TTL and ordering assertions; held-out locality
+    comparison
+  sources:
+  - https://github.com/brianfrankcooper/YCSB
+  - https://www.pdl.cmu.edu/CILES/
+  - https://github.com/facebook/rocksdb/wiki/Block-cache-analysis-and-simulation-tools/ebb1d74a2a31693dc1c17dc3f7bba497093b92f8
+  limitations:
+  - Cache trace is not full database history; Zipf alone is not realism; get/put benchmark
+    does not prove transaction isolation
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

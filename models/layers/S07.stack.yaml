@@ -1,0 +1,34 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S07.gnn.md
+  gnn_sha256: de243ab977adb0876dcb272964016c2a1ef5afa15792e2b0365524c17a5184b9
+  family: semantic_projection
+  layer_id: S07
+  role: normative
+  status: projection_only
+  executable: false
+  interface: UDP packets; QUIC frames; streams; connection migration
+  state: Connection IDs; packet-number spaces; stream flow control; encryption levels;
+    loss recovery
+  native_contract: QUIC v1 RFC9000; TLS integration RFC9001; recovery RFC9002
+  adapter: Version-aware packet/stream adapter retaining cryptographic boundary and
+    migration events
+  calibration:
+    status: unavailable
+    requirement: Handshake/resumption; migration; stream stalls; CPU cost; loss recovery
+  validation_gate: Protocol/state validation and interop separate from throughput
+    comparison
+  sources:
+  - https://www.rfc-editor.org/info/rfc9000/
+  - https://www.rfc-editor.org/rfc/rfc9001.html
+  - https://www.rfc-editor.org/rfc/rfc9002.html
+  limitations:
+  - RFC9002 exemplary congestion control is not all implementations; encrypted traces
+    limit observability; ns-3 TCP support does not imply QUIC support
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

@@ -1,0 +1,87 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H05_boot_handoff_failure.gnn.md
+  gnn_sha256: 2c6f4b40863dbb6fff8f8aa2985ae5f24cb75641614364a588471342abd8222f
+  family: beta_bernoulli
+  layer_id: H05
+  model_id: H05_boot_handoff_failure_population_v2
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: One trial is one bounded EDK2-to-minimal-next-stage boot/handoff attempt
+    with complete raw contract witnesses. A lossless 13-word tuple (832-bit unsigned integer) retains
+    stale-key status, ExitBootServices status,fresh map retrieval status/version,kernel
+    descriptor count/checksum,pre/post-handoff enabled CPU count,post-exit BootServices
+    call count,map extent/stride,next-stage marker count,and actual QEMU exit status.
+    Expected count/checksum come from an independent parser of the exact refreshed
+    handoff descriptor inventory, not the earlier exploratory map. Topology expects
+    the configured CPU count; all other expected fields follow UEFI 7.4.6 and explicit
+    marker/lifetime/exit contracts. Any exact tuple mismatch gives 1; complete equality
+    gives 0. Missing raw fields stay missing, never successful 0. Linux handoff is a
+    separate composition.
+  native_contract: UEFI boot/runtime services; ACPI platform contract; Devicetree
+    format and per-device bindings
+  sources:
+  - https://uefi.org/specifications
+  - https://uefi.org/specs/UEFI/2.11/
+  - https://www.devicetree.org/specifications/
+  contracts:
+  - binary_observation_boot_handoff_failure
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: Expected count/checksum come from an independent parser of the
+      exact refreshed handoff descriptor inventory, not the earlier exploratory map.
+      Topology expects the configured CPU count; all other expected fields follow
+      UEFI 7.4.6 and explicit marker/lifetime/exit contracts. Any exact tuple mismatch
+      gives 1; complete equality gives 0. Missing raw fields stay missing, never successful 0.
+      Linux handoff is a separate composition.
+    trial: One trial is one bounded EDK2-to-minimal-next-stage boot/handoff attempt
+      with complete raw contract witnesses. A lossless 13-word tuple (832-bit unsigned integer) retains
+      stale-key status, ExitBootServices status,fresh map retrieval status/version,kernel
+      descriptor count/checksum,pre/post-handoff enabled CPU count,post-exit BootServices
+      call count,map extent/stride,next-stage marker count,and actual QEMU exit status.
+    event_one: the named firmware-to-next-stage handoff violates the independently
+      checked contract
+    event_zero: the selected handoff satisfies the declared checks
+    retained_observable: thirteen exact raw handoff contract words plus the complete
+      refreshed memory descriptor inventory; count/checksum recomputed independently
+    discarded_native_state: full firmware state, unrelated tables, secure-boot trust
+      chain and later operating-system behavior
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_hardware.csv
+    inventory_sha256: a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - An application boot or GetMemoryMap success alone does not label an OS handoff
+    successful. Missing or censored boot evidence stays explicit.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  - Each declared context is independently fitted and evaluated at the original minimum
+    and thresholds; no pooled posterior or synthetic duplicate trial.
+  tags:
+  - layer-query
+  - boot_handoff_failure
+  - uniform-prior-assumption
+  - unfitted
+  adapter:
+    semantic_adapter: native_hardware_population_v2
+    comparison_relationship:
+      kind: explicit_population_refinement
+      original_gnn: ../H05_boot_handoff_failure.gnn.md
+      original_sha256: db1986c3d9d3e2fabf8007f53a8372e9cc693b05e7456fa7377ff925c705d7a4
+      historical_rebinding: false

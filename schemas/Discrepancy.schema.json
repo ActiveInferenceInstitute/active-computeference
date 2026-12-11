@@ -1,0 +1,108 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "discrepancy_id": {
+      "title": "Discrepancy Id",
+      "type": "string"
+    },
+    "normative_model": {
+      "title": "Normative Model",
+      "type": "string"
+    },
+    "empirical_model": {
+      "title": "Empirical Model",
+      "type": "string"
+    },
+    "native_clause": {
+      "title": "Native Clause",
+      "type": "string"
+    },
+    "target_identity": {
+      "title": "Target Identity",
+      "type": "string"
+    },
+    "observation_artifacts": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Observation Artifacts",
+      "type": "array"
+    },
+    "uncertainty": {
+      "title": "Uncertainty",
+      "type": "string"
+    },
+    "measurement_review": {
+      "default": "pending",
+      "enum": [
+        "pending",
+        "excluded",
+        "possible-error"
+      ],
+      "title": "Measurement Review",
+      "type": "string"
+    },
+    "adapter_review": {
+      "default": "pending",
+      "enum": [
+        "pending",
+        "excluded",
+        "possible-error"
+      ],
+      "title": "Adapter Review",
+      "type": "string"
+    },
+    "adoption": {
+      "default": "unreviewed",
+      "enum": [
+        "unreviewed",
+        "adopt",
+        "decline",
+        "defer"
+      ],
+      "title": "Adoption",
+      "type": "string"
+    },
+    "reviewer": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reviewer"
+    },
+    "rationale": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rationale"
+    }
+  },
+  "required": [
+    "discrepancy_id",
+    "normative_model",
+    "empirical_model",
+    "native_clause",
+    "target_identity",
+    "observation_artifacts",
+    "uncertainty"
+  ],
+  "title": "Discrepancy",
+  "type": "object"
+}

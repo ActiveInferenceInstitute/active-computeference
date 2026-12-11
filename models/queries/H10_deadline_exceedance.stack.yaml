@@ -1,0 +1,62 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: H10_deadline_exceedance.gnn.md
+  gnn_sha256: 5ba94589b0104a27668ddd1896ba6e93574a97863bf438ede0a999b1e0ed3c02
+  family: beta_bernoulli
+  layer_id: H10
+  model_id: H10_deadline_exceedance
+  role: empirical
+  status: unfitted_research_query
+  executable: true
+  description: 'H10 Scheduling synchronization and time: estimate deadline exceedance
+    only from independently supplied, context-bound binary observations. Uniform prior
+    is an explicit research assumption.'
+  native_contract: Selected scheduler policy and kernel configuration; explicit clock
+    and synchronization model
+  sources:
+  - https://kernel.org/doc/html/latest/scheduler/sched-eevdf.html
+  - https://www.kernel.org/doc/html/latest/scheduler/
+  - https://cdn.kernel.org/doc/html/latest/trace/ftrace.html
+  contracts:
+  - binary_observation_deadline_exceedance
+  - context_bound_trials
+  - explicit_uniform_research_prior
+  - no_automatic_regression_adoption
+  calibration:
+    status: not_calibrated
+    prior: Uniform Beta(1,1), an explicit research assumption; no fitted parameters
+    required_context: scheduler policy and kernel build, workload/priorities/affinity,
+      clock domain, deadline, tracing loss and overhead method
+    trial: one causally matched scheduling/wakeup latency measurement against a prespecified
+      deadline
+    event_one: the validated interval exceeds that deadline
+    event_zero: the validated interval is at or below that deadline
+    retained_observable: matched event identity, measured interval, deadline and binary
+      exceedance
+    discarded_native_state: full runqueue state, unmeasured fairness guarantees and
+      physical timing outside the selected target
+    required_validation: Independently grouped held-out observations with prespecified
+      thresholds, target/runtime identities, missingness review and uncertainty assessment
+  evidence:
+    observations_supplied_externally: true
+    observations_present: false
+    fitted_measurements_present: false
+    inventory: gnn_revision_hardware.csv
+    inventory_sha256: a3586a1e88ad47308047c5d14c6a1a69a3ea5625f4d44604ea75fcf383ea2426
+  coverage:
+    notation: native_gnn
+    inference: executable_beta_bernoulli_rate_query
+    empirical_calibration: not_established
+    layer_qualification: not_established
+  limitations:
+  - Cross-domain uncertain timestamps require an admitted clock map; missing or dropped
+    events are never zero-latency successes.
+  - A posterior estimate is descriptive inference under assumptions; it is not conformance,
+    calibration, causality, or whole-layer qualification.
+  - Normative discrepancies are reviewed explicitly and never automatically adopted
+    as regression tests.
+  tags:
+  - layer-query
+  - deadline_exceedance
+  - uniform-prior-assumption
+  - unfitted

@@ -1,0 +1,35 @@
+active_computeference:
+  schema_version: '1.0'
+  gnn_file: S02.gnn.md
+  gnn_sha256: 46da163b5a622b9f4aecad2587134d39a2ff448c4a21e4d769f12843e2f7aad8
+  family: semantic_projection
+  layer_id: S02
+  role: normative
+  status: projection_only
+  executable: false
+  interface: Bytecode; allocation; method calls; safepoints; native FFI
+  state: Heap graph; roots; threads; monitors; compilation tiers; collector phase
+  native_contract: JVM SE25 bytecode contract; implementation-specific collector/JIT
+    behavior separately
+  adapter: Bytecode events and heap/GC summaries with explicit lossy projection; retain
+    native runtime for exact execution
+  calibration:
+    status: unavailable
+    requirement: Warmup; GC pause tails; allocation; live heap; compilation overhead;
+      heap-size and collector sensitivity
+  validation_gate: Bytecode/exception behavior separate from GC/JIT performance; repeat
+    independent VM processes
+  sources:
+  - https://docs.oracle.com/javase/specs/jvms/se25/html/
+  - https://www.dacapobench.org/
+  - https://zenodo.org/records/14717394
+  limitations:
+  - JVM does not specify a unique GC algorithm; steady-state-only results omit startup;
+    other languages require separate modules
+  - Native projection only. No complete-layer implementation, calibration, or empirical
+    validation is claimed.
+  coverage:
+    notation: native_projection
+    native_implementation: not_established
+    empirical_calibration: unavailable
+    cross_layer_validation: not_established

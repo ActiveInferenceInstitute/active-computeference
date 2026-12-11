@@ -1,0 +1,306 @@
+{
+  "$defs": {
+    "FieldType": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "integer",
+            "float",
+            "boolean",
+            "bytes",
+            "enum",
+            "record"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "maximum": 4096,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width"
+        },
+        "signed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Signed"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "address_space": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Address Space"
+        },
+        "endian": {
+          "enum": [
+            "little",
+            "big",
+            "not-applicable"
+          ],
+          "title": "Endian",
+          "type": "string"
+        },
+        "alignment": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alignment"
+        },
+        "optional": {
+          "default": false,
+          "title": "Optional",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "endian"
+      ],
+      "title": "FieldType",
+      "type": "object"
+    },
+    "NativeSource": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        },
+        "clause": {
+          "minLength": 1,
+          "title": "Clause",
+          "type": "string"
+        },
+        "digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Digest"
+        },
+        "retrieved_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retrieved At"
+        }
+      },
+      "required": [
+        "url",
+        "revision",
+        "clause"
+      ],
+      "title": "NativeSource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "component_id": {
+      "title": "Component Id",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    },
+    "owner": {
+      "title": "Owner",
+      "type": "string"
+    },
+    "license": {
+      "title": "License",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "implemented-unqualified",
+        "qualified-for-scope",
+        "deprecated"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "native_sources": {
+      "items": {
+        "$ref": "#/$defs/NativeSource"
+      },
+      "title": "Native Sources",
+      "type": "array"
+    },
+    "included": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Included",
+      "type": "array"
+    },
+    "excluded": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Excluded",
+      "type": "array"
+    },
+    "fidelity": {
+      "title": "Fidelity",
+      "type": "string"
+    },
+    "state": {
+      "items": {
+        "$ref": "#/$defs/FieldType"
+      },
+      "title": "State",
+      "type": "array"
+    },
+    "ports": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Ports",
+      "type": "array"
+    },
+    "shared_resources": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Shared Resources",
+      "type": "array"
+    },
+    "semantics": {
+      "enum": [
+        "deterministic",
+        "nondeterministic",
+        "stochastic",
+        "continuous",
+        "hybrid"
+      ],
+      "title": "Semantics",
+      "type": "string"
+    },
+    "gnn_projection": {
+      "title": "Gnn Projection",
+      "type": "string"
+    },
+    "discarded_information": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Discarded Information",
+      "type": "array"
+    },
+    "dependencies": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Dependencies",
+      "type": "array"
+    },
+    "acceptance_profile": {
+      "title": "Acceptance Profile",
+      "type": "string"
+    }
+  },
+  "required": [
+    "component_id",
+    "version",
+    "owner",
+    "license",
+    "status",
+    "native_sources",
+    "included",
+    "excluded",
+    "fidelity",
+    "state",
+    "ports",
+    "shared_resources",
+    "semantics",
+    "gnn_projection",
+    "discarded_information",
+    "dependencies",
+    "acceptance_profile"
+  ],
+  "title": "ComponentManifest",
+  "type": "object"
+}
