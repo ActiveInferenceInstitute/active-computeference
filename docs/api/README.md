@@ -35,7 +35,10 @@ retains an unexecuted failed job and releases its permit. This queued-only
 transition preserves a cancellation or terminal state that wins first. A failure
 to persist that outcome propagates; it is not reported as a durable failed job.
 
-These examples inspect and validate source. Numerical inference, native workload execution, calibration and planning use the empirical route and execute in the lab. The host API dispatches them through the VM admission boundary. For example:
+These examples inspect and validate source on the host, where pure library
+inference also runs. Registered operations marked empirical, including the
+typed `infer`, native workload, calibration and planning operations, enter
+VM admission through the host API. For an empirical inference request, run:
 
 ```sh
 uv run computeference infer models/examples/beta_bernoulli.gnn.md \

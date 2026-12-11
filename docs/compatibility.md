@@ -8,14 +8,15 @@ release record binds this scope to the final source and distribution receipts.
 | Selection | Current requirement and evidence |
 | --- | --- |
 | Base Python distribution | The supported 1.0.0 host target is Linux x86-64 on CPython 3.15.2. The package declares Python `>=3.13`. |
-| Installed-artifact smoke targets | The final 1.0.0 wheel and the wheel rebuilt from its source distribution passed installed-artifact checks on Linux x86-64 on CPython 3.13.18, 3.14.10, and 3.15.2. Full host qualification covers CPython 3.15.2 on Linux x86-64. Other operating systems, architectures, and runtime versions remain provisional. |
+| Installed-artifact smoke targets | The final 1.0.0 wheel and the wheel rebuilt from its source distribution passed installed-artifact checks on Linux x86-64 on CPython 3.13.18, 3.14.10, and 3.15.2. The published wheel also passed installed-artifact smoke on Linux AArch64 with CPython 3.15.2. |
 | `native` extra | Installs aioquic and the OpenTelemetry SDK. Native workflows require the dedicated lab guest and the backend prerequisites of the selected operation. |
 | `numpyro` extra | Pins NumPyro 0.22.0, JAX and JAXlib 0.12.0.1, and Funsor 0.4.8. Qualify wheel availability for the declared platform and the numerical backend on the selected guest. |
 | `reports` extra | Installs matplotlib for optional plotting. |
 | Dedicated lab | The Lima configuration in the governed lab checkout uses the macOS Virtualization Framework on Apple Silicon with Lima 2.2.0 or newer and a pinned Ubuntu 24.04 ARM64 guest. Guest admission and profile-level checks still apply. RxInfer uses its own provisioned Julia and RxInfer environment. |
 
-The full host test selector ran on CPython 3.15.2 Linux x86-64. Empirical
-inference, native profiles, cohort execution, and active control require the
+The exact 1.0.0 release passed the full host test selector on Linux AArch64
+with CPython 3.15.2. Earlier host verification also ran on Linux x86-64.
+Empirical inference, native profiles, cohort execution, and active control require the
 admitted lab. Their qualification remains specific to the source, runtime,
 boot, backend and operation in each receipt. Physical-hardware and additional
 backend support remain open decisions.
