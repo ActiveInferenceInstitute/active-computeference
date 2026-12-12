@@ -76,6 +76,7 @@ uv sync --locked                                              # install the pack
 uv run --locked computeference --version
 uv run --locked computeference validate models/examples/hmm.gnn.md
 uv run --locked computeference profiles
+uv run --locked pytest -q
 ```
 
 `validate` is the check that this repository supports without the lab: it parses
@@ -89,12 +90,15 @@ result = infer("beta_bernoulli", {"alpha": 2, "beta": 3}, [1, 0, 1])
 print(result["posterior"]["mean"])
 ```
 
+The checkout includes a focused resource-resolution suite. It builds a wheel
+and uses `uv` to install it under an unrelated project. The suite covers the
+source checkout, ordinary wheel, embedded wheel and explicit root override. Run these tests
+from the checkout with the locked development dependencies.
+
 What does not run from this snapshot, and must not be reported as a pass:
 
 - `computeference run-suite` needs the admitted dedicated VM; without it the
   call returns status `unavailable` and exit `1`.
-- `pytest` has no suite here: `pyproject.toml` names `tests/`, but the snapshot
-  ships no test directory, so collection ends with "no tests ran" (exit `5`).
 - `ruff check .` and `ruff format --check .` report findings that predate the
   current rule set. They are not a merge gate for this snapshot; do not reformat
   the tree to satisfy them.

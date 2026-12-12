@@ -45,6 +45,13 @@ result = infer("beta_bernoulli", {"alpha": 2, "beta": 3}, [1, 0, 1])
 print(result["posterior"]["mean"])
 ```
 
+**Embedding a wheel built from this checkout.** When a relative `models/`
+path is missing from the working directory, Computeference uses its bundled
+resources even if the embedding application has a `pyproject.toml`. To select
+a separate resource tree, set `ACTIVE_COMPUTEFERENCE_ROOT` to the directory
+containing `models/` and `profiles/`. This fix applies to new builds from this
+checkout. The archived 1.0.0 wheel is unchanged.
+
 The curated package includes models, schemas and receipts for the bundled GNN
 parser. Native lab operations and full retained-source verification require the
 separately governed lab and original inputs.
