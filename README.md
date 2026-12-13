@@ -99,3 +99,7 @@ separately governed lab and original inputs.
   url       = {https://doi.org/10.5281/zenodo.25071355}
 }
 ```
+
+## Active Inference Skills
+
+See the [repository skill bundle](skills/README.md) for portable procedures, their source revisions, and installation instructions.
