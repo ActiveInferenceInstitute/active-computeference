@@ -40,3 +40,11 @@
   validation and pure analytic inference. Empirical execution needs an
   admitted dedicated lab, and full retained-source verification needs the
   original inputs and development checkout.
+
+## Which computer stack claims can be replayed locally?
+
+Use the [model atlas and release record](../manuscript/README.md) to identify the
+edition and the stack layer being discussed. Read the
+[rendering notice](../manuscript/RENDERING-NOTICE.md) before rebuilding. Match the PDF
+digest separately from the evidence for the corresponding machine or software
+experiment.
