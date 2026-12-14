@@ -1,20 +1,13 @@
 {
-  "schema": "aii-host-skill-bundle/v1",
+  "host_baseline": "8f79fa40a6516fc8212e8dd847aedb21823eb01e",
   "host_repository": "ActiveInferenceInstitute/active-computeference",
-  "host_baseline": "d77486f4fd34317089865bbd8fc3c0acd157524c",
-  "skills_source": {
-    "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
-    "commit": "a51b4323f4aab07011948cb223203b9410a256e5"
-  },
+  "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
     "aii-reproduce-artifact",
     "aii-run-computeference",
     "aii-trace-research-claim"
   ],
   "selection": {
-    "repository": "ActiveInferenceInstitute/active-computeference",
-    "revision": "9d9b017c8b035f0936f1922228960639e1ae249a",
-    "url": "https://github.com/ActiveInferenceInstitute/active-computeference/blob/9d9b017c8b035f0936f1922228960639e1ae249a/docs/tutorials/first-model.md",
     "direct_skills": [
       "aii-reproduce-artifact",
       "aii-run-computeference"
@@ -22,32 +15,39 @@
     "prerequisite_skills": [
       "aii-trace-research-claim"
     ],
+    "repository": "ActiveInferenceInstitute/active-computeference",
+    "revision": "9d9b017c8b035f0936f1922228960639e1ae249a",
     "routes": [
       {
-        "route_id": "computeference-host-only",
+        "qualification": "pass",
         "revision": "9d9b017c8b035f0936f1922228960639e1ae249a",
-        "url": "https://github.com/ActiveInferenceInstitute/active-computeference/blob/9d9b017c8b035f0936f1922228960639e1ae249a/docs/tutorials/first-model.md",
+        "route_id": "computeference-host-only",
+        "run_ids": [
+          "computeference-public-quickstart"
+        ],
         "runtime": "local",
         "skills": [
           "aii-run-computeference"
         ],
-        "qualification": "pass",
-        "run_ids": [
-          "computeference-public-quickstart"
-        ]
+        "url": "https://github.com/ActiveInferenceInstitute/active-computeference/blob/9d9b017c8b035f0936f1922228960639e1ae249a/docs/tutorials/first-model.md"
       },
       {
-        "route_id": "repo-1492649195",
+        "qualification": "reference",
         "revision": "9d9b017c8b035f0936f1922228960639e1ae249a",
-        "url": "https://github.com/ActiveInferenceInstitute/active-computeference/blob/9d9b017c8b035f0936f1922228960639e1ae249a/docs/tutorials/first-model.md",
+        "route_id": "repo-1492649195",
+        "run_ids": [],
         "runtime": null,
         "skills": [
           "aii-run-computeference",
           "aii-reproduce-artifact"
         ],
-        "qualification": "reference",
-        "run_ids": []
+        "url": "https://github.com/ActiveInferenceInstitute/active-computeference/blob/9d9b017c8b035f0936f1922228960639e1ae249a/docs/tutorials/first-model.md"
       }
-    ]
+    ],
+    "url": "https://github.com/ActiveInferenceInstitute/active-computeference/blob/9d9b017c8b035f0936f1922228960639e1ae249a/docs/tutorials/first-model.md"
+  },
+  "skills_source": {
+    "commit": "bf2042e70430b9ec5787559c7fca26b87d3c15aa",
+    "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
