@@ -31,8 +31,19 @@ computeference --version
 computeference --help
 ```
 
-Validate a bundled model with the CLI from your working directory. Use the
-Python inference interface for pure analytic computation.
+From the checkout root, validate a bundled model. Choose a directory for this
+experiment before starting. Use the same directory for later inspections of its
+runs. The shell example selects a separate directory under your home directory.
+
+```sh
+export ACTIVE_COMPUTEFERENCE_STATE="$HOME/.local/share/computeference/hmm-example"
+```
+
+Without this setting, the CLI writes a run database and JSON artifacts under
+`.local/` in the current working directory. Git ignores those files at the
+checkout root. Back them up together if you need to retain run evidence.
+`ACTIVE_COMPUTEFERENCE_ROOT` selects project resources independently of that
+storage location. For pure analytic computation use the Python interface.
 
 ```sh
 computeference validate models/examples/hmm.gnn.md
