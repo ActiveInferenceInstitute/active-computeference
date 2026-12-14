@@ -1,0 +1,6 @@
+# Runtime state of the source-checkout CLI. Preserve separately for replay.
+/.local/runs.sqlite3
+/.local/runs.sqlite3-shm
+/.local/runs.sqlite3-wal
+/.local/runs.sqlite3-journal
+/.local/artifacts/*.json

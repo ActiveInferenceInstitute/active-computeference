@@ -73,6 +73,9 @@ Python 3.13 or newer, managed by `uv` with a committed lockfile.
 
 ```bash
 uv sync --locked                                              # install the package
+# Allocate a separate state directory for this validation and keep its location.
+export ACTIVE_COMPUTEFERENCE_STATE="$(mktemp -d)"
+printf 'Run state in %s\n' "$ACTIVE_COMPUTEFERENCE_STATE"
 uv run --locked computeference --version
 uv run --locked computeference validate models/examples/hmm.gnn.md
 uv run --locked computeference profiles
@@ -94,6 +97,11 @@ The checkout includes a focused resource-resolution suite. It builds a wheel
 and uses `uv` to install it under an unrelated project. The suite covers the
 source checkout, ordinary wheel, embedded wheel and explicit root override. Run these tests
 from the checkout with the locked development dependencies.
+
+The state path holds the run database and content-addressed artifacts.
+For retained checks, choose a durable path outside the checkout before
+running the commands. Keep all existing runs intact. A root-local database
+and JSON artifacts are ignored by Git and still require separate custody.
 
 What does not run from this snapshot, and must not be reported as a pass:
 
