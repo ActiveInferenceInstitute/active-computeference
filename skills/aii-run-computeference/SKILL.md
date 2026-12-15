@@ -26,7 +26,7 @@ Record the software edition, source checkout or wheel identity, observed validat
 
 ## First check
 
-Start with the documented analytic Beta–Bernoulli posterior when the user needs a check of local inference. Compare the parameters with the closed-form calculation and identify whether the run used a checkout or wheel. If the expected package or model identity is unavailable, retain the theoretical comparison and defer the execution claim.
+For the analytic posterior example, record the prior, success and failure counts, and returned Beta parameters. Distinguish the observed parameters from the proposed action and execution flag. For a nearby hand check, Beta(2,2) also has mean 0.5, but it cannot match the Beta(4,4) posterior parameters. Keep a wheel validation separate from the retained source checkout result.
 
 ## Choose a reference
 
