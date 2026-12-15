@@ -1,5 +1,5 @@
 {
-  "host_baseline": "636a549b9565f609459980df75b199f68f5f9d0d",
+  "host_baseline": "6504740085d7e1ef1ced3cb21d92a4291ffe149c",
   "host_repository": "ActiveInferenceInstitute/active-computeference",
   "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
@@ -47,7 +47,7 @@
     "url": "https://github.com/ActiveInferenceInstitute/active-computeference/blob/9d9b017c8b035f0936f1922228960639e1ae249a/docs/tutorials/first-model.md"
   },
   "skills_source": {
-    "commit": "761c730cfb47d6cc0b775033f49716ba019447a8",
+    "commit": "472c77a40b751349e09583bae328e5879249ee55",
     "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
