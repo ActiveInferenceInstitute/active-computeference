@@ -16,3 +16,7 @@ The catalogue evidence record `computeference-public-quickstart` records the sou
 ## Separate one analytic check from an applied action
 
 For the prior Beta(2, 3), compare observation sequences `[1, 0, 1]` and `[0, 1, 1]` using the analytic update. Both should produce Beta(4, 4). A proposed control policy still needs its own execution record. Report the analytic values, plan digest, and action status independently.
+
+## Compare equal means with different uncertainty
+
+Compare the retained host-only Beta(4,4) result with the hypothetical Beta(2,2). Both means are 1/2, while the variances are 1/36 and 1/20. Record posterior parameters before comparing an action proposal conditioned on that uncertainty. Check the action's execution flag separately. Agreement in this analytic fixture covers the stated software run and carries no observation of a live system.
