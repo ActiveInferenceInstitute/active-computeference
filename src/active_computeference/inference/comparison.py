@@ -136,9 +136,35 @@ def _exact_metrics(family: str) -> tuple[str, ...]:
 
 
 def _agreement(family: str, reference: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]:
-    if reference.get("status") != "completed" or result.get("status") != "completed":
+    reference_status, result_status = reference.get("status"), result.get("status")
+    used_backend = result.get("used_backend")
+    native_executed = (
+        result.get("executed") is True and isinstance(used_backend, str) and used_backend in {"rxinfer", "numpyro"}
+    )
+    if family == "categorical_hmm":
+        if result_status == "unavailable":
+            return {"status": "not_assessed", "reason": "native backend is unavailable", "metrics": {}}
+        if result_status == "impossible_evidence" and result.get("executed") is False:
+            return {
+                "status": "not_assessed",
+                "reason": "model admission found impossible evidence before native execution",
+                "metrics": {},
+            }
+        if native_executed and {reference_status, result_status} == {"completed", "impossible_evidence"}:
+            return {
+                "status": "failed",
+                "reason": "analytic and native executions disagree on observation support",
+                "metrics": {},
+            }
+        if native_executed and reference_status == result_status == "impossible_evidence":
+            return {
+                "status": "not_assessed",
+                "reason": "impossible evidence leaves no conditional posterior to compare",
+                "metrics": {},
+            }
+    if reference_status != "completed" or result_status != "completed":
         return {"status": "not_assessed", "reason": "both computations must complete", "metrics": {}}
-    if not result.get("executed") or result.get("used_backend") not in {"rxinfer", "numpyro"}:
+    if not native_executed:
         return {"status": "not_assessed", "reason": "native execution identity is unavailable", "metrics": {}}
     if family == "contextual_beta_bernoulli":
         expected_factors, factors = reference.get("context_results", []), result.get("context_results", [])

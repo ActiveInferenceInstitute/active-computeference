@@ -8,7 +8,7 @@ GNN v1.1
 HMM Tiny Positive Support
 
 ## ModelAnnotation
-Constructed numerical precision control. All executable dimensions and numerical parameters are specified in this GNN document. Tiny positive values remain distinct from mathematical impossibility or deterministic zero variance. Native A[observation,state] and B[next_state,previous_state] conventions apply where declared. This is a synthetic mathematical model and does not qualify any computing-stack profile.
+Constructed numerical precision control. All executable dimensions and numerical parameters are specified in this GNN document. Tiny positive values remain distinct from mathematical impossibility or deterministic zero variance. Native A[observation,state] and B[next_state,previous_state] conventions apply where declared. This is a synthetic mathematical model and does not qualify any computing-stack profile. For a paired control, use observations [1, null, 0] (zero-based categories). In the impossible case, set A[0,0] to exact zero and renormalize only its state column. Compare the finite log evidence and conditional distributions with exact state-path sums in the tiny-support case; in the impossible case, only the prefix before observation 0 can be conditioned on. If a native backend is unavailable or rejected by admission, that backend has not verified the case.
 
 ## StateSpaceBlock
 s[2,type=int]
