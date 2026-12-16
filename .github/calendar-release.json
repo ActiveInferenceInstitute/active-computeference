@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "repository": "ActiveInferenceInstitute/active-computeference",
+  "tag": "v2026.12.16",
+  "mode": "hatch",
+  "anchors": [
+    "pyproject.toml",
+    "src/active_computeference/__init__.py",
+    "src/active_computeference/api.py",
+    "manuscript/release.json"
+  ],
+  "rationale": "The wheel and CLI switch to a UTC calendar version while the OpenAPI contract and published manuscript and software records keep their own identities."
+}

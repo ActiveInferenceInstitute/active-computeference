@@ -8,6 +8,9 @@ from pathlib import Path
 
 import pytest
 
+from active_computeference import __version__
+from active_computeference.api import create_app
+
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = Path("models/examples/hmm.gnn.md")
 
@@ -41,6 +44,12 @@ def validate(cwd: Path, imports: Path, expected: Path, *, override: str | None =
     assert Path(provenance["sidecar_path"]) == (expected / "models/examples/hmm.stack.yaml").resolve()
 
 
+def test_api_contract_keeps_its_own_version(tmp_path: Path) -> None:
+    app = create_app(tmp_path / "state")
+    with app.state.client:
+        assert app.openapi()["info"]["version"] == "1.0.0"
+
+
 def test_checkout(tmp_path: Path) -> None:
     validate(tmp_path, ROOT / "src", ROOT)
 
@@ -66,6 +75,20 @@ def test_ordinary_install(tmp_path: Path, wheel: Path) -> None:
             text=True,
         ).strip()
     )
+    observed = subprocess.check_output(
+        [
+            python,
+            "-I",
+            "-c",
+            'from importlib.metadata import version; '
+            'import active_computeference as package; '
+            'print(version("active-computeference"), package.__version__)',
+        ],
+        cwd=tmp_path,
+        env=env,
+        text=True,
+    ).split()
+    assert observed == [__version__, __version__]
     assert root.is_relative_to(venv.resolve())
     assert (root / MODEL).read_bytes() == (ROOT / MODEL).read_bytes()
 
