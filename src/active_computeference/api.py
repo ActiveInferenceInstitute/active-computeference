@@ -11,9 +11,10 @@ from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import Headers
 from starlette.responses import JSONResponse
 
-from . import __version__
 from .json_codec import loads
 from .operations import REGISTRY, Client
+
+API_VERSION = "1.0.0"
 
 
 def _json_body_route(scope):
@@ -132,7 +133,7 @@ def create_app(state: Path | str | None = None) -> FastAPI:
         finally:
             await run_in_threadpool(client.close)
 
-    app = FastAPI(title="Active_Computeference", version=__version__, lifespan=lifespan)
+    app = FastAPI(title="Active_Computeference", version=API_VERSION, lifespan=lifespan)
     app.add_middleware(RequestLimit)
     app.state.client = client
 

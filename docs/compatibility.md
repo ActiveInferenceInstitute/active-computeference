@@ -98,12 +98,12 @@ requires a run with its own record.
 
 The software uses `active_computeference.__version__` as its package
 version source. Hatch reads it for distribution metadata. `computeference
---version`, OpenAPI `info.version`, and the Python import report the same value.
+--version` and the Python import report the same UTC calendar version.
 Installed clients can also read `importlib.metadata.version("active-computeference")`.
-The private review checkout uses `1.0.0rc1`. The curated source and
-distributions report `1.0.0`. The software release record identifies the
-version, date, exact source and checksummed artifacts. Operation, model, result, and evidence schema versions retain their
-own identities.
+OpenAPI `info.version` tracks the service API, currently `1.0.0`. Operation,
+model, result, and evidence schemas keep independent versions. The original
+software release record identifies the exact `1.0.0` source and its
+checksummed artifacts. Cite that record when using those artifacts.
 
 The six historical release-candidate install checks matched the 608-file execution
 source manifest and all version readouts, opened packaged models and schemas,
