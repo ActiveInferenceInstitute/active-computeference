@@ -1,7 +1,7 @@
 active_computeference:
   schema_version: '1.0'
   gnn_file: hmm_tiny_support.gnn.md
-  gnn_sha256: e6a5c961a3439a9010af4856d170ae46671f8fc25de6d902028441a40c623c7a
+  gnn_sha256: ff8a7c1bf1355acca396d120a78534e1c0bbbb65c278ee1f65f9c300eea21275
   family: hmm
   role: normative
   status: synthetic_reference
