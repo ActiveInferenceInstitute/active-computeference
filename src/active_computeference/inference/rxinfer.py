@@ -81,9 +81,14 @@ def execute_contextual(model, seed, configuration):
             and body.get("status") == "unavailable"
             and body.get("executed") is False
         ):
-            result = failures(_decode_response(json.dumps(body), "", transport["returncode"], "rxinfer"))
-            metadata["status"] = "unavailable"
-            return result, metadata
+            native = _decode_response(
+                transport["stdout"].decode("utf-8"),
+                transport["stderr"].decode(errors="replace"),
+                transport["returncode"],
+                "rxinfer",
+            )
+            metadata["status"] = native["status"]
+            return failures(native), metadata
         if (
             not isinstance(body, dict)
             or body.get("protocol_version") != BATCH_PROTOCOL

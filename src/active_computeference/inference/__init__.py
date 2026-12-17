@@ -156,6 +156,19 @@ def _native(model: dict[str, Any], backend: str, seed: int, config: dict[str, An
     return result
 
 
+def _has_hmm_conditionals(posterior: dict[str, Any]) -> bool:
+    # An impossible record can retain filtering before the first zero-support observation,
+    # but none of the posterior representations can carry a smoothed or forecast axis.
+    for receipt in (posterior, posterior.get("filtered_prefix")):
+        if isinstance(receipt, dict):
+            for axes in (receipt, receipt.get("centered_log_weights"), receipt.get("probability_support")):
+                if isinstance(axes, dict) and any(
+                    axes.get(field) is not None for field in ("smoothed", "next_state", "next_observation")
+                ):
+                    return True
+    return False
+
+
 def _decode_response(stdout: str, stderr: str, returncode: int, backend: str) -> dict[str, Any]:
     """Validate untrusted response bytes independently of native process execution."""
     if len(stdout.encode()) > MAX_RESPONSE_BYTES:
@@ -175,18 +188,13 @@ def _decode_response(stdout: str, stderr: str, returncode: int, backend: str) ->
         return _failure(
             "failed", "protocol_mismatch", "Backend returned an incompatible response", executed=True
         )
-    if result.get("status") not in {
-        "completed",
-        "failed",
-        "invalid",
-        "unavailable",
-        "unsupported",
-        "impossible_evidence",
-    } or not isinstance(result.get("executed"), bool):
+    status, executed = result.get("status"), result.get("executed")
+    requires_zero_exit = status in ("completed", "impossible_evidence", "unavailable", "unsupported")
+    if not (requires_zero_exit or status in ("failed", "invalid")) or not isinstance(executed, bool):
         return _failure(
             "failed", "invalid_backend_response", "Backend status or execution flag is invalid", executed=True
         )
-    if result.get("status") == "completed" and (
+    if status == "completed" and (
         not isinstance(result.get("posterior"), dict)
         or not isinstance(result.get("algorithm"), str)
         or not result["algorithm"]
@@ -197,8 +205,20 @@ def _decode_response(stdout: str, stderr: str, returncode: int, backend: str) ->
             "Backend returned incomplete inference results",
             executed=True,
         )
-    if result.get("status") == "completed" and (
-        returncode != 0 or result.get("used_backend") != backend or result.get("executed") is not True
+    if not isinstance(result.get("diagnostics"), dict):
+        return _failure(
+            "failed", "invalid_backend_response", "Backend diagnostics must be an object", executed=True
+        )
+    if requires_zero_exit and returncode != 0:
+        result = _failure(
+            "failed",
+            "backend_process_error",
+            f"{backend} reported {status} but exited with status {returncode}: " + stderr[-2000:],
+            executed=True,
+        )
+    # Unexecuted impossibility is a facade admission outcome, not a worker result.
+    elif status in ("completed", "impossible_evidence") and (
+        result.get("used_backend") != backend or not executed
     ):
         return _failure(
             "failed",
@@ -206,10 +226,21 @@ def _decode_response(stdout: str, stderr: str, returncode: int, backend: str) ->
             "Backend execution identity is inconsistent",
             executed=True,
         )
-    if not isinstance(result.get("diagnostics"), dict):
-        return _failure(
-            "failed", "invalid_backend_response", "Backend diagnostics must be an object", executed=True
-        )
+    elif status == "impossible_evidence":
+        posterior = result.get("posterior")
+        if posterior is not None and (
+            not isinstance(posterior, dict)
+            or posterior.get("log_evidence") is not None
+            or type(probability := posterior.get("evidence_probability", 0)) not in (int, float)
+            or probability != 0
+            or _has_hmm_conditionals(posterior)
+        ):
+            result = _failure(
+                "failed",
+                "invalid_backend_response",
+                "Backend returned a malformed or contradictory posterior for impossible evidence",
+                executed=True,
+            )
     result["diagnostics"]["process_exit_code"] = returncode
     return result
 
