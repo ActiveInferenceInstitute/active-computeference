@@ -317,7 +317,15 @@ def validate_software(
         result["source_after"] = software_identity(root)
         result["source_stable"] = result["source_before"] == result["source_after"]
         passed = checks_passed and result["source_stable"] and (not run_tests or result["tests"]["status"] == "passed")
-        result.update(status="completed" if result["source_stable"] else "inconclusive", outcome="passed" if passed else "failed")
+        unavailable = result["source_integrity"]["status"] == "unavailable"
+        result.update(
+            status=(
+                "unavailable"
+                if unavailable
+                else ("completed" if result["source_stable"] else "inconclusive")
+            ),
+            outcome="unavailable" if unavailable else ("passed" if passed else "failed"),
+        )
     except Exception as error:
         result["error"] = {"type": type(error).__name__, "message": str(error)}
         if isinstance(error, subprocess.TimeoutExpired):
