@@ -4,16 +4,16 @@ This package reads retained bytes and renders presentation artifacts. It imports
 
 The public interfaces are `load_evidence(root, catalog)` and `render_evidence(root, catalog, destination)`. Existing `figures.write_figures` and `reporting.build_report` interfaces remain available independently. The modules separate admission (`data.py`, `profiling.py`), scientific plotting (`plots.py`, `profile_plots.py`), escaped HTML (`html.py`, `profile_html.py`) and export orchestration (`render.py`).
 
-From a checkout with the optional reports dependency installed:
+From a checkout that holds the retained inputs, with the optional reports dependency installed:
 
 ```sh
 uv sync --locked --extra reports
-uv run python scripts/render_evidence_atlas.py \
+uv run python -m active_computeference.visualization.render \
   --catalog profiles/visualization_inputs.json \
   --output output/reports/phase3/visualization
 ```
 
-The equivalent installed-package entry point is `python -m active_computeference.visualization.render`. Supply an explicit root/catalog containing the retained inputs; an installed wheel does not implicitly contain experimental results. Matplotlib is optional. Without it, HTML, data and CSV exports still complete and the manifest records static figures as unavailable.
+This public snapshot does not include the retained inputs named by that catalog, so the command stops with `FileNotFoundError` here. With an installed package, supply an explicit root/catalog containing the retained inputs; an installed wheel does not implicitly contain experimental results. Matplotlib is optional. Without it, HTML, data and CSV exports still complete and the manifest records static figures as unavailable.
 
 ## Input admission
 

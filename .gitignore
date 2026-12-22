@@ -4,3 +4,9 @@
 /.local/runs.sqlite3-wal
 /.local/runs.sqlite3-journal
 /.local/artifacts/*.json
+
+# Local Python environment and bytecode.
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
