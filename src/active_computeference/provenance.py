@@ -126,6 +126,22 @@ def _upstream_manifest(root, manifest_name, package, license_name, notices=()):
 def verify_sources() -> dict:
     """Verify retained bytes without opening unchecked links or corrupt archives."""
     root = project_root()
+    required = (
+        "provenance/source-package.json",
+        "provenance/research-package/MANIFEST.json",
+    )
+    missing = [name for name in required if not (root / name).is_file()]
+    if missing:
+        return {
+            "status": "unavailable",
+            "outcome": "unavailable",
+            "error": {
+                "type": "FileNotFoundError",
+                "message": "retained provenance inputs are absent from this checkout",
+                "paths": missing,
+            },
+            "scope": "retained source integrity; no upstream freshness or scientific qualification claim",
+        }
     source = loads(read_project_regular(root, "provenance/source-package.json", CONTROL_BYTES))
     if not isinstance(source, dict) or not isinstance(source.get("attachments"), dict):
         raise ValueError("source package must declare bounded attachment identities")
