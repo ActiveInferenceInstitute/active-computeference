@@ -80,8 +80,9 @@ Preferences are observation probabilities; feasible actions are independently
 restricted by `allowed_actions`. The planner never sends actions to a system.
 
 Use `python -m active_computeference.inference` for one bounded stdin JSON request.
-For native qualification in the lab, run
-`python tests/test_inference_native_receipt.py`; this preserves source-bound JSON
-and JUnit receipts. Set `ACTIVE_COMPUTEFERENCE_BACKEND_COVERAGE=1` under coverage to
-collect independent worker coverage. Qualification is a numerical witness within
+Native qualification runs in the lab checkout with
+`python tests/test_inference_native_receipt.py`, which this public snapshot does
+not include; it preserves source-bound JSON and JUnit receipts. Set
+`ACTIVE_COMPUTEFERENCE_BACKEND_COVERAGE=1` under coverage to collect independent
+worker coverage. Qualification is a numerical witness within
 these contracts, not physical calibration or entire-stack qualification.

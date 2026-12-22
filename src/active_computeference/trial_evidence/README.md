@@ -16,7 +16,7 @@ The H09 collector `native.syscall_trials.collect_syscall_trials` invokes real `l
 
 The shared typed operations are `collect-syscall-trials`, `trial-project`, `trial-fit`, `trial-evaluate` and `trial-drift`. All execute empirically in the VM, including the analytic backend when used on native data. The host may load the GNN and orchestrate/retain JSON. The guest re-admits the raw GNN for fitting.
 
-The reproducible orchestration example is `scripts/trial_h09_campaign.py`. It admits the entire schedule before collection: two fit, two validation and two held-out groups; two same-context forward groups; and one explicit changed-workload staleness control, each with 128 real reads. Its fixed thresholds and backend configurations are retained before any observation. Invoke from the checkout using its Python environment and the actual guest boot UUID:
+The reproducible orchestration example is `scripts/trial_h09_campaign.py` in the lab checkout. This public snapshot does not include that script or the guest VM it needs. It admits the entire schedule before collection: two fit, two validation and two held-out groups; two same-context forward groups; and one explicit changed-workload staleness control, each with 128 real reads. Its fixed thresholds and backend configurations are retained before any observation. Invoke from the lab checkout using its Python environment and the actual guest boot UUID:
 
 ```sh
 .venv/bin/python scripts/trial_h09_campaign.py --boot-id ACTUAL-GUEST-BOOT-UUID --output reports/trial-calibration/NEW-CAMPAIGN
