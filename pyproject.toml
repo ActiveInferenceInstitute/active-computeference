@@ -68,6 +68,11 @@ relative_files = true
 omit = ["*/_vendor/*", "*/resources/*"]
 
 [tool.coverage.report]
+# The 90% first-party gate is `coverage_gate.combine` over admitted host and
+# guest receipts (`computeference cohort combine-coverage`), not the host unit
+# suite: plain `pytest --cov` in this snapshot measures single-digit coverage
+# because the scientific modules are exercised in the VM cohort. Do not read
+# this floor as a host-suite requirement.
 fail_under = 90
 show_missing = true
 

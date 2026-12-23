@@ -10,3 +10,6 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# Coverage data produced by a local `pytest --cov` probe; not a receipt.
+.coverage
