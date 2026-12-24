@@ -175,18 +175,13 @@ def _decode_response(stdout: str, stderr: str, returncode: int, backend: str) ->
         return _failure(
             "failed", "protocol_mismatch", "Backend returned an incompatible response", executed=True
         )
-    if result.get("status") not in {
-        "completed",
-        "failed",
-        "invalid",
-        "unavailable",
-        "unsupported",
-        "impossible_evidence",
-    } or not isinstance(result.get("executed"), bool):
+    status, executed = result.get("status"), result.get("executed")
+    requires_zero_exit = status in ("completed", "impossible_evidence", "unavailable", "unsupported")
+    if not (requires_zero_exit or status in ("failed", "invalid")) or not isinstance(executed, bool):
         return _failure(
             "failed", "invalid_backend_response", "Backend status or execution flag is invalid", executed=True
         )
-    if result.get("status") == "completed" and (
+    if status == "completed" and (
         not isinstance(result.get("posterior"), dict)
         or not isinstance(result.get("algorithm"), str)
         or not result["algorithm"]
@@ -197,18 +192,26 @@ def _decode_response(stdout: str, stderr: str, returncode: int, backend: str) ->
             "Backend returned incomplete inference results",
             executed=True,
         )
-    if result.get("status") == "completed" and (
-        returncode != 0 or result.get("used_backend") != backend or result.get("executed") is not True
+    if not isinstance(result.get("diagnostics"), dict):
+        return _failure(
+            "failed", "invalid_backend_response", "Backend diagnostics must be an object", executed=True
+        )
+    if requires_zero_exit and returncode != 0:
+        result = _failure(
+            "failed",
+            "backend_process_error",
+            f"{backend} reported {status} but exited with status {returncode}: " + stderr[-2000:],
+            executed=True,
+        )
+    # Unexecuted impossibility is a facade admission outcome, not a worker result.
+    elif status in ("completed", "impossible_evidence") and (
+        result.get("used_backend") != backend or not executed
     ):
         return _failure(
             "failed",
             "execution_identity_mismatch",
             "Backend execution identity is inconsistent",
             executed=True,
-        )
-    if not isinstance(result.get("diagnostics"), dict):
-        return _failure(
-            "failed", "invalid_backend_response", "Backend diagnostics must be an object", executed=True
         )
     result["diagnostics"]["process_exit_code"] = returncode
     return result
