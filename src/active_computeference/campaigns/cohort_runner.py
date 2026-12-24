@@ -1357,4 +1357,10 @@ def cli(argv: list[str] | None = None) -> int:
         return int(TerminalExit.INVALID)
     print(json.dumps(result, indent=2, allow_nan=False, default=str))
     refused = result.get("status") == "refused" or result.get("portable") == "size_refused"
-    return int(TerminalExit.CUSTODY_NOT_ACCEPTED) if refused else 0
+    if refused:
+        return int(TerminalExit.CUSTODY_NOT_ACCEPTED)
+    # A combined coverage run below the floor is a red gate, not a report: the
+    # process must fail so callers cannot treat the receipt as a pass.
+    if result.get("coverage_outcome") == "failed":
+        return int(TerminalExit.SCIENTIFIC_NOT_ACCEPTED)
+    return 0
