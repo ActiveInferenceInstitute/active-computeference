@@ -7,6 +7,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -18,8 +19,8 @@ concurrency:
 #   Per AGENTS.md, a full-tree `ruff check .` / `ruff format --check .` reports
 #   pre-existing findings and is not a merge gate for this snapshot; the tree
 #   is not reformatted here.
-# - Runs the host test subset. Guest/VM and native optional-backend tests stay
-#   host-only (see the "Host-only scope" step below).
+# - Runs the locked CLI checks and host test subset. This workflow does not
+#   qualify guest/VM execution or native optional backends.
 jobs:
   host:
     name: host suite (Python ${{ matrix.python-version }})
@@ -46,18 +47,25 @@ jobs:
       - name: Host-only scope
         run: |
           cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'
-          ### Host-only scope (not exercised by this hosted workflow)
+          ### Outside the scope of this host-only workflow
           - `computeference run-suite` and `guest`-marked tests require the admitted dedicated Linux VM; the public snapshot reports them as `unavailable` without it.
-          - `backend`-marked numpyro/rxinfer inference tests require native optional backends and guest-verified receipts; the host suite skips them as `native_guest_required`.
+          - The general host suite deselects `backend`-marked tests. Only the paired HMM admission node runs separately for numpyro/rxinfer; its `native_guest_required` skips leave native inference unverified, not qualified.
           - Retained lab inputs, private replay sources and full retained-source verification are outside the curated public snapshot.
           EOF
           echo "Host-only: dedicated VM/guest tests, native numpyro/rxinfer backend tests, retained lab inputs."
+      - name: Package checks
+        run: |
+          ACTIVE_COMPUTEFERENCE_STATE="$(mktemp -d)"
+          export ACTIVE_COMPUTEFERENCE_STATE
+          uv run --locked computeference --version
+          uv run --locked computeference validate models/examples/hmm.gnn.md
+          uv run --locked computeference profiles
       - name: Host test subset
         env:
           ACTIVE_COMPUTEFERENCE_STATE: ${{ runner.temp }}/computeference-state
         run: |
-          uv run --locked computeference --version
           uv run --locked pytest -q -m "not guest and not backend"
+          uv run --locked pytest -q tests/test_hmm_support.py::test_optional_backend_on_paired_support_controls
       - name: Generated artifact drift
         run: |
           git diff --exit-code

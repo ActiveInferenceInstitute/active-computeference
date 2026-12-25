@@ -111,14 +111,15 @@ What does not run from this snapshot, and must not be reported as a pass:
   current rule set. They are not a merge gate for this snapshot; do not reformat
   the tree to satisfy them.
 
-No workflow is committed, so validation is local. Run the commands on the exact
-commit under review and quote them, not a summary.
+The host gate runs in `.github/workflows/ci.yml` on Python 3.13 through
+`uv sync --locked`, the `computeference` checks and `pytest -q`. Run the same
+commands locally on the exact commit under review and quote them, not a summary.
 
 The `>=90%` first-party coverage gate is `active_computeference.coverage_gate.combine`
-over admitted host and guest receipts (`computeference cohort combine-coverage`,
-`scripts/coverage_gate.py`). It is not the host unit suite: `pytest --cov` here
-measures single-digit coverage because the scientific modules run in the VM
-cohort, so quote the combined gate's receipt rather than a host coverage table.
+over admitted host and guest receipts (`computeference cohort combine-coverage`).
+It is not the host unit suite: `pytest --cov` here measures single-digit coverage
+because the scientific modules run in the VM cohort, so quote the combined gate's
+receipt rather than a host coverage table.
 
 ## Documentation
 
