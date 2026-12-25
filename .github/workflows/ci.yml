@@ -1,0 +1,64 @@
+name: CI
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Bounded hosted gate for the public snapshot:
+# - Installs the committed locked environment (`uv sync --locked`).
+# - Runs syntax checks over `src` and `tests` and lint over `tests`.
+#   Per AGENTS.md, a full-tree `ruff check .` / `ruff format --check .` reports
+#   pre-existing findings and is not a merge gate for this snapshot; the tree
+#   is not reformatted here.
+# - Runs the host test subset. Guest/VM and native optional-backend tests stay
+#   host-only (see the "Host-only scope" step below).
+jobs:
+  host:
+    name: host suite (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+          python-version: ${{ matrix.python-version }}
+      - name: Install the locked environment
+        run: uv sync --locked
+      - name: Syntax check
+        run: uv run --locked python -m compileall -q src tests
+      - name: Lint the host test subset
+        run: uv run --locked ruff check tests
+      - name: Host-only scope
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          ### Host-only scope (not exercised by this hosted workflow)
+          - `computeference run-suite` and `guest`-marked tests require the admitted dedicated Linux VM; the public snapshot reports them as `unavailable` without it.
+          - `backend`-marked numpyro/rxinfer inference tests require native optional backends and guest-verified receipts; the host suite skips them as `native_guest_required`.
+          - Retained lab inputs, private replay sources and full retained-source verification are outside the curated public snapshot.
+          EOF
+          echo "Host-only: dedicated VM/guest tests, native numpyro/rxinfer backend tests, retained lab inputs."
+      - name: Host test subset
+        env:
+          ACTIVE_COMPUTEFERENCE_STATE: ${{ runner.temp }}/computeference-state
+        run: |
+          uv run --locked computeference --version
+          uv run --locked pytest -q -m "not guest and not backend"
+      - name: Generated artifact drift
+        run: |
+          git diff --exit-code
+          test -z "$(git status --porcelain)" || { git status --short; exit 1; }
