@@ -1,7 +1,7 @@
 # AII sidecar — InstituteOS metadata. Schema: aii_platform.aii_sidecar
 meta:
   sidecar_version: 1.2.1
-  updated: '2026-12-11'
+  updated: '2026-12-29'
 repo:
   name: active-computeference
   slug: active-computeference
@@ -57,8 +57,8 @@ artifacts:
   kind: data
   description: Model definitions used by the executable examples.
 - path: backends
-  kind: code
-  description: Backend adapters for the executable models.
+  kind: doc
+  description: Native backend guidance only. The RxInfer project and worker are omitted.
 - path: docs
   kind: doc
   description: Documentation tree, including release notes and tutorials.
@@ -74,8 +74,8 @@ provenance:
     doi: 10.5281/zenodo.25071355
     text: Friedman, D. A. Active Computeference - Bayesian Generative Models of the
       Computer Stack (Software 1.0.0).
-  current_release: 1.0.0
-  releases_manifest: manuscript/release.json
+  current_release: '2026.12.16'
+  releases_manifest: .github/calendar-release.json
 instituteos:
   tags:
   - gnn

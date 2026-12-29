@@ -9,8 +9,9 @@ JSON Schema documents that fix the shape of every interchange in the platform:
 - **A schema change is a contract change.** Widening one to admit a new document makes
   every previously valid document mean something slightly different; do it deliberately
   and record why.
-- **Validate against the schema, not by eye.** A fixture under `tests/fixtures/` is
-  evidence that a shape is accepted only when the schema accepts it.
+- **Validate each example against the schema.** Treat `tests/fixtures/` as a
+  development convention. The curated snapshot omits that directory.
+  Only a successful validation establishes that the schema accepts the example.
 - **Keep exported copies in step.** Export with
   `active_computeference.schema_export.export_schemas()`, which also takes
   `check=True`, rather than editing a generated copy.

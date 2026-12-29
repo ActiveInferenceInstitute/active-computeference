@@ -2,8 +2,10 @@
 
 Core algorithms live in `src/active_computeference/`. The active GNN
 parser and schema live in `src/active_computeference/_vendor/upstream_gnn_v6/`.
-The historical parser remains in `_vendor/upstream_gnn/` for private replay.
-Both trees are excluded from first-party coverage.
+The curated snapshot includes only that vendor version. Replaying older
+snapshots requires a matching private checkout with the historical parser in
+`_vendor/upstream_gnn/`. See [compatibility](../docs/compatibility.md#preserving-existing-inputs-and-evidence).
+Vendored code is excluded from first-party coverage.
 
 ## Rules
 
