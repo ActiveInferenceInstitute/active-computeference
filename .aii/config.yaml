@@ -69,7 +69,7 @@ artifacts:
   kind: data
   description: Upstream GNN provenance and license template.
 provenance:
-  license: MIT
+  license: MIT (first-party software); CC BY 4.0 (documentation and manuscript)
   citation:
     doi: 10.5281/zenodo.25071355
     text: Friedman, D. A. Active Computeference - Bayesian Generative Models of the

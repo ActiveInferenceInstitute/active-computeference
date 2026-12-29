@@ -16,6 +16,8 @@ def test_calendar_release_matches_checkout() -> None:
     release = json.loads((ROOT / provenance["releases_manifest"]).read_text(encoding="utf-8"))
     assert release["tag"] == f"v{__version__}"
     assert provenance["current_release"] == __version__
+    assert "MIT (first-party software)" in provenance["license"]
+    assert "CC BY 4.0 (documentation and manuscript)" in provenance["license"]
     assert f"`{release['tag']}`" in (ROOT / "README.md").read_text(encoding="utf-8")
     archive = json.loads((ROOT / "manuscript/release.json").read_text(encoding="utf-8"))
     assert provenance["citation"]["doi"] == archive["software"]["doi"]
