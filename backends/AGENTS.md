@@ -1,9 +1,16 @@
-# backends/ — native backend sources
+# backends/ — native backend guidance
 
-One directory per native backend (`rxinfer/` today): its own project pins, worker entry
-point and README.
+This guide is the only file shipped in `backends/` in the curated snapshot.
+The [Python inference code](../src/active_computeference/inference/README.md)
+requires the dedicated guest for native execution. The public package omits
+both the RxInfer project and its `worker.jl`. On an admitted guest with Julia,
+resolution reports `project_unavailable` unless a suitable project is supplied
+separately through `AC_RXINFER_PROJECT`.
 
-## Rules
+## Development checkout conventions
+
+Keep a directory per native backend (for example, `backends/rxinfer/`) with
+its project pins, worker entry point and README.
 
 - **Backends run in the dedicated VM.** Nothing here executes on the host; a backend
   comparison, workload run or fault injection belongs to a VM run.

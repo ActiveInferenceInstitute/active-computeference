@@ -16,12 +16,25 @@ hardware and operating systems to runtimes, networks and distributed services.
   [Edition details and licensing](manuscript/README.md) ·
   [Release verification](docs/release-verification-1.0.2.md)
 
-The Zenodo archive preserves the exact 1.0.0 software release bytes. The
-GitHub snapshot adds manuscript files and adapts documentation links.
+**This checkout builds software 2026.12.16**
+([calendar tag `v2026.12.16`](.github/calendar-release.json)). It includes
+changes since the archived 1.0.0 release, including the wheel resource lookup
+fix described below. The [package and CLI version](src/active_computeference/__init__.py)
+is independent of the [OpenAPI version](src/active_computeference/api.py)
+(`1.0.0`) and the [published software and manuscript records](manuscript/release.json).
+Use the Zenodo software archive to reproduce the 1.0.0 release bytes.
 
 ## Install and validate
 
-Use Python 3.13 or later. Check the released wheel against the
+Use Python 3.13 or later. To work from **this checkout**, run the following
+from its root with `uv` on your path.
+
+```sh
+uv sync --locked
+uv run --locked computeference --version
+```
+
+To use the **archived 1.0.0 wheel**, check it against the
 [published SHA-256 checksums](https://zenodo.org/records/25071355/files/SHA256SUMS?download=1) before installing.
 Use the installed CLI from outside the source tree.
 
@@ -31,7 +44,7 @@ computeference --version
 computeference --help
 ```
 
-From the checkout root, validate a bundled model. Choose a directory for this
+To validate a bundled model from this checkout, choose a directory for this
 experiment before starting. Use the same directory for later inspections of its
 runs. The shell example selects a separate directory under your home directory.
 
@@ -46,7 +59,7 @@ checkout root. Back them up together if you need to retain run evidence.
 storage location. For pure analytic computation use the Python interface.
 
 ```sh
-computeference validate models/examples/hmm.gnn.md
+uv run --locked computeference validate models/examples/hmm.gnn.md
 ```
 
 ```python

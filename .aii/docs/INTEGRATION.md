@@ -11,7 +11,7 @@
 | Maturity | `released` |
 | Steward | Active Inference Institute |
 | Default branch | `main` |
-| Current release | 1.0.0 |
+| Current release | 2026.12.16 |
 | License | `MIT (first-party software); CC BY 4.0 (documentation and manuscript)` |
 | Citation | Friedman, D. A. Active Computeference - Bayesian Generative Models of the Computer Stack (Software 1.0.0). |
 
@@ -47,7 +47,7 @@
 | `src/active_computeference` | `code` | Executable models, inference tooling and vendored GNN runtime. |
 | `schemas` | `data` | Typed schema inputs for the executable contract. |
 | `models` | `data` | Model definitions used by the executable examples. |
-| `backends` | `code` | Backend adapters for the executable models. |
+| `backends` | `doc` | Native backend guidance only. The RxInfer project and worker are omitted. |
 | `docs` | `doc` | Documentation tree, including release notes and tutorials. |
 | `manuscript` | `publication` | Manuscript PDF, release record and rendering notices. |
 | `provenance` | `data` | Upstream GNN provenance and license template. |
