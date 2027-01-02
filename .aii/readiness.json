@@ -1,0 +1,12 @@
+{
+  "schema": "aii-readiness/v1",
+  "repo": "ActiveInferenceInstitute/active-computeference",
+  "tier": "python-service",
+  "standard_version": "1.1.0",
+  "default_branch": "main",
+  "baseline": {
+    "commit": "95288caacc4ee143f647960b3050fd2d7b3bdb40",
+    "measured_at": "2027-01-01"
+  },
+  "waivers": []
+}
